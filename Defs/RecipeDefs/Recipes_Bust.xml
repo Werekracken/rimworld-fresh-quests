@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Written out, instead of using the item's recipeMaker, because that can't have a workerClass. -->
+  <RecipeDef>
+    <defName>FQ_BustSculpt</defName>
+    <label>make sculpture of visitor</label>
+    <description>Make a sculpture of the visitor who asked for one: a bust in their likeness. Precious materials, such as jade, are left out unless you allow them in the bill's details.</description>
+    <jobString>Making a sculpture.</jobString>
+    <workerClass>FreshQuests.Bust.RecipeWorker_Bust</workerClass>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Artistic</workSkill>
+    <unfinishedThingDef>UnfinishedSculpture</unfinishedThingDef>
+    <effectWorking>Sculpt</effectWorking>
+    <soundWorking>Recipe_Sculpt</soundWorking>
+    <recipeUsers>
+      <li>TableSculpting</li>
+    </recipeUsers>
+    <productHasIngredientStuff>true</productHasIngredientStuff>
+    <ingredients>
+      <li>
+        <filter>
+          <stuffCategoriesToAllow>
+            <li>Metallic</li>
+            <li>Woody</li>
+            <li>Stony</li>
+          </stuffCategoriesToAllow>
+        </filter>
+        <count>50</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <stuffCategoriesToAllow>
+        <li>Metallic</li>
+        <li>Woody</li>
+        <li>Stony</li>
+      </stuffCategoriesToAllow>
+    </fixedIngredientFilter>
+    <!-- The same as the game's own sculptures -->
+    <defaultIngredientFilter>
+      <categories>
+        <li>Root</li>
+      </categories>
+      <disallowedThingDefs>
+        <li>Gold</li>
+        <li>Silver</li>
+        <li>Plasteel</li>
+        <li>Jade</li>
+        <li>Uranium</li>
+        <li MayRequire="Ludeon.RimWorld.Anomaly">Bioferrite</li>
+        <li MayRequire="Ludeon.RimWorld.Odyssey">Obsidian</li>
+      </disallowedThingDefs>
+    </defaultIngredientFilter>
+    <products>
+      <FQ_BustSculpture>1</FQ_BustSculpture>
+    </products>
+  </RecipeDef>
+
+</Defs>

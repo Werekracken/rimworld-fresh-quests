@@ -11,7 +11,7 @@ Most of the testing is fast and automatic, and playtesting is only for what the 
 | Formatting and style | The C# code is tidy, with no warnings | No | Yes, except the mod's style checks |
 | Unit tests | Each quest's rules, such as how the gambler's stakes are picked | No | Yes |
 | Mod file tests | The code, defs, and English text agree with each other | No | Yes |
-| Integration tests | Things in RimWorld that the mod finds by name still exist | Installed, but not running | No, they're skipped |
+| Integration tests | Things in RimWorld that the mod refers to by name still exist | Installed, but not running | No, they're skipped |
 | Playtesting | Everything on screen, and what happens to real items, people, and animals | Yes | No |
 
 To keep it that way, put a quest's rules in code that doesn't use RimWorld, as the gambler's `StakeLadder.cs` does, so that unit tests can cover them.
@@ -61,6 +61,26 @@ Use a colony with several kinds of valuables, some livestock, and a prisoner or 
 - [ ] **Walking away:** you can turn down the wager, skip one to see the next (only once, and never on the last round), stop after a win, or ignore the gambler until the caravan leaves. Unless you ignore them, the gambler has a fitting reply.
 - [ ] **Poor colony:** with nothing worth 300 silver to sell, the caravan comes without a gambler.
 - [ ] **Save and load:** saving while the gambler is there and loading again works. The coin lands the same way after loading, on purpose, so that players can't reload to win.
+- [ ] **No red errors** in the log, with other mods, and with every expansion turned off.
+
+### The visitor sculpture
+
+Use a colony with an art bench and an artist. These are in the same menu:
+
+| Action | What it does |
+|---|---|
+| bust: offer the quest | Offers the quest now, if the colony can have it |
+| bust: make one of each quality | Drops seven sculptures of the visitor in their favorite material, and an excellent wooden one |
+| bust: run out of time | Makes the visitor start to leave |
+
+- [ ] **Offer:** the quest reads well, and the favorite material suits the colony. The heirloom can be inspected before accepting. Declining works.
+- [ ] **Visit:** the visitor joins as a temporary colonist, with a home faction and a time to leave. They don't work, and their heirloom can't be taken from their gear.
+- [ ] **Sculpting:** the bill is only at the art bench while the visitor is there. Each sculpture's title and description are about them, and read well at different qualities.
+- [ ] **Studying:** colonists assigned to art work seek out the visitor about twice a day. Their log shows them asking about the visitor's life, and the visitor gets a mood boost.
+- [ ] **Handing over:** right-clicking the visitor lists the sculptures and what each would earn, with nothing cut off, and says how the visitor's mood changes it. Try a favorite that earns the heirloom, a poor one, and an awful one. The payment, goodwill, and reply all match, and the visitor leaves with the sculpture. Any bills left, even "do forever", are gone.
+- [ ] **Running out of time:** a letter says they're leaving, and a sculpture can still be handed over on their way out. If not, the quest fails once they're gone.
+- [ ] **Harm:** if the visitor is arrested, banished, or killed, the quest fails and their faction minds.
+- [ ] **Save and load:** saving during the visit and loading again works.
 - [ ] **No red errors** in the log, with other mods, and with every expansion turned off.
 
 ## Reporting problems

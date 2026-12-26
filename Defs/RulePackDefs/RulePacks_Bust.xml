@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The title and description of a sculpture. SITTER is the visitor who posed for it, HOME is their faction, and
+    quality goes from 0 (awful) to 6 (legendary). style_clause comes from the game's own art descriptions.
+
+    Players often make several sculptures of the same visitor, so most sentences have parts that vary by
+    themselves. Not everyone has hair or a beard, and people from some mods have unusual features.
+  -->
+  <RulePackDef>
+    <defName>FQ_BustArt</defName>
+    <rulePack>
+      <rulesStrings>
+        <!-- Titles -->
+        <li>r_art_name->sculpture of [SITTER_nameFull]</li>
+        <li>r_art_name->[SITTER_nameDef] at [SITTER_age]</li>
+        <li>r_art_name->[SITTER_nameDef] of [HOME_name]</li>
+        <li>r_art_name->[SITTER_nameDef], [SITTER_title]</li>
+        <li>r_art_name(p=4)->[SITTER_nameDef], [mood_title]</li>
+        <li>r_art_name(p=4)->the [mood_title] [SITTER_title]</li>
+        <li>r_art_name(p=3)->[SITTER_nameDef] and the [companion_title]</li>
+        <li>r_art_name(p=3)->study of [SITTER_nameDef] in [feeling]</li>
+        <li>r_art_name(p=2)->[SITTER_titleIndef]'s [feeling]</li>
+        <li>r_art_name(p=2)->[feeling], with [SITTER_nameDef]</li>
+        <li>r_art_name->[SITTER_nameDef] holds still</li>
+        <li>r_art_name->[SITTER_nameDef] was here</li>
+        <li>r_art_name->a few days of [SITTER_nameDef]</li>
+        <li>r_art_name->what [SITTER_nameDef] saw</li>
+        <li>r_art_name->before [SITTER_nameDef] left</li>
+        <li>r_art_name->remember [SITTER_nameDef]</li>
+        <li>r_art_name->a guest from [HOME_name]</li>
+        <li>mood_title->unsmiling</li>
+        <li>mood_title->remembering</li>
+        <li>mood_title->undaunted</li>
+        <li>mood_title->waiting</li>
+        <li>mood_title->patient</li>
+        <li>mood_title->listening</li>
+        <li>mood_title->unconvinced</li>
+        <li>mood_title->far from home</li>
+        <li>mood_title->unrepentant</li>
+        <li>mood_title->well fed</li>
+        <li>mood_title->half awake</li>
+        <li>mood_title->unbowed</li>
+        <li>mood_title->unhurried</li>
+        <li>mood_title->forgiven</li>
+        <li>companion_title->long road</li>
+        <li>companion_title->last winter</li>
+        <li>companion_title->empty chair</li>
+        <li>companion_title->quiet hour</li>
+        <li>companion_title->better offer</li>
+        <li>companion_title->unpaid debt</li>
+        <li>companion_title->morning light</li>
+        <li>companion_title->second helping</li>
+        <li>companion_title->open door</li>
+
+        <!-- Descriptions -->
+        <li>r_art_description->[who] [likeness] [detail] [style_end]</li>
+        <li>r_art_description->[who] [detail] [likeness] [style_end]</li>
+        <li>style_end(p=2)->[style_clause].</li>
+        <li>style_end-></li>
+
+        <li>who->This sculpture shows [SITTER_nameFull] of [HOME_name], [pose].</li>
+        <li>who->This is a likeness of [SITTER_nameFull], [SITTER_age] years old, [pose].</li>
+        <li>who->This sculpture is of [SITTER_nameFull], [SITTER_title], [pose].</li>
+        <li>who->Here is [SITTER_nameFull], [pose].</li>
+        <li>who->[SITTER_nameFull], a guest from [HOME_name], is shown [pose].</li>
+        <li>who->The sculptor has shown [SITTER_nameFull] [pose].</li>
+        <li>pose->looking straight ahead</li>
+        <li>pose->with [SITTER_possessive] chin raised</li>
+        <li>pose->with [SITTER_possessive] chin tucked in</li>
+        <li>pose->with [SITTER_possessive] head tilted</li>
+        <li>pose->glancing over one shoulder</li>
+        <li>pose->gazing at something far away</li>
+        <li>pose->with [SITTER_possessive] eyes half closed</li>
+        <li>pose->about to speak</li>
+        <li>pose->about to sneeze</li>
+        <li>pose->trying not to laugh</li>
+        <li>pose->listening to someone out of sight</li>
+        <li>pose->looking down, as if from a balcony</li>
+        <li>pose->in the middle of a story</li>
+        <li>pose->pretending not to pose</li>
+        <li>pose->facing into the wind</li>
+        <li>pose->with one eyebrow raised</li>
+
+        <!-- Awful and poor -->
+        <li>likeness(quality&lt;=1)->The [feature] and the [other_feature] seem to belong to different people.</li>
+        <li>likeness(quality&lt;=1)->The [feature] arrived first, and the rest of [SITTER_nameDef] had to fit around it.</li>
+        <li>likeness(quality&lt;=1)->It could be [SITTER_nameDef], or it could be [mistaken_for].</li>
+        <li>likeness(quality&lt;=1)->From behind, it's a fair likeness of [SITTER_nameDef]. From the front, it's [mistaken_for].</li>
+        <li>likeness(quality&lt;=1)->Visitors tend to ask if it's meant to be [mistaken_for].</li>
+        <li>likeness(quality&lt;=1)->The ears are at different heights, and neither is where [SITTER_nameDef] keeps them.</li>
+        <li>likeness(quality&lt;=1)->Anyone who has met [SITTER_nameDef] will want to apologize to [SITTER_objective].</li>
+        <li>likeness(quality&lt;=1)->There's a crack where the sculptor had second thoughts about the [feature].</li>
+        <li>likeness(quality&lt;=1)->It looks as if [SITTER_nameDef] was described to the sculptor over a bad radio.</li>
+        <li>likeness(quality&lt;=1)->The sculptor had [SITTER_nameDef] sitting right there, which makes it harder to explain.</li>
+        <li>likeness(quality&lt;=1)->It has the right number of eyes, and that's the best that can be said for it.</li>
+        <li>mistaken_for->a potato with opinions</li>
+        <li>mistaken_for->a melted candle</li>
+        <li>mistaken_for->a boulder that has heard bad news</li>
+        <li>mistaken_for->a muffalo in a collar</li>
+        <li>mistaken_for->a warning to others</li>
+        <li>mistaken_for->a loaf of bread with regrets</li>
+        <li>mistaken_for->the sculptor's thumb</li>
+        <!-- Normal and good -->
+        <li>likeness(quality>=2,quality&lt;=3)->It's clearly [SITTER_nameDef], on [ordinary_day].</li>
+        <li>likeness(quality>=2,quality&lt;=3)->This is how [SITTER_nameDef] looks on [ordinary_day].</li>
+        <li>likeness(quality>=2,quality&lt;=3)->The sculptor has caught the way [SITTER_nameDef] [habit].</li>
+        <li>likeness(quality>=2,quality&lt;=3)->Anyone who has seen how [SITTER_nameDef] [habit] will recognize it here.</li>
+        <li>likeness(quality>=2,quality&lt;=3)->The [feature] is just right, and the [other_feature] is close enough.</li>
+        <li>likeness(quality>=2,quality&lt;=3)->Most of the work went into the [feature], and it shows.</li>
+        <li>likeness(quality>=2,quality&lt;=3)->The likeness is honest, and kinder to [SITTER_nameDef]'s [feature] than it had to be.</li>
+        <li>likeness(quality>=2,quality&lt;=3)->Friends of [SITTER_nameDef] would know [SITTER_objective] at once.</li>
+        <li>likeness(quality>=2,quality&lt;=3)->It wouldn't fool anyone, but nobody would ask who it is, either.</li>
+        <li>ordinary_day->an ordinary day</li>
+        <li>ordinary_day->a slow afternoon</li>
+        <li>ordinary_day->the morning after a feast</li>
+        <li>ordinary_day->a day with no raids</li>
+        <li>ordinary_day->a good day</li>
+        <li>ordinary_day->a rainy evening</li>
+        <li>ordinary_day->the last day of a long trip</li>
+        <li>habit->sets [SITTER_possessive] jaw before an argument</li>
+        <li>habit->looks at people a moment too long</li>
+        <li>habit->hears a joke before deciding to laugh</li>
+        <li>habit->leans in to listen</li>
+        <li>habit->frowns while thinking</li>
+        <li>habit->watches the door</li>
+        <li>habit->almost smiles</li>
+        <li>habit->pretends not to be tired</li>
+        <!-- Excellent and better -->
+        <li>likeness(quality>=4)->It's so lifelike that [SITTER_nameDef] seems to be [living].</li>
+        <li>likeness(quality>=4)->Look away, and it's easy to believe that [SITTER_nameDef] is [living].</li>
+        <li>likeness(quality>=4)->In the [feature] alone, there's more of [SITTER_nameDef] than most people would notice in a year.</li>
+        <li>likeness(quality>=4)->The [feature] is perfect, and the [other_feature] is better.</li>
+        <li>likeness(quality>=4)->It catches the exact moment when [SITTER_nameDef]'s [feeling] turned into [other_feeling].</li>
+        <li>likeness(quality>=4)->It shows [feeling], and under that, [other_feeling].</li>
+        <li>likeness(quality>=4)->Every one of [SITTER_nameDef]'s [SITTER_age] years is there, and not one is wasted.</li>
+        <li>likeness(quality>=4)->From any side of the room, [SITTER_nameDef] seems to have just noticed you.</li>
+        <li>likeness(quality>=4)->It shows [SITTER_nameDef] as [SITTER_pronoun] must look to someone who loves [SITTER_objective].</li>
+        <li>likeness(quality>=4)->People lower their voices around it, as if [SITTER_nameDef] might hear.</li>
+        <li>living->holding [SITTER_possessive] breath</li>
+        <li>living->breathing</li>
+        <li>living->about to answer</li>
+        <li>living->waiting for you to finish</li>
+        <li>living->thinking it over</li>
+        <li>living->still in the room</li>
+        <li>living->on the point of leaving</li>
+
+        <!-- Any quality -->
+        <li>detail(p=2)->There's a hint of [feeling] around the eyes.</li>
+        <li>detail(p=2)->The mouth suggests [feeling], but the brow doesn't agree.</li>
+        <li>detail(p=2)->The expression is meant to show [feeling], according to [SITTER_nameDef].</li>
+        <li>detail(p=2)->[SITTER_nameDef] asked for [feeling], and the sculptor saw [other_feeling].</li>
+        <li>detail(p=2)->Under the collar, someone has carved [carving].</li>
+        <li>detail(p=2)->On the back, in small letters, is [carving].</li>
+        <li>detail(p=2)->[SITTER_nameDef] spent most of the sitting talking about [topic].</li>
+        <li>detail(p=2)->The sculptor worked while [SITTER_nameDef] talked about [topic], and some of that is in the face.</li>
+        <li>detail(p=2)->The base is carved with [base].</li>
+        <li>detail(p=2)->Around the shoulders is a band of [base].</li>
+        <li>detail->The [feature] took longer than the rest of it, at [SITTER_nameDef]'s insistence.</li>
+        <li>detail->The [feature] was done last, and in a hurry.</li>
+        <li>detail->The marks of a life in [HOME_name] haven't been smoothed away.</li>
+        <li>detail->It has the look of someone who has been [SITTER_titleIndef] and would rather not discuss it.</li>
+        <li>detail->One side is more finished than the other, because [SITTER_nameDef] wouldn't stop turning toward the window.</li>
+        <li>detail->A thumbprint by the ear was left there on purpose.</li>
+        <li>carving->the words "[SITTER_nameDef] was here"</li>
+        <li>carving->the words "[SITTER_nameDef] sat very still"</li>
+        <li>carving->the words "not to scale"</li>
+        <li>carving->the words "if found, return to [HOME_name]"</li>
+        <li>carving->the words "for whoever comes next"</li>
+        <li>carving->a tally of the days it took</li>
+        <li>carving->a tiny muffalo</li>
+        <li>carving->a joke that only [SITTER_nameDef] would get</li>
+        <li>topic->life as [SITTER_titleIndef]</li>
+        <li>topic->the food in [HOME_name]</li>
+        <li>topic->the weather</li>
+        <li>topic->a lost pet</li>
+        <li>topic->an old rival</li>
+        <li>topic->the price of a decent bed</li>
+        <li>topic->a raid that went badly</li>
+        <li>topic->someone who never wrote back</li>
+        <li>topic->how long this was taking</li>
+        <li>base->leaves and berries</li>
+        <li>base->small, running animals</li>
+        <li>base->crossed tools</li>
+        <li>base->waves</li>
+        <li>base->mountains</li>
+        <li>base->knotted rope</li>
+        <li>base->stars, one of them falling</li>
+        <li>base->tiny ships</li>
+
+        <!-- Shared. The two lists of features and of feelings are different, so that a sentence never uses one twice. -->
+        <li>feature->nose</li>
+        <li>feature->jaw</li>
+        <li>feature->brow</li>
+        <li>feature->neck</li>
+        <li>feature->left ear</li>
+        <li>other_feature->chin</li>
+        <li>other_feature->mouth</li>
+        <li>other_feature->forehead</li>
+        <li>other_feature->right ear</li>
+        <li>feeling->pride</li>
+        <li>feeling->mischief</li>
+        <li>feeling->hunger</li>
+        <li>feeling->stubbornness</li>
+        <li>feeling->hope</li>
+        <li>feeling->boredom</li>
+        <li>feeling->courage</li>
+        <li>feeling->suspicion</li>
+        <li>feeling->wonder</li>
+        <li>feeling->defiance</li>
+        <li>other_feeling->grief</li>
+        <li>other_feeling->homesickness</li>
+        <li>other_feeling->relief</li>
+        <li>other_feeling->doubt</li>
+        <li>other_feeling->tenderness</li>
+        <li>other_feeling->loneliness</li>
+        <li>other_feeling->regret</li>
+        <li>other_feeling->peace</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+</Defs>

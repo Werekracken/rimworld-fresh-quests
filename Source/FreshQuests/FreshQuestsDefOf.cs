@@ -10,6 +10,14 @@ namespace FreshQuests
         public static QuestScriptDef FQ_Gambler;
         public static JobDef FQ_GamblerTalk;
 
+        public static QuestScriptDef FQ_Bust;
+        public static JobDef FQ_BustTalk;
+        public static JobDef FQ_BustStudy;
+        public static InteractionDef FQ_BustStudied;
+        public static ThingDef FQ_BustSculpture;
+        public static RecipeDef FQ_BustSculpt;
+        public static RulePackDef FQ_BustArt;
+
         static FreshQuestsDefOf()
         {
             DefOfHelper.EnsureInitializedInCtor(typeof(FreshQuestsDefOf));

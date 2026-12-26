@@ -2,7 +2,7 @@
 
 A RimWorld 1.7 mod that adds new kinds of quests, made for players who know the existing ones by heart.
 
-**In development:** the first quest, the gambler, is built but still being tested. [DESIGN.md](DESIGN.md) covers what's built, what's planned, and why, with spoilers.
+**In development:** the gambler and sculpture quests are complete. The mod will be published once it has enough quests to be worth it. [DESIGN.md](DESIGN.md) covers what's built, what's planned, and why, with spoilers.
 
 ## Building and testing
 

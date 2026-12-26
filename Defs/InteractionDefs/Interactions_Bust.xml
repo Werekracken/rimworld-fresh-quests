@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- INITIATOR is the artist, and RECIPIENT is the visitor. -->
+  <InteractionDef>
+    <defName>FQ_BustStudied</defName>
+    <label>study for a sculpture</label>
+    <symbol>Things/Mote/SpeechSymbols/DeepTalk</symbol>
+    <initiatorXpGainSkill>Artistic</initiatorXpGainSkill>
+    <initiatorXpGainAmount>50</initiatorXpGainAmount>
+    <recipientThought>FQ_BustStudied</recipientThought>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry(p=2)->[INITIATOR_nameDef] asked [RECIPIENT_nameDef] about [past].</li>
+        <li>r_logentry(p=2)->[RECIPIENT_nameDef] told [INITIATOR_nameDef] about [past].</li>
+        <li>r_logentry->[INITIATOR_nameDef] studied [feature] while [RECIPIENT_nameDef] talked about [past].</li>
+        <li>r_logentry->[INITIATOR_nameDef] asked [RECIPIENT_nameDef] to [request].</li>
+
+        <li>past(p=4)->life as [RECIPIENT_titleIndef]</li>
+        <li>past(p=2)->becoming [RECIPIENT_titleIndef]</li>
+        <li>past->growing up far from here</li>
+        <li>past->the people back home</li>
+        <li>past->the first [RECIPIENT_age] years</li>
+        <li>past->what [RECIPIENT_pronoun] wants to be remembered for</li>
+        <li>past->the worst day of [RECIPIENT_possessive] life</li>
+        <li>past->the road here</li>
+        <li>past->an old regret</li>
+
+        <li>feature->[RECIPIENT_possessive] jaw</li>
+        <li>feature->[RECIPIENT_possessive] hands</li>
+        <li>feature->the light on [RECIPIENT_possessive] face</li>
+        <li>feature->[RECIPIENT_possessive] good side</li>
+
+        <li>request->turn toward the light</li>
+        <li>request->hold still</li>
+        <li>request->look less worried</li>
+        <li>request->stop smiling</li>
+        <li>request->think about home</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+</Defs>

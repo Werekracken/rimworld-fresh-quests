@@ -1,0 +1,34 @@
+using RimWorld;
+using Verse;
+using Verse.Grammar;
+
+namespace FreshQuests.Bust
+{
+    /// <summary>
+    /// Writes a sculpture's title and description, which are about the visitor instead of a random event. The
+    /// words are in the FQ_BustArt rules, and end with the same remarks on style as the game's other art.
+    /// </summary>
+    public static class SculptureText
+    {
+        public static string Title(QuestPart_Bust part) => GenText.CapitalizeAsTitle(GrammarResolver.Resolve("r_art_name", RequestFor(part)));
+
+        /// <param name="part">The visitor's quest.</param>
+        /// <param name="quality">Better work gets a better description.</param>
+        public static string Description(QuestPart_Bust part, QualityCategory quality)
+        {
+            GrammarRequest request = RequestFor(part);
+            request.Constants.Add("quality", ((int)quality).ToString());
+            return GrammarResolver.Resolve("r_art_description", request);
+        }
+
+        private static GrammarRequest RequestFor(QuestPart_Bust part)
+        {
+            var request = default(GrammarRequest);
+            request.Includes.Add(FreshQuestsDefOf.FQ_BustArt);
+            request.Includes.Add(RulePackDefOf.ArtDescriptionUtility_Global);
+            request.Rules.AddRange(GrammarUtility.RulesForPawn("SITTER", part.visitor, request.Constants, addRelationInfoSymbol: false, addTags: false));
+            request.Rules.Add(new Rule_String("HOME_name", part.faction?.Name ?? part.visitor.Faction.Name));
+            return request;
+        }
+    }
+}

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- On the visitor and in the quest's tab. {0}: a length of time. -->
+  <FQ_BustLeavesIn>Leaves in {0}</FQ_BustLeavesIn>
+  <!-- {0}: a date. -->
+  <FQ_BustLeavesOn>Leaves on {0}</FQ_BustLeavesOn>
+
+  <!-- A sculpture's title and description if there wasn't a visitor. Otherwise, they come from the FQ_BustArt rules. -->
+  <FQ_BustUnknownTitle>Sculpture of a Stranger</FQ_BustUnknownTitle>
+  <FQ_BustUnknownDescription>This is a sculpture of someone, but nobody remembers who.</FQ_BustUnknownDescription>
+
+  <!-- The right-click menu -->
+  <FQ_BustTalk>Talk to {PAWN_nameDef} about the sculpture</FQ_BustTalk>
+  <FQ_BustCannotTalk>{PAWN_nameDef} can't talk</FQ_BustCannotTalk>
+  <FQ_BustAsleep>{PAWN_nameDef} is asleep</FQ_BustAsleep>
+
+  <!-- The handover window -->
+  <FQ_BustTitle>The sculpture</FQ_BustTitle>
+  <FQ_BustNoneYet>{PAWN_nameDef} turns {PAWN_possessive} head to one side, and then the other. "Is it finished? No? Take your time, but not too much of it. And remember, I do love {MATERIAL}."</FQ_BustNoneYet>
+  <FQ_BustChoose>{PAWN_nameDef} rubs {PAWN_possessive} hands together. "Let's see me, then."\n\n{PAWN_nameDef} will take one sculpture, and then leave. The favorite material is {MATERIAL}.</FQ_BustChoose>
+  <!-- How the stay has been, which changes what they pay. The numbers match BustRules.cs. -->
+  <FQ_BustHappy>{PAWN_nameDef} has loved staying here, and will pay 20% more silver and give 5 more goodwill. Any offers shown here include that.</FQ_BustHappy>
+  <FQ_BustFine>{PAWN_nameDef} has no complaints about staying here. A happier guest would pay more, and an unhappy one would pay less.</FQ_BustFine>
+  <FQ_BustUnhappy>{PAWN_nameDef} hasn't enjoyed staying here, and will pay 20% less silver and give 5 less goodwill. Any offers shown here include that.</FQ_BustUnhappy>
+  <!-- Has to fit on one line. {0}: the sculpture's quality and material. {1}: what they'd give for it. -->
+  <FQ_BustOption>{0}: {1}</FQ_BustOption>
+  <!-- {0}: a quality. {1}: a material. -->
+  <FQ_BustShortLabel>{0} {1}</FQ_BustShortLabel>
+  <FQ_BustNotYet>Not yet</FQ_BustNotYet>
+  <!-- {0}: the sculpture, with its material and quality. {1}: what they'd give for it. -->
+  <FQ_BustConfirm>Hand over the {0}? {PAWN_nameDef} will give you {1}, and then leave.</FQ_BustConfirm>
+  <FQ_BustConfirmAwful>Offer the {0}? {PAWN_nameDef} will be insulted, refuse it, and leave ({1}).</FQ_BustConfirmAwful>
+  <FQ_BustHandOver>Hand it over</FQ_BustHandOver>
+  <!-- The parts of what they'd give -->
+  <FQ_BustSilver>{0} silver</FQ_BustSilver>
+  <FQ_BustGoodwill>{0} goodwill</FQ_BustGoodwill>
+  <FQ_BustHeirloom>the heirloom</FQ_BustHeirloom>
+  <!-- {0}: the item, with its quality. -->
+  <FQ_BustHeirloomIs>Heirloom: {0}</FQ_BustHeirloomIs>
+
+  <!-- How they react. {PAYMENT}: what they gave. -->
+  <FQ_BustRefused>{PAWN_nameDef} stares at the sculpture for a long time. "Is that what you think I look like?" {PAWN_nameDef} packs up without another word, and leaves the sculpture with you ({PAYMENT}).</FQ_BustRefused>
+  <FQ_BustDisappointed>{PAWN_nameDef} tilts {PAWN_possessive} head, and then the sculpture. "I suppose it has a nose." {PAWN_nameDef} pays up without another look at it: {PAYMENT}.</FQ_BustDisappointed>
+  <FQ_BustPleased>{PAWN_nameDef} walks all the way around it, smiling. "Yes. That's me." {PAWN_nameDef} gives you {PAYMENT}.</FQ_BustPleased>
+  <FQ_BustDelighted>{PAWN_nameDef} says nothing at first, and wipes {PAWN_possessive} eyes. "I'll be gone one day, and this won't. Here, this has been in my family for a long time. It should be yours." {PAWN_nameDef} gives you {PAYMENT}.</FQ_BustDelighted>
+
+</LanguageData>

@@ -38,6 +38,17 @@ namespace FreshQuests.Tests
         }
 
         [Fact]
+        public void Every_def_named_in_the_defs_exists()
+        {
+            var defNames = Defs().Select(d => d.Element("defName")?.Value).ToHashSet();
+            var named = Defs().SelectMany(d => d.Descendants())
+                .SelectMany(e => new[] { e.Name.LocalName, e.HasElements ? null : e.Value })
+                .Where(name => name != null && Regex.IsMatch(name, @"^FQ_\w+$"));
+
+            Assert.All(named, name => Assert.Contains(name, defNames));
+        }
+
+        [Fact]
         public void Every_class_named_in_the_defs_exists()
         {
             var classes = Defs()
@@ -71,7 +82,7 @@ namespace FreshQuests.Tests
             Assert.All(quests, q => Assert.Contains($"`{q.ToLowerInvariant()}`", design));
         }
 
-        private static IEnumerable<XElement> Defs() => Files("Defs", "*.xml").SelectMany(f => XDocument.Load(f).Root.Elements());
+        internal static IEnumerable<XElement> Defs() => Files("Defs", "*.xml").SelectMany(f => XDocument.Load(f).Root.Elements());
 
         private static IEnumerable<string> Files(string folder, string pattern)
         {

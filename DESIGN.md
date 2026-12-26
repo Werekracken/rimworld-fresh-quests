@@ -20,7 +20,7 @@ These apply to every quest.
 
 ## Built quests
 
-### `gambler`: The gambler (0.1.0)
+### `gambler`: The gambler (complete)
 
 A guard with a trader caravan turns out to be a gambler, and offers to bet on a coin flip. The colony bets something it owns against something from the caravan. There are up to three rounds, each for a more valuable stake than the last. Winnings are kept, and a loss ends the game, so the player decides when to stop.
 
@@ -35,6 +35,45 @@ A guard with a trader caravan turns out to be a gambler, and offers to bet on a 
 - **Stakes are picked when the colonist starts talking**, so none of them can go missing first.
 - **The coin is a fair 50/50, and decided when the gambler arrives.** Reloading a save doesn't change how it lands.
 - **Not called "double or nothing",** because the prize isn't a copy and winnings are never at risk.
+
+### `bust`: The visitor sculpture (complete)
+
+A visitor from another faction offers to stay for a few days while the colony makes a bust in their likeness. They have a favorite material, and pay by the quality of the result. The player decides when a sculpture is good enough to hand over, or whether to risk the time and materials on a better one.
+
+- **It can be turned down.** The offer is an ordinary quest, and the visitor only comes if the player accepts. It comes from the random quest pool, at most once a year, and never in the first 30 days, because it's for a colony settled enough to spend time and materials on art.
+- **It's only offered if it's possible.** The colony needs someone who can do artistic work, an art bench or the research to build one, and at least one suitable favorite material. The game's own art bench needs no research, but mods can change that. A bench doesn't have to be built yet.
+- **The visitor is a temporary colonist for five days**, like the guests in the game's own quests. They need food and a bed, but don't work, so they can't make their own sculpture. An earlier version had them camp outside like a trader, but the point is that they're staying with you. A small sculpture takes about 7 hours of work at normal speed, so there's time for a few tries.
+- **Make as many as you like, but hand over one.** Doing that ends the quest, and the visitor pays and leaves. It can be done early.
+- **When time runs out, the visitor starts to leave**, and a letter says so. A sculpture can still be handed over until they're off the map. After that the quest fails, with no loss of goodwill. If the visitor is killed, kidnapped, banished, or otherwise mistreated, it also costs 5 goodwill, like in the game's own guest quests. Arresting them has the game's usual, much worse consequences.
+- **The window shows what each sculpture would earn** before the player hands one over, so the choice is whether to try again, not a guess at the price.
+- **Artists study the visitor.** About twice a day, colonists assigned to art work seek them out to ask about their life, before going back to the bench. It gives the artist a little skill, and the visitor a small mood boost.
+- **A well-treated visitor pays more.** If their mood is 70% or higher at the handover, they pay 20% more silver and give 5 more goodwill. Below 35%, it's that much less. It never changes the heirloom, or what happens with awful work. The window says which one applies.
+- **It has to be made for this visitor**, with a special bill that's only at the art bench while they're there. Other artwork doesn't count. When the quest ends, the bills are removed, and anything half finished gives back most of its material, as canceling it would.
+- **The description is about the visitor**, not a random event like the game's other art. It mentions their name, age, work, or home, and awful work gets an unflattering one.
+- **Players see "sculpture", not "bust" or "portrait"**. "Betsy's Bust" can be read another way, and other mods add portraits and paintings. The item is a "visitor sculpture", to tell it apart from the game's own sculptures.
+
+**The favorite material** is only needed for the best reward, so it can be hard to get, but it should never be ruinous. To be chosen, it has to pass both of these:
+
+- **The colony can get it, or can spare it.** Either it can be mined on the map, harvested, or made at a workbench the colony has, or one sculpture uses at most a quarter of what's in stock. Silver and gold always have to be in stock, because a sculpture takes 500 of either.
+- **The colony can afford it.** The material for one sculpture is worth at most 5% of the colony's wealth, but that limit is never below 400 silver or above 5,000, like the gambler's. So silver needs 2,000 in stock and a wealth of 10,000, and gold needs 2,000 in stock and a wealth of 100,000.
+
+Ore still hidden in a mountain counts. The player may not find it in time, but the request is a hint that it's there.
+
+**The reward** is silver for the work, goodwill for the quality, and an heirloom as the top prize. These are the amounts for a visitor who's neither happy nor unhappy.
+
+| Quality | Silver | Goodwill |
+|---|---|---|
+| Awful | None, and the visitor refuses the sculpture | -15 |
+| Poor | The sculpture's market value | -5 |
+| Normal | Market value + 200 | +5 |
+| Good | Market value + 400 | +10 |
+| Excellent | Market value + 700 | +15 |
+| Masterwork | Market value + 1,000 | +20 |
+| Legendary | Market value + 1,500 | +25 |
+
+- **Paying market value covers the material** at normal quality or better. The game lowers the value of poor work, so a poor sculpture in an expensive material usually loses money.
+- **The heirloom needs excellent quality or better, in the favorite material.** Each try has roughly a 2% chance of that at Artistic 6, 13% at 10, and 30% at 14.
+- **The heirloom is something the visitor carries**, a fine weapon or piece of apparel out of the ones the game gives as high-quality rewards. The player can inspect it before accepting, so they know what they're playing for. Taking it by force has the game's normal consequences.
 
 ## Quests not built yet
 
@@ -64,10 +103,6 @@ These overlap as well, so consider releasing them apart.
 ### Discovery
 
 - `dreams`: **Sleep study.** A researcher pays to monitor the colonists' dreams. It reveals hidden traits, but the player may not be happy with what's discovered.
-
-### Graded work
-
-- `bust`: **The bust** (from the ghostwriter idea, but strictly about art). A visitor offers to stay for a few days while the colony makes a bust in their likeness, in a material of their choosing. The reward matches the quality of the result.
 
 ## Story chains
 

@@ -20,14 +20,60 @@ namespace FreshQuests.Tests
     [Trait("Category", "Integration")]
     public class GameIntegrationTests
     {
+        /// <summary>The parts of our defs that name the game's defs, by themselves or in a list.</summary>
+        private static readonly HashSet<string> NamesADef = new HashSet<string>
+        {
+            "categories", "disallowedThingDefs", "effectWorking", "initiatorXpGainSkill", "minifiedDef", "recipeUsers", "soundWorking",
+            "stuffCategories", "stuffCategoriesToAllow", "thingCategories", "unfinishedThingDef", "workSkill", "workSpeedStat", "workType",
+        };
+
         [RimWorldFact]
         public void The_game_still_sends_the_signals_that_end_a_quest()
         {
-            var signals = Regex.Matches(ModTextTests.Source, "\"(?:gambler|faction|map)\\.([A-Z]\\w+)\"").Select(m => m.Groups[1].Value).Distinct().ToList();
+            var signals = Regex.Matches(ModTextTests.Source, "\"(?:gambler|visitor|faction|map)\\.([A-Z]\\w+)\"").Select(m => m.Groups[1].Value).Distinct().ToList();
             var gameText = TextInTheGamesCode();
 
             Assert.NotEmpty(signals);
             Assert.All(signals, signal => Assert.Contains(signal, gameText));
+        }
+
+        [RimWorldFact]
+        public void The_game_still_has_the_defs_ours_refer_to()
+        {
+            // Searching the text is much faster than loading it all as XML.
+            var gameNames = GameDefFiles()
+                .SelectMany(f => Regex.Matches(File.ReadAllText(f), "<defName>(\\w+)</defName>| Name=\"(\\w+)\""))
+                .Select(m => m.Groups[1].Value + m.Groups[2].Value).ToHashSet();
+            var named = ModTextTests.Defs().SelectMany(d => d.Descendants())
+                .Where(e => !e.HasElements && NamesADef.Contains((e.Name.LocalName == "li" ? e.Parent : e).Name.LocalName) && IsInstalled(e.Attribute("MayRequire")?.Value))
+                .Select(e => e.Value)
+                .Concat(ModTextTests.Defs().Select(d => d.Attribute("ParentName")?.Value).Where(name => name != null))
+                .Distinct().ToList();
+
+            Assert.NotEmpty(named);
+            Assert.All(named, name => Assert.Contains(name, gameNames));
+        }
+
+        [RimWorldFact]
+        public void The_game_still_has_the_text_rules_ours_use()
+        {
+            var gameRules = GameDefFiles().Where(f => Path.GetFileName(f).StartsWith("RulePacks_Art_", StringComparison.Ordinal)).Select(File.ReadAllText).ToList();
+
+            Assert.All(TextRuleTests.FromTheGame, symbol => Assert.Contains(gameRules, text => text.Contains($"<li>{symbol}->", StringComparison.Ordinal)));
+        }
+
+        private static IEnumerable<string> GameDefFiles()
+        {
+            return Directory.EnumerateDirectories(Path.Combine(GameInstall.Dir, "Data"))
+                .Select(expansion => Path.Combine(expansion, "Defs"))
+                .Where(Directory.Exists)
+                .SelectMany(defs => Directory.EnumerateFiles(defs, "*.xml", SearchOption.AllDirectories));
+        }
+
+        /// <param name="packageId">An expansion, such as Ludeon.RimWorld.Anomaly, or null if it's not needed.</param>
+        private static bool IsInstalled(string packageId)
+        {
+            return packageId == null || Directory.Exists(Path.Combine(GameInstall.Dir, "Data", packageId.Split('.')[^1]));
         }
 
         private static HashSet<string> TextInTheGamesCode()

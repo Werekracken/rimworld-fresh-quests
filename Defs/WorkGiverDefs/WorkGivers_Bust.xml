@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Comes before sculpting, which has a priority of 100. -->
+  <WorkGiverDef>
+    <defName>FQ_BustStudy</defName>
+    <label>study visitor for a sculpture</label>
+    <giverClass>FreshQuests.Bust.WorkGiver_BustStudy</giverClass>
+    <workType>Art</workType>
+    <verb>study</verb>
+    <gerund>studying</gerund>
+    <priorityInType>110</priorityInType>
+    <requiredCapacities>
+      <li>Talking</li>
+      <li>Sight</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+</Defs>

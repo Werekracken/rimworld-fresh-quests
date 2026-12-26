@@ -1,0 +1,80 @@
+using FreshQuests.Gambler;
+
+namespace FreshQuests.Bust
+{
+    /// <summary>
+    /// Which materials the visitor can ask for, and what they pay for a bust. Free of RimWorld code, so that
+    /// the unit tests can run it.
+    /// </summary>
+    public static class BustRules
+    {
+        /// <summary>One bust uses at most this share of the colony's stock, unless it can get more of the material.</summary>
+        private const float SpareShare = 0.25f;
+
+        private const int Awful = 0;
+        private const int Excellent = 4;
+
+        /// <summary>The mood a visitor needs to be happy with their stay.</summary>
+        private const float HappyMood = 0.7f;
+
+        /// <summary>Below this, they're unhappy. It's also where most people are at risk of a mental break.</summary>
+        private const float UnhappyMood = 0.35f;
+
+        private const float MoodSilver = 0.2f;
+        private const int MoodGoodwill = 5;
+
+        private static readonly int[] Bonus = { 0, 0, 200, 400, 700, 1000, 1500 };
+        private static readonly int[] Goodwill = { -15, -5, 5, 10, 15, 20, 25 };
+
+        /// <summary>How the visitor feels about their stay.</summary>
+        public enum Stay
+        {
+            Unhappy = -1,
+            Fine = 0,
+            Happy = 1,
+        }
+
+        /// <summary>A material a bust can be made of, and how much of it the colony has.</summary>
+        /// <param name="Needed">How many units one bust uses.</param>
+        /// <param name="UnitValue">What one unit is worth.</param>
+        /// <param name="InStock">How many units the colony has in storage.</param>
+        /// <param name="CanGetMore">Whether enough for a bust can be mined, harvested, or made on the map.</param>
+        /// <param name="IsPrecious">Whether it's silver or gold, or counted in the same small units.</param>
+        public readonly record struct Material(int Needed, float UnitValue, int InStock, bool CanGetMore, bool IsPrecious);
+
+        /// <summary>What the visitor gives in return for a bust.</summary>
+        /// <param name="Accepted">Whether they take the bust with them.</param>
+        /// <param name="Silver">How much silver they pay.</param>
+        /// <param name="Goodwill">The change in their faction's goodwill.</param>
+        /// <param name="Heirloom">Whether they also give their heirloom.</param>
+        public readonly record struct Payment(bool Accepted, int Silver, int Goodwill, bool Heirloom);
+
+        /// <summary>Whether a visitor can have this as their favorite, so that nobody is asked for something ruinous.</summary>
+        public static bool IsSuitable(Material material, float colonyWealth)
+        {
+            bool canSpare = material.Needed <= material.InStock * SpareShare;
+            bool canGet = canSpare || (material.CanGetMore && !material.IsPrecious);
+            // The most the gambler would bet is also the most a favorite material should cost.
+            return canGet && material.Needed * material.UnitValue <= StakeLadder.CapFor(colonyWealth);
+        }
+
+        /// <summary>How a visitor in this mood feels about their stay.</summary>
+        /// <param name="mood">The visitor's mood, from 0 to 1.</param>
+        public static Stay StayFor(float mood) => mood >= HappyMood ? Stay.Happy : mood < UnhappyMood ? Stay.Unhappy : Stay.Fine;
+
+        /// <summary>What the visitor gives for a bust. Better work never earns less.</summary>
+        /// <param name="quality">From 0 (awful) to 6 (legendary), as RimWorld numbers them.</param>
+        /// <param name="marketValue">What the bust is worth, which already depends on its quality and material.</param>
+        /// <param name="isFavorite">Whether it's made of the visitor's favorite material.</param>
+        /// <param name="stay">Changes what they pay, but can't make up for awful work.</param>
+        public static Payment PaymentFor(int quality, float marketValue, bool isFavorite, Stay stay)
+        {
+            if (quality <= Awful)
+            {
+                return new Payment(false, 0, Goodwill[Awful], false);
+            }
+            int silver = (int)((marketValue + Bonus[quality]) * (1f + ((int)stay * MoodSilver)));
+            return new Payment(true, silver, Goodwill[quality] + ((int)stay * MoodGoodwill), isFavorite && quality >= Excellent);
+        }
+    }
+}

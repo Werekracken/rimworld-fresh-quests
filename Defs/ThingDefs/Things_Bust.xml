@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Matches the game's small sculpture, whose art it uses, except that traders never stock it. -->
+  <ThingDef ParentName="ArtBuildingBase">
+    <defName>FQ_BustSculpture</defName>
+    <label>visitor sculpture</label>
+    <description>A bust made in someone's likeness.</description>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <tradeability>Sellable</tradeability>
+    <tradeTags>
+      <li>Art</li>
+    </tradeTags>
+    <graphicData>
+      <graphicClass>Graphic_Random</graphicClass>
+      <texPath>Things/Building/Art/SculptureSmall</texPath>
+    </graphicData>
+    <fillPercent>0.35</fillPercent>
+    <statBases>
+      <Beauty>50</Beauty>
+      <WorkToMake>18000</WorkToMake>
+      <SellPriceFactor>1.10</SellPriceFactor>
+    </statBases>
+    <stuffCategories>
+      <li>Metallic</li>
+      <li>Woody</li>
+      <li>Stony</li>
+    </stuffCategories>
+    <costStuffCount>50</costStuffCount>
+    <comps>
+      <li Class="FreshQuests.Bust.CompProperties_Bust">
+        <canBeEnjoyedAsArt>true</canBeEnjoyedAsArt>
+      </li>
+    </comps>
+    <building>
+      <paintable>true</paintable>
+    </building>
+  </ThingDef>
+
+</Defs>
