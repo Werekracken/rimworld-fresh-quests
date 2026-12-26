@@ -1,8 +1,41 @@
-# Playtesting Fresh Quests
+# Testing Fresh Quests
 
-Spoilers! This covers how to run the mod locally, and what to check for each quest.
+Spoilers! This is the whole test plan: what's checked automatically, what's checked by playing, and when to do each.
 
-## Setup (once)
+## Overview
+
+Most of the testing is fast and automatic, and playtesting is only for what the other tests can't reach.
+
+| Layer | What it checks | Needs RimWorld | Runs on GitHub |
+|---|---|---|---|
+| Formatting and style | The C# code is tidy, with no warnings | No | Yes, except the mod's style checks |
+| Unit tests | Each quest's rules, such as how the gambler's stakes are picked | No | Yes |
+| Mod file tests | The code, defs, and English text agree with each other | No | Yes |
+| Integration tests | Things in RimWorld that the mod finds by name still exist | Installed, but not running | No, they're skipped |
+| Playtesting | Everything on screen, and what happens to real items, people, and animals | Yes | No |
+
+To keep it that way, put a quest's rules in code that doesn't use RimWorld, as the gambler's `StakeLadder.cs` does, so that unit tests can cover them.
+
+## When to test
+
+- **Before each commit:** run the automated checks.
+- **After changing a quest:** playtest the parts that changed.
+- **Before each release:** run the automated checks, and playtest every quest.
+- **After a RimWorld update:** run the automated checks on a computer with RimWorld installed, and then playtest every quest.
+
+## Automated checks
+
+You need the .NET 10 SDK or newer. This runs the formatting and style checks, the mod build, and all the tests:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File ./Tools/Check.ps1
+```
+
+The integration tests look for RimWorld in the default Steam folder. If yours is somewhere else, set `RIMWORLD_DIR` to its folder. They're skipped if it isn't found.
+
+## Playtesting
+
+### Setup (once)
 
 1. From the repo folder, build the mod with `dotnet build Source/FreshQuests -c Release`.
 2. Run `powershell -ExecutionPolicy Bypass -File ./Tools/LinkMod.ps1`. It makes the mod appear in RimWorld's `Mods` folder, using links, so later builds show up by themselves. Run it again if the mod gets a new top-level folder.
@@ -10,7 +43,7 @@ Spoilers! This covers how to run the mod locally, and what to check for each que
 
 After changing code or XML, build, and then restart RimWorld, which only loads mods when it starts.
 
-## The gambler
+### The gambler
 
 Use a colony with several kinds of valuables, some livestock, and a prisoner or slave. These are in the **Debug actions** menu, under **Fresh Quests**:
 

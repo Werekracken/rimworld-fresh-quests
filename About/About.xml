@@ -7,6 +7,8 @@
   <!-- Shown in RimWorld's mod list. Bump it with each release, and add its notes to CHANGELOG.md. -->
   <modVersion>0.1.0</modVersion>
   <url>https://github.com/Werekracken/rimworld-fresh-quests</url>
+  <!-- The question mark from RimWorld's "view quest" button, loaded from the game, so no art is copied into the mod. -->
+  <modIconPath>UI/Commands/ViewQuest</modIconPath>
   <description>New kinds of quests for RimWorld, made for players who know the existing ones by heart.</description>
   <supportedVersions>
     <li>1.7</li>

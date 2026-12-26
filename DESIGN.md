@@ -2,8 +2,6 @@
 
 Spoilers! This covers what Fresh Quests is for, how we decide what goes in it, and every quest we've built or might build. Update it whenever a quest is built, a new idea comes up, or our thinking changes.
 
-Each quest is listed with its shortname, in `code style`. The [README](README.md#shortnames) explains how those are used.
-
 ## Goal
 
 Add quest variety for experienced players, who know the existing quests by heart. Every quest should be an original concept, not a rehash of one RimWorld already has.
