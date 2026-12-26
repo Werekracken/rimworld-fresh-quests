@@ -1,0 +1,31 @@
+name: CI
+
+on: [pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # The mod itself isn't built here: Tools/Check.ps1 does that before each release.
+    # This checks everything else: formatting of all C#, the unit tests, and
+    # through them the mod's XML and text.
+    # Run Tools/Check.ps1 locally for the full set.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Check formatting of all C# files
+        run: dotnet format whitespace . --folder --verify-no-changes
+
+      - name: Check style and analyzers (tests)
+        run: dotnet format Tests/FreshQuests.Tests/FreshQuests.Tests.csproj --verify-no-changes
+
+      - name: Run the unit tests
+        run: dotnet test Tests/FreshQuests.Tests/FreshQuests.Tests.csproj -c Release

@@ -1,0 +1,83 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Xml.Linq;
+using Xunit;
+
+namespace FreshQuests.Tests
+{
+    /// <summary>Checks that the names the C# code, defs, and English text use for each other match.</summary>
+    public class ModTextTests
+    {
+        internal static readonly string Source = string.Join("\n", Files("Source", "*.cs").Select(File.ReadAllText));
+
+        [Fact]
+        public void The_code_and_the_English_text_use_the_same_keys()
+        {
+            var english = Files(Path.Combine("Languages", "English", "Keyed"), "*.xml")
+                .SelectMany(f => XDocument.Load(f).Root.Elements())
+                .Select(e => e.Name.LocalName)
+                .ToList();
+            var used = Regex.Matches(Source, "\"(FQ_\\w+)\"").Select(m => m.Groups[1].Value).Distinct();
+
+            Assert.Equal(english.Distinct().Order(), english.Order());
+            Assert.Equal(english.Order(), used.Order());
+        }
+
+        [Fact]
+        public void Every_def_named_in_the_code_exists()
+        {
+            var defs = Defs().Select(d => $"{d.Name.LocalName} {d.Element("defName")?.Value}").ToHashSet();
+            string defOf = File.ReadAllText(Path.Combine(ModContentTests.Root, "Source", "FreshQuests", "FreshQuestsDefOf.cs"));
+            var named = Regex.Matches(defOf, @"public static (\w+) (FQ_\w+);").Select(m => $"{m.Groups[1].Value} {m.Groups[2].Value}").ToList();
+
+            Assert.NotEmpty(named);
+            Assert.All(named, name => Assert.Contains(name, defs));
+        }
+
+        [Fact]
+        public void Every_class_named_in_the_defs_exists()
+        {
+            var classes = Defs()
+                .SelectMany(d => d.DescendantsAndSelf())
+                .SelectMany(e => new[] { e.Attribute("Class")?.Value, e.Name.LocalName.EndsWith("Class", StringComparison.Ordinal) ? e.Value : null })
+                .Where(name => name != null && name.StartsWith("FreshQuests.", StringComparison.Ordinal))
+                .ToList();
+
+            Assert.NotEmpty(classes);
+            Assert.All(classes, name =>
+            {
+                int dot = name.LastIndexOf('.');
+                Assert.Contains($"namespace {name[..dot]}", Source);
+                Assert.Matches($@"class {name[(dot + 1)..]}\b", Source);
+            });
+        }
+
+        /// <summary>Each quest has a folder in the source named after its shortname. See the README.</summary>
+        [Fact]
+        public void Everything_a_quest_adds_starts_with_its_shortname()
+        {
+            var quests = Regex.Matches(Source, @"namespace FreshQuests\.(\w+)").Select(m => m.Groups[1].Value).Distinct().ToList();
+            var names = Defs().Select(d => d.Element("defName")?.Value).Where(name => name != null)
+                .Concat(Regex.Matches(Source, "\"(FQ_\\w+)\"").Select(m => m.Groups[1].Value));
+            var debugActions = Regex.Matches(Source, @"\[DebugAction\(\w+, ""([^""]+)""").Select(m => m.Groups[1].Value).ToList();
+            string design = File.ReadAllText(Path.Combine(ModContentTests.Root, "DESIGN.md"));
+
+            Assert.All(names, name => Assert.Contains(quests, q => name.StartsWith($"FQ_{q}", StringComparison.Ordinal)));
+            Assert.NotEmpty(debugActions);
+            Assert.All(debugActions, name => Assert.Contains(quests, q => name.StartsWith($"{q.ToLowerInvariant()}: ", StringComparison.Ordinal)));
+            Assert.All(quests, q => Assert.Contains($"`{q.ToLowerInvariant()}`", design));
+        }
+
+        private static IEnumerable<XElement> Defs() => Files("Defs", "*.xml").SelectMany(f => XDocument.Load(f).Root.Elements());
+
+        private static IEnumerable<string> Files(string folder, string pattern)
+        {
+            string separator = Path.DirectorySeparatorChar.ToString();
+            return Directory.EnumerateFiles(Path.Combine(ModContentTests.Root, folder), pattern, SearchOption.AllDirectories)
+                .Where(f => !f.Contains($"{separator}obj{separator}", StringComparison.Ordinal));
+        }
+    }
+}

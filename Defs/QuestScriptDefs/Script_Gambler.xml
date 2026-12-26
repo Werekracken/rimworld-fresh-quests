@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Started by CaravanWatcher when a trader caravan arrives, not by the random quest pool. -->
+  <QuestScriptDef>
+    <defName>FQ_Gambler</defName>
+    <isRootSpecial>true</isRootSpecial>
+    <autoAccept>true</autoAccept>
+    <affectedByPoints>false</affectedByPoints>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->The Gambler</li>
+        <li>questName->Heads or Tails</li>
+        <li>questName->[gambler_nameDef]'s Wager</li>
+        <li>questName->[gambler_nameDef]'s Coin</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->[gambler_nameDef], a guard with the trader caravan from [faction_name], has a weakness for wagers and is looking for someone to play.\n\nThe game is a wager on a fair coin: [gambler_nameDef] names something your colony could sell, which can include prisoners, slaves, and animals. Then [gambler_pronoun] puts up something of similar value from the caravan's stock, and you call heads or tails. Win, and you get what the caravan put up. Lose, and you give up what you bet. There are up to three rounds, each for higher stakes than the last, and you can stop after any win. You can also skip one wager to see the next.\n\nTo play, select a colonist and right-click [gambler_nameDef]. You can turn the wager down once you hear the stakes. Trading with the caravan first changes what it has to bet. [gambler_nameDef] will leave with the caravan.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="FreshQuests.Gambler.QuestNode_Root_Gambler" />
+  </QuestScriptDef>
+
+</Defs>

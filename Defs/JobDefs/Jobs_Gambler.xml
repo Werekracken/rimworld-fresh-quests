@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <JobDef>
+    <defName>FQ_GamblerTalk</defName>
+    <driverClass>FreshQuests.Gambler.JobDriver_TalkToGambler</driverClass>
+    <reportString>talking to TargetA about a wager.</reportString>
+  </JobDef>
+
+</Defs>
