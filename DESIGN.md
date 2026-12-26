@@ -13,6 +13,8 @@ Add quest variety for experienced players, who know the existing quests by heart
 These apply to every quest.
 
 - **Work with RimWorld's own design.** Reuse its systems, rules, and look wherever possible. For example, attacking a quest giver has the game's normal consequences, with no special rules of ours.
+- **Fresh, but still RimWorld.** Quests can be funny, strange, or warm, but they belong in a harsh world, and the player can always handle them badly. Danger works best as the backdrop, not the whole point.
+- **Give the player something new to do.** Each quest should ask for a kind of decision or task that RimWorld's quests rarely do, such as the gambler's choice of when to stop. A familiar theme is fine if the player's job in it is unfamiliar.
 - **Give the player control over the gamble.** They should know what's at stake, and decide for themselves when to stop.
 - **Make it personal.** A choice about something the colony already has, such as its goats, is harder than one about a random reward.
 - **Expansions are optional where possible.** A quest can require an expansion or another mod if the idea needs it.
@@ -69,6 +71,16 @@ These overlap as well, so consider releasing them apart.
 
 - `bust`: **The bust** (from the ghostwriter idea, but strictly about art). A visitor offers to stay for a few days while the colony makes a bust in their likeness, in a material of their choosing. The reward matches the quality of the result.
 
+## Story chains
+
+A side story told over several quests, about five to start with. None are planned yet.
+
+- **The player chooses to follow it.** Each step can be accepted, dismissed, or ignored, like any other quest.
+- **It starts once per game.** The opening can be found in several ways, but stops appearing after it's been found.
+- **Each step says what to do next**, and plays differently from the ones before it.
+- **Each step is worth doing by itself**, so stopping early doesn't feel like a loss.
+- **The final reward is impressive.** For example, a masterwork, legendary, or unique weapon, or a technology that's still far out of the colony's reach.
+
 ## Styles worth adding
 
 Suggestions to balance the mix. None are decided yet.
@@ -80,6 +92,7 @@ Suggestions to balance the mix. None are decided yet.
 | Dilemma | Two visitors claim the same child, animal, or heirloom, and the player decides | Low to medium |
 | Contest | A traveling champion challenges the colony's best shooter, cook, or drinker | Medium |
 | Deduction | One of four guests is a thief, and the player has clues and one accusation | High |
+| Callback | The gambler returns a year later, rich or broke depending on who won | Low to medium |
 
 A suggested first release is about eight quests: three gambles, two graded work, and one each of restraint, dilemma, and nurturing.
 
