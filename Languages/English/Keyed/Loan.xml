@@ -42,7 +42,7 @@
 
   <!-- Asking for the loan. {0}: the share added each day. -->
   <FQ_LoanOfferLabel>Loan</FQ_LoanOfferLabel>
-  <FQ_LoanOffer>{PAWN_nameDef} sets a sealed case down between you. "{PITCH} Lend me some silver, and I'll add {0} of it for every day I'm gone. I can't tell you how many days that will be.\n\n"This case stays with you as collateral. What's inside means a great deal to me, and that's all I'll say about it. If you can't wait, open it, and we're even."</FQ_LoanOffer>
+  <FQ_LoanOffer>{PAWN_nameDef} sets a sealed case down between you. "{PITCH} Lend me some silver, and I'll add {0} of it for every day I'm gone. I can't tell you how many days that will be."\n\n"This case stays with you as collateral. What's inside means a great deal to me, and that's all I'll say about it. If you can't wait, open it, and we're even."</FQ_LoanOffer>
   <!-- {0}: an amount. {1}: what it earns each day. -->
   <FQ_LoanLend>Lend {0} silver (earns {1} each day)</FQ_LoanLend>
   <FQ_LoanTurnDown>Turn down the loan</FQ_LoanTurnDown>
@@ -52,7 +52,7 @@
   <!-- The buyer. {0}: the offer. {1}: what was lent. -->
   <FQ_LoanBuyerLabel>Buyer</FQ_LoanBuyerLabel>
   <FQ_LoanBuyerLetter>{PAWN_nameFull} of {FACTION_name} has heard about the sealed case, and wants to make you an offer for it. {PAWN_pronoun} will wait near your colony for about a day.</FQ_LoanBuyerLetter>
-  <FQ_LoanBuyer>{PAWN_nameDef} smiles a little too warmly. "A sealed case, and no idea what's in it? That must be hard to live with. I'll take it off your hands for {0} silver, right now, unopened. You only lent {1}, didn't you? {REMARK}\n\n"Or you could sit here and wait for {BORROWER_nameDef}. I'm sure {BORROWER_pronoun}'ll be back. People usually are."\n\nSelling the case settles the loan, so {BORROWER_nameDef} won't pay you.</FQ_LoanBuyer>
+  <FQ_LoanBuyer>{PAWN_nameDef} smiles a little too warmly. "A sealed case, and no idea what's in it? That must be hard to live with. I'll take it off your hands for {0} silver, right now, unopened. You only lent {1}, didn't you? {REMARK}"\n\n"Or you could sit here and wait for {BORROWER_nameDef}. I'm sure {BORROWER_pronoun}'ll be back. People usually are."\n\nSelling the case settles the loan, so {BORROWER_nameDef} won't pay you.</FQ_LoanBuyer>
   <FQ_LoanSell>Sell the case for {0} silver</FQ_LoanSell>
   <FQ_LoanSold>{PAWN_nameDef} pays, and tucks the case under one arm without looking at it. "A pleasure. No, I won't tell you what it is. You had your chance to find out."</FQ_LoanSold>
   <FQ_LoanNotSold>{PAWN_nameDef} shrugs. "Patient, are you? Then I hope {BORROWER_nameDef} is as good as you think. For your sake."</FQ_LoanNotSold>
@@ -76,7 +76,7 @@
   <!-- The second loan. {0}: how much more. {1}: the odds with it. {2}: the odds without it. -->
   <FQ_LoanSecondLabel>{PAWN_nameDef} is back early</FQ_LoanSecondLabel>
   <FQ_LoanSecondLetter>{PAWN_nameDef} is back, but not to pay. Something has gone wrong, and {PAWN_pronoun} needs to talk to you. {PAWN_pronoun} will wait near your colony for about a day.</FQ_LoanSecondLetter>
-  <FQ_LoanSecond>{PAWN_nameDef} looks like someone who hasn't slept. "{TROUBLE} I need {0} more silver, on the same terms.\n\n"With it, I'd put my chances at {1}. Without it, more like {2}. I won't lie to you: if this falls apart, I can't pay you anything. {STAKE}"</FQ_LoanSecond>
+  <FQ_LoanSecond>{PAWN_nameDef} looks like someone who hasn't slept. "{TROUBLE} I need {0} more silver, on the same terms."\n\n"With it, I'd put my chances at {1}. Without it, more like {2}. I won't lie to you: if this falls apart, I can't pay you anything. {STAKE}"</FQ_LoanSecond>
   <FQ_LoanHelp>Lend {0} more silver</FQ_LoanHelp>
   <FQ_LoanDontHelp>Refuse to lend any more</FQ_LoanDontHelp>
   <FQ_LoanHelped>{PAWN_nameDef} lets out a long breath. "I'll make this right. You'll see." {PAWN_nameDef} is already hurrying away.</FQ_LoanHelped>
@@ -90,7 +90,7 @@
   <!-- Paying it back. {0}: the payment. {1}: what was lent. -->
   <FQ_LoanReturnLabel>{PAWN_nameDef} is back</FQ_LoanReturnLabel>
   <FQ_LoanReturnLetter>{PAWN_nameDef} is back to settle the loan, and will wait near your colony for about a day.</FQ_LoanReturnLetter>
-  <FQ_LoanReturn>{PAWN_nameDef} looks at the case, and then at the seal, and smiles. "You waited. I wasn't sure you would. {STORY}\n\n"You lent me {1} silver, and I owe you {0}. It's all here."</FQ_LoanReturn>
+  <FQ_LoanReturn>{PAWN_nameDef} looks at the case, and then at the seal, and smiles. "You waited. I wasn't sure you would. {STORY}"\n\n"You lent me {1} silver, and I owe you {0}. It's all here."</FQ_LoanReturn>
   <!-- {0}: the better rate. {1}: the risk. -->
   <FQ_LoanRideOffer>{PAWN_nameDef} keeps one hand on the silver. "{PLAN} It'll take everything I have here. Would you let it ride? I'd add {0} for every day I'm gone this time. I won't pretend it's safe: there's maybe a {1} chance that I lose it all. {STAKE} What do you say?"</FQ_LoanRideOffer>
   <FQ_LoanTake>Take the {0} silver</FQ_LoanTake>
