@@ -14,7 +14,7 @@ namespace FreshQuests.Bust
         [DebugAction(Category, "bust: offer the quest", allowedGameStates = AllowedGameStates.PlayingOnMap)]
         public static void Offer()
         {
-            var slate = new Slate();
+            Slate slate = QuestSpacing.SlateForTesting();
             if (!FreshQuestsDefOf.FQ_Bust.CanRun(slate, Find.CurrentMap))
             {
                 Reject("The bust can't be offered now. It needs a colonist who can do artistic work, the research for an art bench, a faction that isn't hostile, a suitable favorite material, and no other bust quest.");

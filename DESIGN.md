@@ -18,62 +18,125 @@ These apply to every quest.
 - **Expansions are optional where possible.** A quest can require an expansion or another mod if the idea needs it.
 - **Support other popular mods where applicable.** Players use a lot of mods together, so quests should work alongside them, and make use of what they add where it fits. Using the game's own systems helps, because other mods' changes then carry over.
 
+## Spacing
+
+A mod full of quests shouldn't overwhelm players, on top of the game's own quests and those from other mods. These rules apply to every quest, and `SpacingRules.cs` has the numbers.
+
+1. **Use the game's random quest pool by default.** The storyteller decides when a quest comes, and then draws one from the pool, which other mods share. So more quests in the pool means more variety, not more quests. A quest only starts another way if its story needs it, such as the gambler, who comes with a caravan.
+2. **One of ours at a time, and at least 10 days after the last one ended.** An offer that's waiting for an answer counts. If one from the pool can't run, the game draws another quest instead, so the player doesn't miss out.
+3. **A quest from outside the pool waits until 3 days after any new quest**, including the game's and other mods'. That's the usual gap that most storytellers leave between random quests.
+4. **Ours can weigh at most 4 in the pool, all together.** The game's own quests weigh about 7 without expansions, so ours would soon crowd them out if each weighed 1. When we reach the limit, each one has to weigh less.
+
+- **We don't change the storyteller or other mods' quests.** Players chose those. It means that another quest can still arrive just after one of ours.
+- **There's no setting for how often quests come.** We can add one if players ask for it.
+- **The tests check rules 2 to 4**, including that every quest asks for room before it starts. Debug actions ignore the spacing.
+
 ## Built quests
 
-### `gambler`: The gambler (complete)
+Each quest has its pitch, a table of its paths, and the reasons behind it. Leave out how it works and any numbers that aren't in a table, because the code has those. Update the tables whenever a quest changes.
 
-A guard with a trader caravan turns out to be a gambler, and offers to bet on a coin flip. The colony bets something it owns against something from the caravan. There are up to three rounds, each for a more valuable stake than the last. Winnings are kept, and a loss ends the game, so the player decides when to stop.
+### The gambler
 
-- **Arrives with a caravan, as one of its guards.** They come and go with the caravan, and there's no extra visitor to manage. Each caravan has a 50% chance of bringing one, at most once a year.
-- **Never comes to a colony with too little to bet.** The colony needs something it can sell worth at least 300 silver.
-- **Anything that can be traded can be bet**, on both sides, including animals, slaves, and prisoners. It follows the game's trade rules, but ignores what each kind of trader would refuse to buy.
-- **Winnings are the caravan's real stock**, of about the same value, with silver to make up the difference. An earlier version won you a copy of your own item, but it felt odd to win things the caravan wasn't carrying.
-- **Limits keep the stakes interesting.** Each side bets at most five of one kind of animal, person, or item in a game, and at most two full stacks of goods. A stake is worth at most 5% of the colony's wealth, but that limit is never below 400 silver or above 5,000.
-- **One wager can be skipped to see the next.** A dull wager shouldn't end the game. Skipping only works once, and a skipped wager is gone, because unlimited skips would make the early rounds pointless.
-- **Similar things are bet together**, such as several animals, weapons, or textiles. It's how a person would make an offer. The groups are the game's own item categories, and one bet has up to three kinds of things.
-- **No group is favored, and rounds don't repeat one if they can help it.** Every group with something worth enough is equally likely, however much of it the colony owns. Early versions kept betting the goats, and a pattern like that spoils the surprise.
-- **Stakes are picked when the colonist starts talking**, so none of them can go missing first.
-- **The coin is a fair 50/50, and decided when the gambler arrives.** Reloading a save doesn't change how it lands.
-- **Not called "double or nothing",** because the prize isn't a copy and winnings are never at risk.
+A guard with a trader caravan offers to bet on a coin flip: something the colony owns against something from the caravan. There are up to three wagers, each for more than the last. Winnings are kept, and a loss ends the game, so the question is when to stop.
 
-### `bust`: The visitor sculpture (complete)
+| When | The player's choice | What happens | How it ends |
+|---|---|---|---|
+| Any wager but the last | Skip it (once a game) | That wager is gone, and the next one is offered | The game goes on, with one less prize to win |
+| Any wager | Stop, or never play | The gambler leaves with the caravan | The player keeps any winnings |
+| Any wager but the last | Bet, and win | The prize is the player's, and the next stake is bigger | The game goes on |
+| The last wager | Bet, and win | The prize is the player's | The best ending: up to three prizes |
+| Any wager | Bet, and lose | The stake is gone, but not earlier winnings | The game is over |
 
-A visitor from another faction offers to stay for a few days while the colony makes a bust in their likeness. They have a favorite material, and pay by the quality of the result. The player decides when a sculpture is good enough to hand over, or whether to risk the time and materials on a better one.
+**Why it's like this:**
 
-- **It can be turned down.** The offer is an ordinary quest, and the visitor only comes if the player accepts. It comes from the random quest pool, at most once a year, and never in the first 30 days, because it's for a colony settled enough to spend time and materials on art.
-- **It's only offered if it's possible.** The colony needs someone who can do artistic work, an art bench or the research to build one, and at least one suitable favorite material. The game's own art bench needs no research, but mods can change that. A bench doesn't have to be built yet.
-- **The visitor is a temporary colonist for five days**, like the guests in the game's own quests. They need food and a bed, but don't work, so they can't make their own sculpture. An earlier version had them camp outside like a trader, but the point is that they're staying with you. A small sculpture takes about 7 hours of work at normal speed, so there's time for a few tries.
-- **Make as many as you like, but hand over one.** Doing that ends the quest, and the visitor pays and leaves. It can be done early.
-- **When time runs out, the visitor starts to leave**, and a letter says so. A sculpture can still be handed over until they're off the map. After that the quest fails, with no loss of goodwill. If the visitor is killed, kidnapped, banished, or otherwise mistreated, it also costs 5 goodwill, like in the game's own guest quests. Arresting them has the game's usual, much worse consequences.
-- **The window shows what each sculpture would earn** before the player hands one over, so the choice is whether to try again, not a guess at the price.
-- **Artists study the visitor.** About twice a day, colonists assigned to art work seek them out to ask about their life, before going back to the bench. It gives the artist a little skill, and the visitor a small mood boost.
-- **A well-treated visitor pays more.** If their mood is 70% or higher at the handover, they pay 20% more silver and give 5 more goodwill. Below 35%, it's that much less. It never changes the heirloom, or what happens with awful work. The window says which one applies.
-- **It has to be made for this visitor**, with a special bill that's only at the art bench while they're there. Other artwork doesn't count. When the quest ends, the bills are removed, and anything half finished gives back most of its material, as canceling it would.
-- **The description is about the visitor**, not a random event like the game's other art. It mentions their name, age, work, or home, and awful work gets an unflattering one.
-- **Players see "sculpture", not "bust" or "portrait"**. "Betsy's Bust" can be read another way, and other mods add portraits and paintings. The item is a "visitor sculpture", to tell it apart from the game's own sculptures.
+- **Winnings are the caravan's real stock.** Winning a copy of your own item felt odd.
+- **Only one wager can be skipped.** A dull one shouldn't end the game, but unlimited skips would make the early wagers pointless.
+- **No kind of item is favored.** Early versions kept betting the goats, and a pattern like that spoils the surprise.
+- **The coin is decided when the gambler arrives**, so reloading a save doesn't change how it lands.
+- **It isn't called "double or nothing"**, because the prize isn't a copy and winnings are never at risk.
 
-**The favorite material** is only needed for the best reward, so it can be hard to get, but it should never be ruinous. To be chosen, it has to pass both of these:
+### The sculpture
 
-- **The colony can get it, or can spare it.** Either it can be mined on the map, harvested, or made at a workbench the colony has, or one sculpture uses at most a quarter of what's in stock. Silver and gold always have to be in stock, because a sculpture takes 500 of either.
-- **The colony can afford it.** The material for one sculpture is worth at most 5% of the colony's wealth, but that limit is never below 400 silver or above 5,000, like the gambler's. So silver needs 2,000 in stock and a wealth of 10,000, and gold needs 2,000 in stock and a wealth of 100,000.
+A visitor stays for a few days while the colony sculpts their likeness, and pays by its quality. They have a favorite material, and an heirloom to give for excellent work in it. The question is when a sculpture is good enough to hand over, and when to risk more time and materials on a better one.
 
-Ore still hidden in a mountain counts. The player may not find it in time, but the request is a hint that it's there.
+| When | The player's choice | What happens | How it ends |
+|---|---|---|---|
+| The offer | Decline it, or let it expire | The visitor never comes | Nothing gained or lost |
+| The visit | Hand over a sculpture | The visitor pays by quality, as below | The quest ends, even if there's time left |
+| The visit | Keep trying for a better one | More time and materials spent | The choice comes up again |
+| Time runs out | Hand one over before they're off the map | The same as during the visit | The same as during the visit |
+| Time runs out | Hand over nothing | The visitor goes home | Failure, with no goodwill lost |
+| Any time | Harm the visitor | The game's usual consequences | Failure, and goodwill lost |
 
-**The reward** is silver for the work, goodwill for the quality, and an heirloom as the top prize. These are the amounts for a visitor who's neither happy nor unhappy.
+| Quality | Silver | Goodwill | Heirloom, if it's in the favorite material |
+|---|---|---|---|
+| Awful | None, and the visitor refuses it | -15 | No |
+| Poor | Market value | -5 | No |
+| Normal | Market value + 200 | +5 | No |
+| Good | Market value + 400 | +10 | No |
+| Excellent | Market value + 700 | +15 | Yes |
+| Masterwork | Market value + 1,000 | +20 | Yes |
+| Legendary | Market value + 1,500 | +25 | Yes |
 
-| Quality | Silver | Goodwill |
-|---|---|---|
-| Awful | None, and the visitor refuses the sculpture | -15 |
-| Poor | The sculpture's market value | -5 |
-| Normal | Market value + 200 | +5 |
-| Good | Market value + 400 | +10 |
-| Excellent | Market value + 700 | +15 |
-| Masterwork | Market value + 1,000 | +20 |
-| Legendary | Market value + 1,500 | +25 |
+A happy visitor pays a little more, and an unhappy one a little less.
 
-- **Paying market value covers the material** at normal quality or better. The game lowers the value of poor work, so a poor sculpture in an expensive material usually loses money.
-- **The heirloom needs excellent quality or better, in the favorite material.** Each try has roughly a 2% chance of that at Artistic 6, 13% at 10, and 30% at 14.
-- **The heirloom is something the visitor carries**, a fine weapon or piece of apparel out of the ones the game gives as high-quality rewards. The player can inspect it before accepting, so they know what they're playing for. Taking it by force has the game's normal consequences.
+**Why it's like this:**
+
+- **The visitor lives with the colony.** An earlier version had them camp outside like a trader, but the point is that they're staying with you.
+- **The player sees what each sculpture would earn**, and can inspect the heirloom before accepting. The gamble is whether to try again, not a guess at the price.
+- **The favorite material can be hard to get, but never ruinous.** It's only needed for the best reward. Ore still hidden in a mountain counts, because the request is a hint that it's there.
+- **Pay is based on market value**, so normal work or better always covers the material.
+- **The sculpture's description is about the visitor**, not a random event like the game's other art.
+- **Players see "sculpture", not "bust" or "portrait".** "Betsy's Bust" can be read another way, and other mods add portraits.
+
+### The loan
+
+A stranger borrows silver and leaves a sealed case as collateral. What they owe grows every day, but they won't say when they'll be back. Like the marshmallow experiment, it tests whether the player can wait for the best return, or gives in and opens the case.
+
+| When | The player's choice | What happens | Silver | Case |
+|---|---|---|---|---|
+| The offer | Turn it down, or ignore it | The borrower leaves | Kept | None |
+| The offer | Lend some | The borrower leaves the case, and the wait begins | Lent | Held |
+| The wait | Open the case | The loan is settled | Lost | Opened, for what's inside |
+| The wait | Lose the case, or move it away | The borrower only pays back what they borrowed | Back, with no profit | Lost |
+| The buyer | Sell the case | The loan is settled | 110% to 125% back | Sold |
+| The buyer | Keep the case | The wait goes on | Still lent | Held |
+| An honest claimant | Hand over the case | Their faction repays the loan, and is grateful | Back, with no profit | Returned |
+| An honest claimant | Refuse, or ignore them | Goodwill lost, and the borrower is caught | Lost | Kept, always with valuables |
+| A lying claimant | Hand over the case | They were lying | Lost | Lost |
+| A lying claimant | Refuse, or ignore them | The wait goes on | Still lent | Held |
+| The second loan | Help | 75% chance that the borrower succeeds | More lent | Held |
+| The second loan | Refuse, or ignore them | 50% chance that the borrower succeeds | Still lent | Held |
+| The return | Take the silver, or ignore the borrower | The borrower pays, and shows what was inside if someone talks to them | 130% to 190% back | Returned |
+| The return | Let it ride (up to twice) | 10% risk the first time, and 25% the second | All lent again, at a better rate | Held |
+| The borrower fails | None | News arrives, and sometimes a raid | Lost | Kept |
+| The borrower fails, with a feud | Watch, rescue, or loot | Two groups fight outside the colony | Lost | Lost |
+
+Each loan has at most one complication: the buyer, a claimant, the second loan, or letting it ride. Having none is just as likely as each of those, which keeps a quiet wait suspenseful.
+
+**The ventures** are what the borrower wants the silver for. Each one is a story that runs through the whole quest.
+
+| Venture | Factions | Why a second loan | Why ride once | Why ride twice | Fails first | Fails after one ride | Fails after two rides | Battle |
+|---|---|---|---|---|---|---|---|---|
+| Cryptocurrency | Industrial and up | The computer caught fire | Everyone wants some, even mother | A second one, named after the cat | Everyone sells on the same afternoon | The same, and mother sells first | Someone asks what it's for | None |
+| Treasure map | Any | The other half costs more now | The chest held another map | And that one held a third | Someone had already dug there | An empty hole, and a note: "Too slow." | It leads back to the first hole | Feud, if it fails first |
+| Racing muffalo | Any | He ate a saddle | The championship | A race against a thrumbo | He ran the wrong way, very fast | He saw the crowd, and ran home | The thrumbo noticed that it was a race | None |
+| Brewery | Medieval and up | The first batch exploded | A town wants it for a festival | Three more towns, and a second brewery | The brewery explodes | The whole festival is ill, and the town takes everything | Both breweries explode | None |
+| Wedding | Any | So many cousins | The guests want weddings too | One huge wedding, to end a feud | A cousin insults another's hat | The two brides run off together | The feud is back on | Feud, whenever it fails |
+| Ransom | Any | The raiders raised the price | To rob the raiders | To free their other prisoners | They keep the brother | They were waiting | They stay behind to hold off the raiders, and aren't seen again | Raid, if it fails, or once repaid after riding |
+
+**Why it's like this:**
+
+- **The player always knows the odds or the stakes.** The borrower admits the risk before every choice, including a battle.
+- **The case hints at value without promising any.** The borrower only says that it means a great deal to them. It's never worth more than the loan, and opening a keepsake should sting.
+- **Patient players still find out what was inside**, because the borrower opens it for them.
+- **A lying claimant can be caught.** The case has a mark that the player can check against their story.
+- **Letting it ride has a risk**, or it would always be the right answer. It's worth it on average.
+- **Ventures only change the story, never the odds**, and nobody's remarks hint at how it will end. Most are funny and one is serious, so the player can't assume that every borrower is a fool.
+- **The stories have to make sense.** A failure has to explain losing everything, and the case never holds something the venture needs. Each venture also suits the borrower's technology, for medieval playthroughs.
+- **The feuding groups are made up for the fight**, like the refugees in the game's own quest. Real factions might not be enemies, and shouldn't become enemies over a loan.
+
+**Ideas for later:** the borrower pays in goods worth more than the silver, or dies and an heir comes with part of the money. A case that needs care, such as being kept frozen, was considered and dropped.
 
 ## Quests not built yet
 
@@ -81,28 +144,27 @@ None of these need the player to travel. Quest givers come to the colony, or som
 
 ### Gambles
 
-- `loan`: **The loan.** A stranger asks to borrow silver. The player chooses between a few amounts, which are increasing percentages of what the colony has. The stranger leaves a sealed case as security. The player either waits for repayment, without knowing how long it will take, or opens the case. Waiting is worthwhile, based on how much was borrowed and how long repayment took. Opening the case at best recoups the loan, but may be worth a lot less, and the loan then counts as repaid.
-- `auction`: **The blind auction.** A broker sells three covered crates, one at a time. The player gets a vague clue for each, and only enough time to bid or pass.
-- `investment`: **The investment.** An inventor asks for materials, and returns exactly a year later with a great device, a flawed one, or an apology.
-- `artifact`: **The hungry artifact.** An odd artifact (a building, in RimWorld terms) asks for offerings. Each one brings a bigger blessing, but the requests get costlier, and stopping has a price. The player decides when to walk away.
+- **The blind auction.** A broker sells three covered crates, one at a time. The player gets a vague clue for each, and only enough time to bid or pass.
+- **The investment.** An inventor asks for materials, and returns exactly a year later with a great device, a flawed one, or an apology.
+- **The hungry artifact.** An odd artifact (a building, in RimWorld terms) asks for offerings. Each one brings a bigger blessing, but the requests get costlier, and stopping has a price. The player decides when to walk away.
 
 ### Race the clock
 
 These two are close to each other. Merge them, or make them clearly different.
 
-- `box`: **Firewalled mystery box.** There's a small chance to find one for sale from a trader. Starting to hack it begins a countdown of a couple of days. Finish in time and the colony gets the loot. Fail, and the box catches fire with the loot in it. The hacking needed should be challenging for the colony, and is calculated when the countdown starts. The loot is always randomized, but worth much more than the player paid, so the pawns' time and the drama are worth it.
-- `pod`: **Sealed cargo pod.** Can be placed during map generation. Hacking it open starts a timer. Several things might be in the pod. Each has a bad effect if the timer runs out first, and a good effect or reward if the hacking finishes in time.
+- **Firewalled mystery box.** There's a small chance to find one for sale from a trader. Starting to hack it begins a countdown of a couple of days. Finish in time and the colony gets the loot. Fail, and the box catches fire with the loot in it. The hacking needed should be challenging for the colony, and is calculated when the countdown starts. The loot is always randomized, but worth much more than the player paid, so the pawns' time and the drama are worth it.
+- **Sealed cargo pod.** Can be placed during map generation. Hacking it open starts a timer. Several things might be in the pod. Each has a bad effect if the timer runs out first, and a good effect or reward if the hacking finishes in time.
 
 ### Careful nurturing
 
 These overlap as well, so consider releasing them apart.
 
-- `beast`: **Foster beast.** Someone leaves a strange egg, with care instructions that are partly wrong. The player watches how it reacts to temperature and care. Cared for well, it hatches tame. Cared for poorly, it hatches maddened. Otherwise, it hatches wild.
-- `seed`: **The seed vault.** A botanist leaves one unknown seed that needs careful growing. It could yield a rare crop, a medicine, or something that bites. It probably needs a custom plant that hides what it is until it matures.
+- **Foster beast.** Someone leaves a strange egg, with care instructions that are partly wrong. The player watches how it reacts to temperature and care. Cared for well, it hatches tame. Cared for poorly, it hatches maddened. Otherwise, it hatches wild.
+- **The seed vault.** A botanist leaves one unknown seed that needs careful growing. It could yield a rare crop, a medicine, or something that bites. It probably needs a custom plant that hides what it is until it matures.
 
 ### Discovery
 
-- `dreams`: **Sleep study.** A researcher pays to monitor the colonists' dreams. It reveals hidden traits, but the player may not be happy with what's discovered.
+- **Sleep study.** A researcher pays to monitor the colonists' dreams. It reveals hidden traits, but the player may not be happy with what's discovered.
 
 ## Story chains
 

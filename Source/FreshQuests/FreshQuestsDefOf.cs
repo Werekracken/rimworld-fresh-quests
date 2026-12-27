@@ -18,6 +18,10 @@ namespace FreshQuests
         public static RecipeDef FQ_BustSculpt;
         public static RulePackDef FQ_BustArt;
 
+        public static QuestScriptDef FQ_Loan;
+        public static JobDef FQ_LoanTalk;
+        public static ThingDef FQ_LoanCase;
+
         static FreshQuestsDefOf()
         {
             DefOfHelper.EnsureInitializedInCtor(typeof(FreshQuestsDefOf));

@@ -16,7 +16,8 @@ namespace FreshQuests.Bust
 
         protected override bool TestRunInt(Slate slate)
         {
-            return !Find.QuestManager.QuestsListForReading.Any(q => q.root == FreshQuestsDefOf.FQ_Bust && !q.Historical) && SuitableMaps().Any();
+            return !Find.QuestManager.QuestsListForReading.Any(q => q.root == FreshQuestsDefOf.FQ_Bust && !q.Historical)
+                && QuestSpacing.HasRoomInPool(slate) && SuitableMaps().Any();
         }
 
         /// <summary>The colonies with someone who can sculpt, a way to get a bench, a faction to visit from, and a material to ask for.</summary>
@@ -25,7 +26,7 @@ namespace FreshQuests.Bust
             return Find.Maps.Where(map => map.IsPlayerHome && !map.Tile.LayerDef.isSpace
                 && map.mapPawns.FreeColonistsSpawned.Any(p => !p.IsQuestLodger() && !p.skills.GetSkill(SkillDefOf.Artistic).TotallyDisabled)
                 && CanHaveBench(map)
-                && FactionsFor(map).Any()
+                && VisitingFactions.For(map).Any()
                 && FavoriteMaterial.OptionsFor(map).Any());
         }
 
@@ -40,7 +41,7 @@ namespace FreshQuests.Bust
             Quest quest = QuestGen.quest;
             Slate slate = QuestGen.slate;
             Map map = SuitableMaps().RandomElement();
-            Faction faction = FactionsFor(map).RandomElement();
+            Faction faction = VisitingFactions.For(map).RandomElement();
             Pawn visitor = quest.GeneratePawn(faction.def.basicMemberKind ?? faction.RandomPawnKind(), faction, mustBeCapableOfViolence: false, ensureNonNumericName: true, forceGenerateNewPawn: true);
             ThingDef favorite = FavoriteMaterial.OptionsFor(map).RandomElement();
             Thing heirloom = GiveHeirloom(visitor);
@@ -91,14 +92,6 @@ namespace FreshQuests.Bust
                 quest.End(QuestEndOutcome.Fail, MistreatedGoodwill, faction, inSignal: signal, sendStandardLetter: true);
             }
             quest.End(QuestEndOutcome.Fail, inSignal: "faction.BecameHostileToPlayer", signalListenMode: QuestPart.SignalListenMode.OngoingOrNotYetAccepted, sendStandardLetter: true);
-        }
-
-        /// <summary>Factions that could send someone, and whose opinion of the colony can change.</summary>
-        private static IEnumerable<Faction> FactionsFor(Map map)
-        {
-            return Find.FactionManager.GetFactions(allowHidden: false, allowDefeated: false, allowNonHumanlike: false, allowTemporary: false)
-                .Where(f => !f.IsPlayer && f.HasGoodwill && !f.def.permanentEnemy && !f.HostileTo(Faction.OfPlayer)
-                    && f.def.allowedArrivalTemperatureRange.Includes(map.mapTemperature.OutdoorTemp));
         }
 
         /// <summary>

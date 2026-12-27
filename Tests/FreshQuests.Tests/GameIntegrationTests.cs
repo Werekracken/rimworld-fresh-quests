@@ -40,18 +40,24 @@ namespace FreshQuests.Tests
         [RimWorldFact]
         public void The_game_still_has_the_defs_ours_refer_to()
         {
-            // Searching the text is much faster than loading it all as XML.
-            var gameNames = GameDefFiles()
-                .SelectMany(f => Regex.Matches(File.ReadAllText(f), "<defName>(\\w+)</defName>| Name=\"(\\w+)\""))
-                .Select(m => m.Groups[1].Value + m.Groups[2].Value).ToHashSet();
+            var everyDef = DefNames(GameDefFiles());
+            string coreFolder = Path.Combine(GameInstall.Dir, "Data", "Core");
+            var coreDefs = DefNames(GameDefFiles().Where(f => f.StartsWith(coreFolder, StringComparison.Ordinal)));
             var named = ModTextTests.Defs().SelectMany(d => d.Descendants())
                 .Where(e => !e.HasElements && NamesADef.Contains((e.Name.LocalName == "li" ? e.Parent : e).Name.LocalName) && IsInstalled(e.Attribute("MayRequire")?.Value))
-                .Select(e => e.Value)
-                .Concat(ModTextTests.Defs().Select(d => d.Attribute("ParentName")?.Value).Where(name => name != null))
+                .Select(e => (Name: e.Value, NeedsExpansion: e.Attribute("MayRequire") != null))
+                .Concat(ModTextTests.Defs().Where(d => d.Attribute("ParentName") != null).Select(d => (Name: d.Attribute("ParentName").Value, NeedsExpansion: false)))
                 .Distinct().ToList();
 
             Assert.NotEmpty(named);
-            Assert.All(named, name => Assert.Contains(name, gameNames));
+            Assert.All(named, def => Assert.Contains(def.Name, def.NeedsExpansion ? everyDef : coreDefs));
+        }
+
+        /// <summary>Searching the text is much faster than loading it all as XML.</summary>
+        private static HashSet<string> DefNames(IEnumerable<string> files)
+        {
+            return files.SelectMany(f => Regex.Matches(File.ReadAllText(f), "<defName>(\\w+)</defName>| Name=\"(\\w+)\""))
+                .Select(m => m.Groups[1].Value + m.Groups[2].Value).ToHashSet();
         }
 
         [RimWorldFact]

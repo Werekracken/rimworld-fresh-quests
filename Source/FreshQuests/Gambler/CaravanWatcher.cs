@@ -1,10 +1,8 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using RimWorld.Planet;
 using RimWorld.QuestGen;
-using UnityEngine;
 using Verse;
 using Verse.AI.Group;
 
@@ -14,20 +12,11 @@ namespace FreshQuests.Gambler
     /// Watches a map for newly arrived trader caravans, and sometimes makes one of the guards a gambler.
     /// Also draws the question mark above the gambler. RimWorld adds one of these to every map by itself.
     /// </summary>
-    [StaticConstructorOnStartup]
     public class CaravanWatcher : MapComponent
     {
         private const int CheckInterval = 60;
         private const float ChancePerCaravan = 0.5f;
         private const int MinTicksBetweenGamblers = GenDate.TicksPerYear;
-
-        /// <summary>
-        /// Turns the yellow of the game's question mark into cyan. It multiplies the picture's colors, which have
-        /// little blue, so blue is above 1. The outline stays dark, which keeps the mark as thin as the trader's.
-        /// </summary>
-        private static readonly Color MarkTint = new(0f, 1.04f, 4.5f);
-
-        private static readonly MaterialPropertyBlock MarkProperties = new();
 
         /// <summary>The caravans on the map that already had their chance.</summary>
         private List<int> seenLords = new();
@@ -49,7 +38,7 @@ namespace FreshQuests.Gambler
                 {
                     seenLords.RemoveAll(id => !lords.Any(l => l.loadID == id));
                     seenLords.Add(lords[i].loadID);
-                    if (map.IsPlayerHome && !HadGamblerRecently() && Rand.Chance(ChancePerCaravan))
+                    if (map.IsPlayerHome && !HadGamblerRecently() && QuestSpacing.HasRoomOutsidePool() && Rand.Chance(ChancePerCaravan))
                     {
                         TryStartQuest(lords[i], checkCanRun: true);
                     }
@@ -102,7 +91,7 @@ namespace FreshQuests.Gambler
                 && pawn.questTags.NullOrEmpty();
         }
 
-        /// <summary>Draws the trader's question mark above the gambler, with the same pulse but in another color.</summary>
+        /// <summary>Draws the trader's question mark above the gambler, but in another color.</summary>
         public override void MapComponentUpdate()
         {
             if (map != Find.CurrentMap || WorldRendererUtility.WorldSelected)
@@ -111,22 +100,10 @@ namespace FreshQuests.Gambler
             }
             foreach (QuestPart_Gambler part in QuestPart_Gambler.Ongoing())
             {
-                Pawn gambler = part.gambler;
-                if (gambler?.MapHeld != map || !part.CanPlayNow || gambler.Position.Fogged(map))
+                if (part.gambler?.MapHeld == map && part.CanPlayNow)
                 {
-                    continue;
+                    QuestMark.Draw(part.gambler);
                 }
-                // The position, size, and pulse match OverlayDrawer's question mark.
-                Vector3 position = gambler.DrawPos;
-                position.x += gambler.def.size.x - 0.52f;
-                position.y = AltitudeLayer.MetaOverlays.AltitudeFor() + 0.22f;
-                position.z += gambler.def.size.z - 0.45f;
-                double wave = Math.Sin((Time.realtimeSinceStartup + 397f * (gambler.thingIDNumber % 571)) * 4f);
-                float alpha = 0.3f + ((float)wave + 1f) * 0.5f * 0.7f;
-                // Set here because the game's shared materials limit colors to 1.
-                MarkProperties.SetColor(ShaderPropertyIDs.Color, new Color(MarkTint.r, MarkTint.g, MarkTint.b, alpha));
-                Material material = MaterialPool.MatFrom("UI/Overlays/QuestionMark", ShaderDatabase.MetaOverlay);
-                Graphics.DrawMesh(MeshPool.plane05, Matrix4x4.Translate(position), material, 0, null, 0, MarkProperties);
             }
         }
 

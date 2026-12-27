@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Uses the game's small crate art. It's sturdy and can't be sold, and it's worth too little for raiders to steal. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>FQ_LoanCase</defName>
+    <label>sealed case</label>
+    <description>A locked metal case, left as security for a loan. It could be forced open, but not without breaking the seal.\n\nThe borrower expects to find it at your colony, still sealed.</description>
+    <graphicData>
+      <texPath>Things/Building/Ruins/CrateSmall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8,0.8)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <resourceReadoutPriority>Uncounted</resourceReadoutPriority>
+    <tradeability>None</tradeability>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <MarketValue>50</MarketValue>
+      <Mass>10</Mass>
+      <Beauty>0</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>Open {0_label}</useLabel>
+        <useDuration>600</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>FreshQuests.Loan.CompLoanCase</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

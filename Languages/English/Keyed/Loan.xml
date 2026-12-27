@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- On the case and in the quest's tab. {0}: what was lent. {1}: what's owed. -->
+  <FQ_LoanOwed>Lent: {0} silver. Owed so far: {1} silver</FQ_LoanOwed>
+  <!-- {0}: one of the marks below. -->
+  <FQ_LoanCaseMark>It has {0}</FQ_LoanCaseMark>
+  <FQ_LoanMarkDent>a deep dent in one corner</FQ_LoanMarkDent>
+  <FQ_LoanMarkBird>a small bird painted on the lid</FQ_LoanMarkBird>
+  <FQ_LoanMarkBurn>burn marks down one side</FQ_LoanMarkBurn>
+  <FQ_LoanMarkName>a scratched-out name beside the lock</FQ_LoanMarkName>
+  <FQ_LoanMarkCloth>a strip of blue cloth tied to the handle</FQ_LoanMarkCloth>
+  <FQ_LoanMarkNotches>three notches cut into the lid</FQ_LoanMarkNotches>
+
+  <!-- Opening the case. {0}: what was lent. -->
+  <FQ_LoanOpenConfirm>Open the case? That settles the loan: {PAWN_nameDef} keeps your {0} silver, and won't come back to pay. You keep what's inside, whatever it turns out to be worth.</FQ_LoanOpenConfirm>
+  <FQ_LoanOpenedLabel>Case opened</FQ_LoanOpenedLabel>
+  <!-- {INSIDE}: one of the three below. -->
+  <FQ_LoanOpened>{PAWN_nameDef} breaks the seal and forces the lock. {INSIDE}</FQ_LoanOpened>
+  <FQ_LoanOpenedSettled>The loan is settled. {PAWN_nameDef} won't be back.</FQ_LoanOpenedSettled>
+  <!-- {0}: the goods. -->
+  <FQ_LoanInsideValuables>Inside, packed with care, is something worth protecting: {0}.</FQ_LoanInsideValuables>
+  <FQ_LoanInsideNote>A note tucked beside it says, "{0}"</FQ_LoanInsideNote>
+  <!-- {0}: something odd or personal. {1}: the goods. -->
+  <FQ_LoanInsideJunk>Inside is {0}. The rest is only there to make the case feel full: {1}.</FQ_LoanInsideJunk>
+  <FQ_LoanInsideKeepsake>Inside is {0}. It isn't worth anything to anyone else. Tucked underneath is a little money: {1}.</FQ_LoanInsideKeepsake>
+
+  <!-- The right-click menu -->
+  <FQ_LoanTalk>Talk to {PAWN_nameDef} about the loan</FQ_LoanTalk>
+  <FQ_LoanCannotTalk>{PAWN_nameDef} can't talk</FQ_LoanCannotTalk>
+  <FQ_LoanAsleep>{PAWN_nameDef} is asleep</FQ_LoanAsleep>
+
+  <!-- In every conversation -->
+  <FQ_LoanTitle>The loan</FQ_LoanTitle>
+  <FQ_LoanLater>Let me think about it</FQ_LoanLater>
+  <FQ_LoanNotEnough>not enough silver in storage</FQ_LoanNotEnough>
+  <FQ_LoanKeepCase>Keep the case</FQ_LoanKeepCase>
+  <!-- If the case is gone when someone asks about it -->
+  <FQ_LoanNothingToSee>{PAWN_nameDef} looks around. "I heard you had a certain case here. No? Then I've come a long way for nothing."</FQ_LoanNothingToSee>
+
+  <!-- The parts in capitals, such as {PITCH}, come from Defs/LoanVentureDefs. -->
+
+  <!-- Asking for the loan. {0}: the share added each day. -->
+  <FQ_LoanOfferLabel>Loan</FQ_LoanOfferLabel>
+  <FQ_LoanOffer>{PAWN_nameDef} sets a sealed case down between you. "{PITCH} Lend me some silver, and I'll add {0} of it for every day I'm gone. I can't tell you how many days that will be.\n\n"This case stays with you as collateral. What's inside means a great deal to me, and that's all I'll say about it. If you can't wait, open it, and we're even."</FQ_LoanOffer>
+  <!-- {0}: an amount. {1}: what it earns each day. -->
+  <FQ_LoanLend>Lend {0} silver (earns {1} each day)</FQ_LoanLend>
+  <FQ_LoanTurnDown>Turn down the loan</FQ_LoanTurnDown>
+  <FQ_LoanLent>{PAWN_nameDef} counts the silver twice, and slides the case over to you. "You won't regret this. It might take me a while, but I'll be back."</FQ_LoanLent>
+  <FQ_LoanTurnedDown>{PAWN_nameDef} picks the case up again. "I'd have said the same, probably. Good luck out here."</FQ_LoanTurnedDown>
+
+  <!-- The buyer. {0}: the offer. {1}: what was lent. -->
+  <FQ_LoanBuyerLabel>Buyer</FQ_LoanBuyerLabel>
+  <FQ_LoanBuyerLetter>{PAWN_nameFull} of {FACTION_name} has heard about the sealed case, and wants to make you an offer for it. {PAWN_pronoun} will wait near your colony for about a day.</FQ_LoanBuyerLetter>
+  <FQ_LoanBuyer>{PAWN_nameDef} smiles a little too warmly. "A sealed case, and no idea what's in it? That must be hard to live with. I'll take it off your hands for {0} silver, right now, unopened. You only lent {1}, didn't you? {REMARK}\n\n"Or you could sit here and wait for {BORROWER_nameDef}. I'm sure {BORROWER_pronoun}'ll be back. People usually are."\n\nSelling the case settles the loan, so {BORROWER_nameDef} won't pay you.</FQ_LoanBuyer>
+  <FQ_LoanSell>Sell the case for {0} silver</FQ_LoanSell>
+  <FQ_LoanSold>{PAWN_nameDef} pays, and tucks the case under one arm without looking at it. "A pleasure. No, I won't tell you what it is. You had your chance to find out."</FQ_LoanSold>
+  <FQ_LoanNotSold>{PAWN_nameDef} shrugs. "Patient, are you? Then I hope {BORROWER_nameDef} is as good as you think. For your sake."</FQ_LoanNotSold>
+
+  <!-- The claimant -->
+  <FQ_LoanClaimantLabel>Claimant</FQ_LoanClaimantLabel>
+  <FQ_LoanClaimantLetter>{PAWN_nameFull} of {FACTION_name} says that the sealed case at your colony was stolen, and has come to get it back. {PAWN_pronoun} will wait near your colony for about a day.</FQ_LoanClaimantLetter>
+  <FQ_LoanClaimant>"That case isn't {BORROWER_nameDef}'s to give," says {PAWN_nameDef}. "It was taken from my family. I've been asking after it in every settlement from here to the coast. {REMARK}"</FQ_LoanClaimant>
+  <!-- {0}: a mark on the case, which might be wrong. -->
+  <FQ_LoanClaimMark>You ask how anyone could tell. "It has {0}," says {PAWN_nameDef}. "I'd know it anywhere. Go and look."</FQ_LoanClaimMark>
+  <FQ_LoanClaimVague>You ask how anyone could tell. "It's a case," says {PAWN_nameDef}. "Metal. Locked. I'd know it if I saw it. Why, don't you believe me?"</FQ_LoanClaimVague>
+  <!-- {0}: what was lent. {1} and {2}: changes in goodwill. -->
+  <FQ_LoanClaimStakes>If it's true and you return the case, {FACTION_name} will repay the {0} silver you lent, and be grateful ({1} goodwill). If it's true and you refuse, they'll remember it ({2} goodwill), and {BORROWER_nameDef} may not get away for long enough to pay you.\n\nIf it's a lie and you hand over the case, you'll have nothing.</FQ_LoanClaimStakes>
+  <FQ_LoanGiveUp>Hand over the case</FQ_LoanGiveUp>
+  <!-- {0}: what was lent. -->
+  <FQ_LoanGaveToOwner>{PAWN_nameDef} runs a hand over the lid, and says nothing for a while. "Thank you. You didn't have to believe me." {PAWN_nameDef} counts out {0} silver. "{FACTION_name} won't let you lose out for doing the right thing."</FQ_LoanGaveToOwner>
+  <FQ_LoanGaveToLiar>{PAWN_nameDef} grabs the case, and can't quite hide a grin. "My poor family will be so relieved." It's only later that you hear the truth: nobody in {FACTION_name} was missing a case. You've lost it, and the {0} silver with it.</FQ_LoanGaveToLiar>
+  <FQ_LoanRefusedOwner>{PAWN_nameDef} looks at you for a long moment. "Then you're no better than {BORROWER_nameDef}. We'll find {BORROWER_objective}, you know. Don't wait up for your silver."</FQ_LoanRefusedOwner>
+  <FQ_LoanRefusedLiar>{PAWN_nameDef} starts to argue, and then thinks better of it. "Worth a try," {PAWN_pronoun} mutters, and wanders off.</FQ_LoanRefusedLiar>
+
+  <!-- The second loan. {0}: how much more. {1}: the odds with it. {2}: the odds without it. -->
+  <FQ_LoanSecondLabel>{PAWN_nameDef} is back early</FQ_LoanSecondLabel>
+  <FQ_LoanSecondLetter>{PAWN_nameDef} is back, but not to pay. Something has gone wrong, and {PAWN_pronoun} needs to talk to you. {PAWN_pronoun} will wait near your colony for about a day.</FQ_LoanSecondLetter>
+  <FQ_LoanSecond>{PAWN_nameDef} looks like someone who hasn't slept. "{TROUBLE} I need {0} more silver, on the same terms.\n\n"With it, I'd put my chances at {1}. Without it, more like {2}. I won't lie to you: if this falls apart, I can't pay you anything. {STAKE}"</FQ_LoanSecond>
+  <FQ_LoanHelp>Lend {0} more silver</FQ_LoanHelp>
+  <FQ_LoanDontHelp>Refuse to lend any more</FQ_LoanDontHelp>
+  <FQ_LoanHelped>{PAWN_nameDef} lets out a long breath. "I'll make this right. You'll see." {PAWN_nameDef} is already hurrying away.</FQ_LoanHelped>
+  <FQ_LoanNotHelped>{PAWN_nameDef} nods slowly. "No, that's fair. I'll do what I can with what's left."</FQ_LoanNotHelped>
+
+  <!-- {STAKE}: what else could happen if the borrower fails -->
+  <FQ_LoanStakeCase>You'd have the case, and that's all.</FQ_LoanStakeCase>
+  <FQ_LoanStakeRaid>You'd have the case, but you could have raiders at your door too.</FQ_LoanStakeRaid>
+  <FQ_LoanStakeFeud>You could lose the case too, because I'd owe people who'd fight over anything of mine.</FQ_LoanStakeFeud>
+
+  <!-- Paying it back. {0}: the payment. {1}: what was lent. -->
+  <FQ_LoanReturnLabel>{PAWN_nameDef} is back</FQ_LoanReturnLabel>
+  <FQ_LoanReturnLetter>{PAWN_nameDef} is back to settle the loan, and will wait near your colony for about a day.</FQ_LoanReturnLetter>
+  <FQ_LoanReturn>{PAWN_nameDef} looks at the case, and then at the seal, and smiles. "You waited. I wasn't sure you would. {STORY}\n\n"You lent me {1} silver, and I owe you {0}. It's all here."</FQ_LoanReturn>
+  <!-- {0}: the better rate. {1}: the risk. -->
+  <FQ_LoanRideOffer>{PAWN_nameDef} keeps one hand on the silver. "{PLAN} It'll take everything I have here. Would you let it ride? I'd add {0} for every day I'm gone this time. I won't pretend it's safe: there's maybe a {1} chance that I lose it all. {STAKE} What do you say?"</FQ_LoanRideOffer>
+  <FQ_LoanTake>Take the {0} silver</FQ_LoanTake>
+  <FQ_LoanRide>Let it ride (lend all {0} silver again)</FQ_LoanRide>
+  <FQ_LoanRiding>{PAWN_nameDef} puts the silver away again. "You've got nerve. Look after that case for me."</FQ_LoanRiding>
+  <!-- {INSIDE}: what was in the case. -->
+  <FQ_LoanRepaid>{PAWN_nameDef} hands over the silver, and takes the case back. "I suppose you've earned a look." {PAWN_nameDef} breaks the seal and lifts the lid. {INSIDE}\n\nThen {PAWN_nameDef} shuts it again, and shakes your hand.</FQ_LoanRepaid>
+  <!-- If the case is gone. {0}: the payment. -->
+  <FQ_LoanReturnNoCase>{PAWN_nameDef} looks around for the case, and stops smiling. "It's not here, is it? Then you'll get back what you lent me, {0} silver, and not one piece more."</FQ_LoanReturnNoCase>
+  <FQ_LoanRepaidNoCase>{PAWN_nameDef} drops the silver at your feet. "I'd have told you what was in it, you know."</FQ_LoanRepaidNoCase>
+
+  <!-- If nobody talked to them. {0}: the payment. -->
+  <FQ_LoanLeftLabel>Loan repaid</FQ_LoanLeftLabel>
+  <FQ_LoanLeftLetter>{PAWN_nameDef} got tired of waiting to talk to someone. {PAWN_pronoun} left {0} silver to settle the loan, and went home.</FQ_LoanLeftLetter>
+
+  <!-- If the borrower isn't coming back -->
+  <FQ_LoanLostLabel>Loan lost</FQ_LoanLostLabel>
+  <FQ_LoanLostRuined>News has reached you about {PAWN_nameDef}. {STORY}\n\nYour silver is gone, and {PAWN_nameDef} won't be able to pay you back.</FQ_LoanLostRuined>
+  <FQ_LoanLostCaught>Word has reached you that {PAWN_nameDef} was caught by the people the case was stolen from. {PAWN_pronoun} won't be paying you back.</FQ_LoanLostCaught>
+  <FQ_LoanLostGone>{PAWN_nameDef} isn't coming back, and neither is your silver.</FQ_LoanLostGone>
+  <FQ_LoanLostKeepCase>The case is yours now. Select a colonist and right-click it to see what it was worth.</FQ_LoanLostKeepCase>
+
+  <!-- If it ends in a raid -->
+  <FQ_LoanLostRaid>The raiders found out who was paying. Expect them at your colony within hours.</FQ_LoanLostRaid>
+  <FQ_LoanRaidLetter>The raiders who dealt with {PAWN_nameDef} have followed the trail of silver to your colony.</FQ_LoanRaidLetter>
+
+  <!-- If two groups fight over the case -->
+  <FQ_LoanFeudCase>Someone from {FIRST_name} slipped into your colony to take the case, and someone from {SECOND_name} tried to stop them. The case was smashed open in the struggle, and what was inside is lost. Now both sides have sent fighters to settle it, and they're about to meet right outside your colony.</FQ_LoanFeudCase>
+  <FQ_LoanFeudNoCase>Fighters from {FIRST_name} and {SECOND_name} are both on their way to your colony for the case. It isn't here, but they're about to find each other.</FQ_LoanFeudNoCase>
+  <FQ_LoanFeudLoot>Neither side is your enemy, unless you harm them. You can stay out of it, and whoever falls won't need their belongings any more.</FQ_LoanFeudLoot>
+  <!-- If they can't come -->
+  <FQ_LoanFeudNobody>Nobody has come to collect the case, though. Perhaps they're too busy blaming each other.</FQ_LoanFeudNobody>
+
+</LanguageData>

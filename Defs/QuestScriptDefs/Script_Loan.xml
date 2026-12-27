@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The borrower comes to ask in person, so there's nothing to accept, and the quest sends its own letter. -->
+  <QuestScriptDef>
+    <defName>FQ_Loan</defName>
+    <rootSelectionWeight>1</rootSelectionWeight>
+    <rootEarliestDay>20</rootEarliestDay>
+    <minRefireDays>60</minRefireDays>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>false</sendAvailableLetter>
+    <affectedByPoints>false</affectedByPoints>
+    <neverPossibleInSpace>true</neverPossibleInSpace>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->The Loan</li>
+        <li>questName->The Sealed Case</li>
+        <li>questName->[borrower_nameDef]'s Loan</li>
+        <li>questName->[borrower_nameDef]'s Promise</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->[borrower_nameFull] of [faction_name] has come to ask for a loan to [purpose], and has brought a sealed case as security.\n\nYou choose how much to lend. Every day adds [dailyRate] of it to what [borrower_nameDef] owes you, but [borrower_pronoun] can't say when [borrower_pronoun] will be back to pay. Until then, keep the case at your colony. If it's missing when [borrower_pronoun] returns, you'll only get back what you lent.\n\nIf you don't want to wait, a colonist can open the case. That settles the loan, and you keep what's inside. There's no telling what it's worth.\n\nTo talk about it, select a colonist and right-click [borrower_nameDef]. [borrower_pronoun] will wait near your colony for about a day.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="FreshQuests.Loan.QuestNode_Root_Loan" />
+  </QuestScriptDef>
+
+</Defs>

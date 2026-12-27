@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <JobDef>
+    <defName>FQ_LoanTalk</defName>
+    <driverClass>FreshQuests.Loan.JobDriver_TalkAboutLoan</driverClass>
+    <reportString>talking to TargetA about a loan.</reportString>
+  </JobDef>
+
+</Defs>

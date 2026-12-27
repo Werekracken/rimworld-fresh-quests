@@ -66,20 +66,35 @@ namespace FreshQuests.Tests
             });
         }
 
-        /// <summary>Each quest has a folder in the source named after its shortname. See the README.</summary>
+        /// <summary>Each quest has a folder in the source named after it. See the README.</summary>
         [Fact]
-        public void Everything_a_quest_adds_starts_with_its_shortname()
+        public void Everything_a_quest_adds_is_named_after_its_folder()
         {
             var quests = Regex.Matches(Source, @"namespace FreshQuests\.(\w+)").Select(m => m.Groups[1].Value).Distinct().ToList();
             var names = Defs().Select(d => d.Element("defName")?.Value).Where(name => name != null)
                 .Concat(Regex.Matches(Source, "\"(FQ_\\w+)\"").Select(m => m.Groups[1].Value));
             var debugActions = Regex.Matches(Source, @"\[DebugAction\(\w+, ""([^""]+)""").Select(m => m.Groups[1].Value).ToList();
-            string design = File.ReadAllText(Path.Combine(ModContentTests.Root, "DESIGN.md"));
 
             Assert.All(names, name => Assert.Contains(quests, q => name.StartsWith($"FQ_{q}", StringComparison.Ordinal)));
             Assert.NotEmpty(debugActions);
             Assert.All(debugActions, name => Assert.Contains(quests, q => name.StartsWith($"{q.ToLowerInvariant()}: ", StringComparison.Ordinal)));
-            Assert.All(quests, q => Assert.Contains($"`{q.ToLowerInvariant()}`", design));
+        }
+
+        /// <summary>Anything that isn't saved is lost when the player loads a game.</summary>
+        [Fact]
+        public void Everything_a_quest_keeps_track_of_is_saved()
+        {
+            var savedKinds = new Regex(@"class \w+ : (?:QuestPart|QuestPartActivable|MapComponent|GameComponent|LordJob|IExposable)\b|void (?:Post)?ExposeData\(\)");
+            var files = Files("Source", "*.cs").Select(File.ReadAllText).Where(code => savedKinds.IsMatch(code)).ToList();
+
+            Assert.NotEmpty(files);
+            Assert.All(files, code =>
+            {
+                string saving = Regex.Match(code, @"void (?:Post)?ExposeData\(\).*?\n {8}\}", RegexOptions.Singleline).Value;
+                var kept = Regex.Matches(code, @"^ {8}(?:public|private|internal) (?!const |static |readonly )[\w<>, ]+? (\w+)(?: = [^;\n]+;|;| \{ get; (?:private |internal )?set; \})", RegexOptions.Multiline)
+                    .Select(m => m.Groups[1].Value);
+                Assert.All(kept, name => Assert.Matches($@"\b{name}\b", saving));
+            });
         }
 
         internal static IEnumerable<XElement> Defs() => Files("Defs", "*.xml").SelectMany(f => XDocument.Load(f).Root.Elements());

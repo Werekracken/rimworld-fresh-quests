@@ -13,8 +13,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Include="..\..\Source\FreshQuests\SpacingRules.cs" Link="Mod\SpacingRules.cs" />
     <Compile Include="..\..\Source\FreshQuests\Gambler\StakeLadder.cs" Link="Mod\StakeLadder.cs" />
     <Compile Include="..\..\Source\FreshQuests\Bust\BustRules.cs" Link="Mod\BustRules.cs" />
+    <Compile Include="..\..\Source\FreshQuests\Loan\LoanRules.cs" Link="Mod\LoanRules.cs" />
   </ItemGroup>
 
   <ItemGroup>
