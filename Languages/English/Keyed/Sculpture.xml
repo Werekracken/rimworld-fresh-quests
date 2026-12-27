@@ -20,9 +20,9 @@
   <FQ_SculptureNoneYet>{PAWN_nameDef} turns {PAWN_possessive} head to one side, and then the other. "Is it finished? No? Take your time, but not too much of it. And remember, I do love {MATERIAL}."</FQ_SculptureNoneYet>
   <FQ_SculptureChoose>{PAWN_nameDef} rubs {PAWN_possessive} hands together. "Let's see me, then."\n\n{PAWN_nameDef} will take one sculpture, and then leave. The favorite material is {MATERIAL}.</FQ_SculptureChoose>
   <!-- How the stay has been, which changes what they pay. The numbers match SculptureRules.cs. -->
-  <FQ_SculptureHappy>{PAWN_nameDef} has loved staying here, and will pay 20% more silver and give 5 more goodwill. Any offers shown here include that.</FQ_SculptureHappy>
+  <FQ_SculptureHappy>{PAWN_nameDef} has loved staying here, and will pay a 20% bigger bonus for good work and give 5 more goodwill. Any offers shown here include that.</FQ_SculptureHappy>
   <FQ_SculptureFine>{PAWN_nameDef} has no complaints about staying here. A happier guest would pay more, and an unhappy one would pay less.</FQ_SculptureFine>
-  <FQ_SculptureUnhappy>{PAWN_nameDef} hasn't enjoyed staying here, and will pay 20% less silver and give 5 less goodwill. Any offers shown here include that.</FQ_SculptureUnhappy>
+  <FQ_SculptureUnhappy>{PAWN_nameDef} hasn't enjoyed staying here, and will pay a 20% smaller bonus for good work and give 5 less goodwill. Any offers shown here include that.</FQ_SculptureUnhappy>
   <!-- Has to fit on one line. {0}: the sculpture's quality and material. {1}: what they'd give for it. -->
   <FQ_SculptureOption>{0}: {1}</FQ_SculptureOption>
   <!-- {0}: a quality. {1}: a material. -->

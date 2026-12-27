@@ -12,9 +12,6 @@ namespace FreshQuests.Sculpture
     /// </summary>
     public class QuestPart_Sculpture : QuestPart
     {
-        /// <summary>How long an artist waits before studying the visitor again. About twice a day.</summary>
-        private const int StudyInterval = 10 * GenDate.TicksPerHour;
-
         public Pawn visitor;
 
         /// <summary>Where they come from. Their own faction is the player's while they stay.</summary>
@@ -57,7 +54,14 @@ namespace FreshQuests.Sculpture
 
         public bool HasHeirloom => heirloom is { Destroyed: false } && visitor?.inventory?.innerContainer.Contains(heirloom) == true;
 
-        public bool ReadyToStudy(Pawn artist) => !lastStudied.TryGetValue(artist.thingIDNumber, out int tick) || Find.TickManager.TicksGame >= tick + StudyInterval;
+        public bool ReadyToStudy(Pawn artist)
+        {
+            int now = Find.TickManager.TicksGame;
+            return SculptureRules.IsReadyToStudy(
+                now - quest.acceptanceTick,
+                lastStudied.TryGetValue(artist.thingIDNumber, out int tick) ? now - tick : null,
+                lastStudied.Count > 0 ? now - lastStudied.Values.Max() : null);
+        }
 
         public void Notify_Studied(Pawn artist) => lastStudied[artist.thingIDNumber] = Find.TickManager.TicksGame;
 

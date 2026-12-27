@@ -78,7 +78,7 @@ A visitor stays for a few days while the colony sculpts their likeness, and pays
 | Masterwork | Market value + 1,000 | +20 | Yes |
 | Legendary | Market value + 1,500 | +25 | Yes |
 
-A happy visitor pays a little more, and an unhappy one a little less.
+A happy visitor pays a bigger bonus on top of market value and gives more goodwill, and an unhappy one less of both.
 
 **Why it's like this:**
 

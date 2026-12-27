@@ -11,6 +11,17 @@ namespace FreshQuests.Sculpture
         /// <summary>One sculpture uses at most this share of the colony's stock, unless it can get more of the material.</summary>
         private const float SpareShare = 0.25f;
 
+        private const int TicksPerHour = 2500;
+
+        /// <summary>How long the visitor has to settle in before artists come to study them.</summary>
+        private const int SettleInTicks = 6 * TicksPerHour;
+
+        /// <summary>How long an artist waits before studying the visitor again.</summary>
+        private const int SameArtistTicks = 5 * TicksPerHour;
+
+        /// <summary>How long the visitor is left alone by every artist, so that a colony full of them takes turns.</summary>
+        private const int AnyArtistTicks = 2 * TicksPerHour;
+
         private const int Awful = 0;
         private const int Excellent = 4;
 
@@ -20,7 +31,9 @@ namespace FreshQuests.Sculpture
         /// <summary>Below this, they're unhappy. It's also where most people are at risk of a mental break.</summary>
         private const float UnhappyMood = 0.35f;
 
-        private const float MoodSilver = 0.2f;
+        /// <summary>How much of the bonus for quality mood adds or takes away. It leaves the market value alone, or else an expensive material would earn far more.</summary>
+        private const int MoodBonusPercent = 20;
+
         private const int MoodGoodwill = 5;
 
         private static readonly int[] Bonus = { 0, 0, 200, 400, 700, 1000, 1500 };
@@ -58,6 +71,15 @@ namespace FreshQuests.Sculpture
             return canGet && material.Needed * material.UnitValue <= StakeLadder.CapFor(colonyWealth);
         }
 
+        /// <summary>Whether an artist can go and study the visitor, without pestering them.</summary>
+        /// <param name="sinceArrival">Ticks since the visitor came.</param>
+        /// <param name="sinceThisArtist">Ticks since this artist last studied them, or null if they never have.</param>
+        /// <param name="sinceAnyArtist">Ticks since any artist did, or null if nobody has.</param>
+        public static bool IsReadyToStudy(int sinceArrival, int? sinceThisArtist, int? sinceAnyArtist)
+        {
+            return sinceArrival >= SettleInTicks && (sinceThisArtist ?? SameArtistTicks) >= SameArtistTicks && (sinceAnyArtist ?? AnyArtistTicks) >= AnyArtistTicks;
+        }
+
         /// <summary>How a visitor in this mood feels about their stay.</summary>
         /// <param name="mood">The visitor's mood, from 0 to 1.</param>
         public static Stay StayFor(float mood) => mood >= HappyMood ? Stay.Happy : mood < UnhappyMood ? Stay.Unhappy : Stay.Fine;
@@ -73,7 +95,7 @@ namespace FreshQuests.Sculpture
             {
                 return new Payment(false, 0, Goodwill[Awful], false);
             }
-            int silver = (int)((marketValue + Bonus[quality]) * (1f + ((int)stay * MoodSilver)));
+            int silver = (int)marketValue + (Bonus[quality] * (100 + ((int)stay * MoodBonusPercent)) / 100);
             return new Payment(true, silver, Goodwill[quality] + ((int)stay * MoodGoodwill), isFavorite && quality >= Excellent);
         }
     }

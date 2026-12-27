@@ -80,15 +80,38 @@ namespace FreshQuests.Tests
         [Fact]
         public void A_happy_guest_pays_more_and_an_unhappy_one_pays_less()
         {
-            Assert.Equal(new SculptureRules.Payment(true, 720, 15, false), SculptureRules.PaymentFor(3, 200f, isFavorite: true, Stay.Happy));
+            Assert.Equal(new SculptureRules.Payment(true, 680, 15, false), SculptureRules.PaymentFor(3, 200f, isFavorite: true, Stay.Happy));
             Assert.Equal(new SculptureRules.Payment(true, 600, 10, false), SculptureRules.PaymentFor(3, 200f, isFavorite: true, Stay.Fine));
-            Assert.Equal(new SculptureRules.Payment(true, 480, 5, false), SculptureRules.PaymentFor(3, 200f, isFavorite: true, Stay.Unhappy));
+            Assert.Equal(new SculptureRules.Payment(true, 520, 5, false), SculptureRules.PaymentFor(3, 200f, isFavorite: true, Stay.Unhappy));
+        }
+
+        [Theory]
+        [InlineData(160f)]
+        [InlineData(5058f)] // Made of gold.
+        public void Mood_changes_the_pay_by_the_same_amount_for_any_material(float marketValue)
+        {
+            Assert.Equal((int)marketValue + 240, SculptureRules.PaymentFor(2, marketValue, isFavorite: false, Stay.Happy).Silver);
+            Assert.Equal((int)marketValue + 160, SculptureRules.PaymentFor(2, marketValue, isFavorite: false, Stay.Unhappy).Silver);
         }
 
         [Fact]
         public void A_good_stay_cannot_make_up_for_awful_work()
         {
             Assert.Equal(new SculptureRules.Payment(false, 0, -15, false), SculptureRules.PaymentFor(0, 80f, isFavorite: true, Stay.Happy));
+        }
+
+        [Theory]
+        [InlineData(5, null, null, false)] // Still settling in.
+        [InlineData(6, null, null, true)]
+        [InlineData(20, 4, 4, false)] // This artist was just here.
+        [InlineData(20, 5, 5, true)]
+        [InlineData(20, null, 1, false)] // Another artist was just here.
+        [InlineData(20, null, 2, true)]
+        [InlineData(20, 8, 1, false)]
+        public void Artists_let_the_visitor_settle_in_and_leave_gaps_between_chats(int sinceArrival, int? sinceThisArtist, int? sinceAnyArtist, bool expected)
+        {
+            const int hour = 2500;
+            Assert.Equal(expected, SculptureRules.IsReadyToStudy(sinceArrival * hour, sinceThisArtist * hour, sinceAnyArtist * hour));
         }
     }
 }

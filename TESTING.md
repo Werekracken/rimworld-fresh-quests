@@ -73,7 +73,7 @@ Use a colony with an art bench and an artist. These are in the same menu:
 | sculpture: make one of each quality | Drops seven sculptures of the visitor in their favorite material, and an excellent wooden one |
 | sculpture: run out of time | Makes the visitor start to leave |
 
-- [ ] **Play it through:** the visitor lives with you, artists study them, and the sculptures and their descriptions suit them. They pay what the window says, and leave.
+- [ ] **Play it through:** the visitor lives with you, artists study them now and then without chasing them around, and the sculptures and their descriptions suit them. They pay what the window says, and leave.
 - [ ] **Do badly:** hand over awful work, run out of time, and harm the visitor.
 
 ### The loan
