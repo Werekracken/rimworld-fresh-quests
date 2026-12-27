@@ -23,6 +23,9 @@ namespace FreshQuests.Gambler
 
         public ThingDef Def => sample.def;
 
+        /// <summary>What sets it apart from every other supply. The ID is only for a single item, person, or animal, and is 0 for goods.</summary>
+        public (ThingDef Def, ThingDef Stuff, int ThingId) Key { get; }
+
         public int Total { get; }
 
         public float UnitValue { get; }
@@ -54,6 +57,7 @@ namespace FreshQuests.Gambler
         private Supply(List<Thing> things)
         {
             this.things = things;
+            Key = KeyOf(things[0]);
             sample = things[0].GetInnerIfMinified();
             Total = things.Sum(t => t.stackCount);
             // Worn stacks are worth less than fresh ones, so use the average.
@@ -65,10 +69,12 @@ namespace FreshQuests.Gambler
             // In a fixed order, because the map can list its things differently after a reload.
             return things
                 .OrderBy(t => t.GetInnerIfMinified().def.index).ThenBy(t => t.thingIDNumber)
-                .GroupBy(t => (t.def, t.Stuff, single: t.def.stackLimit > 1 ? 0 : t.thingIDNumber))
+                .GroupBy(KeyOf)
                 .Select(g => new Supply(g.ToList()))
                 .ToList();
         }
+
+        private static (ThingDef Def, ThingDef Stuff, int ThingId) KeyOf(Thing thing) => (thing.def, thing.Stuff, thing.def.stackLimit > 1 ? 0 : thing.thingIDNumber);
 
         public GamblerWindow.Row RowFor(int count) => new(things[0], LabelFor(count));
 

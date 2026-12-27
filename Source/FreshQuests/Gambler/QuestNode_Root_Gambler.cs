@@ -25,12 +25,10 @@ namespace FreshQuests.Gambler
             slate.Set("map", gambler.Map);
             slate.Set("faction", gambler.Faction);
 
-            var part = new QuestPart_Gambler { gambler = gambler, stakeSeed = Rand.Int };
-            for (int i = 0; i < StakeLadder.Rounds; i++)
-            {
-                part.wins.Add(Rand.Bool);
-            }
-            quest.AddPart(part);
+            GamblerTaleDef tale = StoryHistory.Pick<GamblerTaleDef>();
+            slate.Set("rumor", tale.rumor.Formatted(gambler.Named("PAWN")).Resolve());
+
+            quest.AddPart(new QuestPart_Gambler { gambler = gambler, tale = tale, stakeSeed = Rand.Int });
 
             // The bet is off as soon as they can't be talked to anymore.
             foreach (string signal in new[]

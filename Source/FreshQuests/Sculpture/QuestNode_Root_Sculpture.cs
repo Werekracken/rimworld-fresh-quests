@@ -46,6 +46,9 @@ namespace FreshQuests.Sculpture
             ThingDef favorite = FavoriteMaterial.OptionsFor(map).RandomElement();
             Thing heirloom = GiveHeirloom(visitor);
 
+            SculptureStoryDef story = StoryHistory.Pick<SculptureStoryDef>();
+            StoryHistory.Add(story);
+
             slate.Set("map", map);
             slate.Set("faction", faction);
             slate.Set("visitor", visitor);
@@ -54,6 +57,9 @@ namespace FreshQuests.Sculpture
             slate.Set("hasHeirloom", heirloom != null);
             slate.Set("stayTicks", StayTicks);
             slate.Set("billLabel", FreshQuestsDefOf.FQ_SculptureMake.label);
+            slate.Set("reason", Tell(story.reason));
+            slate.Set("arrivalRemark", Tell(story.arrival));
+            slate.Set("emptyHandedRemark", Tell(story.emptyHanded));
 
             var visitors = new List<Pawn> { visitor };
             quest.ExtraFaction(faction, visitors, ExtraFactionType.HomeFaction);
@@ -69,6 +75,7 @@ namespace FreshQuests.Sculpture
             quest.AddPart(new QuestPart_Sculpture
             {
                 visitor = visitor,
+                story = story,
                 faction = faction,
                 favorite = favorite,
                 heirloom = heirloom,
@@ -92,6 +99,8 @@ namespace FreshQuests.Sculpture
                 quest.End(QuestEndOutcome.Fail, MistreatedGoodwill, faction, inSignal: signal, sendStandardLetter: true);
             }
             quest.End(QuestEndOutcome.Fail, inSignal: "faction.BecameHostileToPlayer", signalListenMode: QuestPart.SignalListenMode.OngoingOrNotYetAccepted, sendStandardLetter: true);
+
+            string Tell(string text) => text.Formatted(visitor.Named("PAWN")).Resolve();
         }
 
         /// <summary>

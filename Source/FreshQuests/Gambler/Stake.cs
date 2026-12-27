@@ -7,8 +7,8 @@ using Verse.AI.Group;
 namespace FreshQuests.Gambler
 {
     /// <summary>
-    /// What the colony bets in one round, and what the caravan puts up against it. Stakes are picked when
-    /// the bet starts, and RimWorld is paused until it ends, so they can't go missing and aren't saved.
+    /// What the colony bets in one round, and what the caravan puts up against it. RimWorld is paused while the
+    /// player looks at one, so nothing in it can go missing. They're only saved while the player thinks about it.
     /// </summary>
     public sealed class Stake
     {
@@ -41,19 +41,77 @@ namespace FreshQuests.Gambler
         /// <param name="checkBeliefs">Whether to leave out what this colonist's beliefs forbid them to trade.</param>
         public static List<Stake> ChooseFor(Pawn gambler, Pawn negotiator, bool checkBeliefs = true)
         {
-            Pawn trader = TraderOf(gambler);
-            if (trader == null)
+            return Supplies.For(gambler, negotiator, checkBeliefs) is { } supplies
+                ? supplies.StakesFrom(StakeLadder.Choose(supplies.ColonyEntries, supplies.CaravanEntries, supplies.SilverTotal, CapFor(gambler), RandomIndex))
+                : new List<Stake>();
+        }
+
+        /// <summary>Goes back to the wagers that were left when the player went to think about it, with others in place of any that aren't possible anymore.</summary>
+        /// <param name="waiting">The wagers that were left. The first is the one the player has seen.</param>
+        /// <param name="gambler">The gambler, who is with a trader caravan.</param>
+        /// <param name="negotiator">The colonist making the bet, who might not be the same one as before.</param>
+        /// <param name="isSame">Whether the first is still the one the player has seen.</param>
+        public static List<Stake> Resume(List<SavedStake> waiting, Pawn gambler, Pawn negotiator, out bool isSame)
+        {
+            isSame = false;
+            if (Supplies.For(gambler, negotiator, checkBeliefs: true) is not { } supplies)
             {
                 return new List<Stake>();
             }
-            var things = Tradeables(trader, negotiator, checkBeliefs);
-            List<Supply> colony = Supply.Group(things.Colony);
-            List<Supply> caravan = Supply.Group(things.Caravan);
-            Supply silver = caravan.Find(s => s.Def == ThingDefOf.Silver);
-            caravan.Remove(silver);
-            float cap = StakeLadder.CapFor(gambler.Map.wealthWatcher.WealthTotal);
-            return StakeLadder.Choose(colony.ConvertAll(s => s.Entry), caravan.ConvertAll(s => s.Entry), silver?.Total ?? 0, cap, n => Rand.Range(0, n))
-                .ConvertAll(b => new Stake(new Lot(PartsOf(b.Stake, colony)), new Lot(PartsOf(b.Prize, caravan).Append((silver, b.Silver)))));
+            var bets = StakeLadder.Resume(waiting.ConvertAll(supplies.BetFrom), supplies.ColonyEntries, supplies.CaravanEntries, supplies.SilverTotal, CapFor(gambler), RandomIndex, out isSame);
+            return supplies.StakesFrom(bets);
+        }
+
+        public SavedStake Save() => new() { bet = bet.Save(), prize = prize.Save() };
+
+        private static float CapFor(Pawn gambler) => StakeLadder.CapFor(gambler.Map.wealthWatcher.WealthTotal);
+
+        private static int RandomIndex(int count) => Rand.Range(0, count);
+
+        /// <summary>What each side has to bet right now. The silver is apart from the rest of the caravan's stock, and null if there's none.</summary>
+        private sealed record Supplies(List<Supply> Colony, List<Supply> Caravan, Supply Silver)
+        {
+            public List<StakeLadder.Entry> ColonyEntries => Colony.ConvertAll(s => s.Entry);
+
+            public List<StakeLadder.Entry> CaravanEntries => Caravan.ConvertAll(s => s.Entry);
+
+            public int SilverTotal => Silver?.Total ?? 0;
+
+            /// <summary>Null if the trader is gone.</summary>
+            public static Supplies For(Pawn gambler, Pawn negotiator, bool checkBeliefs)
+            {
+                Pawn trader = TraderOf(gambler);
+                if (trader == null)
+                {
+                    return null;
+                }
+                var things = Tradeables(trader, negotiator, checkBeliefs);
+                List<Supply> caravan = Supply.Group(things.Caravan);
+                Supply silver = caravan.Find(s => s.Def == ThingDefOf.Silver);
+                caravan.Remove(silver);
+                return new Supplies(Supply.Group(things.Colony), caravan, silver);
+            }
+
+            public List<Stake> StakesFrom(List<StakeLadder.Bet> bets)
+            {
+                return bets.ConvertAll(b => new Stake(new Lot(PartsOf(b.Stake, Colony)), new Lot(PartsOf(b.Prize, Caravan).Append((Silver, b.Silver)))));
+            }
+
+            /// <summary>Null if anything in it is gone.</summary>
+            public StakeLadder.Bet BetFrom(SavedStake saved)
+            {
+                var silver = saved.prize.Where(p => p.def == ThingDefOf.Silver).ToList();
+                var goods = saved.prize.Except(silver).ToList();
+                StakeLadder.Pick stake = PickFrom(saved.bet, Colony);
+                StakeLadder.Pick prize = PickFrom(goods, Caravan);
+                return stake == null || (prize == null && goods.Count > 0) ? null : new StakeLadder.Bet(stake, prize, silver.Sum(p => p.count));
+            }
+
+            private static StakeLadder.Pick PickFrom(List<SavedPart> saved, List<Supply> supplies)
+            {
+                var parts = saved.ConvertAll(p => (Option: supplies.FindIndex(s => s.Key == (p.def, p.stuff, p.thingId)), Count: p.count));
+                return parts.Count == 0 || parts.Any(p => p.Option < 0) ? null : new StakeLadder.Pick(parts, parts.Sum(p => p.Count * supplies[p.Option].UnitValue));
+            }
         }
 
         private static IEnumerable<(Supply, int)> PartsOf(StakeLadder.Pick pick, List<Supply> supplies)

@@ -113,5 +113,16 @@ namespace FreshQuests.Tests
             const int hour = 2500;
             Assert.Equal(expected, SculptureRules.IsReadyToStudy(sinceArrival * hour, sinceThisArtist * hour, sinceAnyArtist * hour));
         }
+
+        [Theory]
+        [InlineData(0, null, true)]
+        [InlineData(1, 23, false)]
+        [InlineData(1, 24, true)]
+        [InlineData(2, 100, false)] // They've told all of it.
+        public void The_visitor_spreads_their_story_over_the_stay(int told, int? sinceLast, bool expected)
+        {
+            const int hour = 2500;
+            Assert.Equal(expected, SculptureRules.IsReadyToConfess(told, sinceLast * hour));
+        }
     }
 }

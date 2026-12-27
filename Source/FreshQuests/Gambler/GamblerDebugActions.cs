@@ -39,6 +39,18 @@ namespace FreshQuests.Gambler
         [DebugAction(Category, "gambler: win two, lose the last", allowedGameStates = AllowedGameStates.PlayingOnMap)]
         public static void LoseLast() => SetFlips(true, true, false);
 
+        [DebugAction(Category, "gambler: change the tale...", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        public static void ChangeTale()
+        {
+            if (QuestPart_Gambler.Ongoing().FirstOrDefault() is not { } part)
+            {
+                Reject("There's no gambler here now.");
+                return;
+            }
+            Find.WindowStack.Add(new Dialog_DebugOptionListLister(DefDatabase<GamblerTaleDef>.AllDefs
+                .Select(d => new DebugMenuOption(d.label, DebugMenuOptionMode.Action, () => part.tale = d))));
+        }
+
         private static void SetFlips(params bool[] wins)
         {
             var parts = QuestPart_Gambler.Ongoing().ToList();
@@ -46,7 +58,7 @@ namespace FreshQuests.Gambler
             {
                 Reject("There's no gambler here now.");
             }
-            parts.ForEach(p => p.wins = wins.ToList());
+            parts.ForEach(p => p.testWins = wins.ToList());
         }
 
         private static void Reject(string text) => Messages.Message(text, MessageTypeDefOf.RejectInput, historical: false);

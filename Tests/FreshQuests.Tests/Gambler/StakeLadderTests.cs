@@ -188,6 +188,83 @@ namespace FreshQuests.Tests
             Assert.Equal(cap, StakeLadder.CapFor(wealth), 1f);
         }
 
+        [Fact]
+        public void Thinking_about_it_changes_nothing_if_everything_is_still_there()
+        {
+            var random = new Random(3);
+            for (int run = 0; run < 2000; run++)
+            {
+                var colony = RandomEntries(random);
+                var caravan = RandomEntries(random);
+                int silver = random.Next(2000);
+                float cap = StakeLadder.CapFor(random.Next(0, 300000));
+                var before = StakeLadder.Choose(colony, caravan, silver, cap, random.Next);
+
+                var after = StakeLadder.Resume(before, colony, caravan, silver, cap, random.Next, out bool isSame);
+
+                Assert.Equal(before, after);
+                Assert.Equal(before.Count > 0, isSame);
+            }
+        }
+
+        [Fact]
+        public void The_wager_on_offer_stays_the_same_if_a_later_one_is_gone()
+        {
+            var colony = new List<Entry> { new(1, 1, 900f, 1), new(2, 2, 500f, 1), new(3, 3, 200f, 1), new(4, 4, 950f, 1) };
+            var before = StakeLadder.Choose(colony, Nothing, PlentyOfSilver, 940f, First);
+            var now = colony.ToList();
+            now[0] = now[0] with { MaxCount = 0 };
+
+            var after = StakeLadder.Resume(before, now, Nothing, PlentyOfSilver, 1000f, First, out bool isSame);
+
+            Assert.True(isSame);
+            Assert.Equal(before[0], after[0]);
+            Assert.Equal(new[] { 2, 1, 3 }, after.Select(b => Assert.Single(b.Stake.Parts).Option));
+        }
+
+        [Fact]
+        public void Another_wager_is_offered_if_the_one_on_offer_is_gone()
+        {
+            var colony = new List<Entry> { new(1, 1, 900f, 1), new(2, 2, 500f, 1), new(3, 3, 200f, 1) };
+            var before = StakeLadder.Choose(colony, Nothing, PlentyOfSilver, 1000f, First);
+
+            var after = StakeLadder.Resume(new[] { null, before[2] }, colony, Nothing, PlentyOfSilver, 1000f, First, out bool isSame);
+
+            Assert.False(isSame);
+            Assert.Equal(new[] { 1, 0 }, after.Select(b => Assert.Single(b.Stake.Parts).Option));
+        }
+
+        [Fact]
+        public void Coming_back_never_offers_more_rounds_or_more_than_there_is()
+        {
+            var random = new Random(4);
+            for (int run = 0; run < 2000; run++)
+            {
+                var colony = RandomEntries(random);
+                var caravan = RandomEntries(random);
+                int silver = random.Next(2000);
+                float cap = StakeLadder.CapFor(random.Next(0, 300000));
+                var before = StakeLadder.Choose(colony, caravan, silver, cap, random.Next).Skip(random.Next(2)).ToList();
+                // Some things are used up or traded away in the meantime.
+                colony = colony.ConvertAll(e => random.Next(4) == 0 ? e with { MaxCount = e.MaxCount / 2 } : e);
+                caravan = caravan.ConvertAll(e => random.Next(4) == 0 ? e with { MaxCount = e.MaxCount / 2 } : e);
+                silver = random.Next(silver + 1);
+
+                var after = StakeLadder.Resume(before, colony, caravan, silver, cap, random.Next, out bool isSame);
+
+                Assert.True(after.Count <= before.Count);
+                Assert.True(after.Sum(b => b.Silver) <= silver);
+                Assert.All(after.SelectMany(b => b.Stake.Parts), p => Assert.InRange(p.Count, 1, colony[p.Option].MaxCount));
+                Assert.All(after.Where(b => b.Prize != null).SelectMany(b => b.Prize.Parts), p => Assert.InRange(p.Count, 1, caravan[p.Option].MaxCount));
+                Assert.Equal(after.Count, after.Select(b => b.Stake.Value).Distinct().Count());
+                Assert.Equal(after.OrderBy(b => b.Stake.Value), after);
+                if (isSame)
+                {
+                    Assert.Equal(before[0], after[0]);
+                }
+            }
+        }
+
         private static void AssertUsesOnlyWhatThereIs(List<Entry> entries, List<StakeLadder.Pick> picks)
         {
             var used = picks.SelectMany(p => p.Parts.Select(x => x.Option)).ToList();

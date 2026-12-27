@@ -28,6 +28,8 @@ namespace FreshQuests.Sculpture
             request.Includes.Add(RulePackDefOf.ArtDescriptionUtility_Global);
             request.Rules.AddRange(GrammarUtility.RulesForPawn("SITTER", part.visitor, request.Constants, addRelationInfoSymbol: false, addTags: false));
             request.Rules.Add(new Rule_String("HOME_name", part.faction?.Name ?? part.visitor.Faction.Name));
+            // What they really talked about comes up more often than the other topics.
+            request.Rules.Add(new Rule_String($"topic(p=6)->{part.story.topic.Formatted(part.visitor.Named("PAWN")).Resolve()}"));
             return request;
         }
     }

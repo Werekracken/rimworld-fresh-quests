@@ -6,16 +6,31 @@ using Verse;
 
 namespace FreshQuests.Gambler
 {
-    /// <summary>Who the gambler is, and how the coin will fall.</summary>
+    /// <summary>Who the gambler is, and what they want to bet on.</summary>
     public class QuestPart_Gambler : QuestPart
     {
         public Pawn gambler;
 
+        /// <summary>Why they play. They tell it a part at a time.</summary>
+        public GamblerTaleDef tale;
+
         /// <summary>
-        /// Whether the player wins each round, whichever side they call. It's decided when the quest starts
-        /// and saved, so reloading and calling the other side doesn't change the result.
+        /// For testing: whether the player wins each round, whichever side they call. It's empty in a normal game,
+        /// where the coin is flipped once they call it.
         /// </summary>
-        public List<bool> wins = new();
+        public List<bool> testWins = new();
+
+        /// <summary>The wagers that are left while the player thinks about the first of them. Empty if they haven't talked yet.</summary>
+        public List<SavedStake> waiting = new();
+
+        /// <summary>How many wagers have been played or skipped.</summary>
+        public int round;
+
+        /// <summary>How many the player has won.</summary>
+        public int wins;
+
+        /// <summary>Whether the player has used their one skip.</summary>
+        public bool skipped;
 
         /// <summary>Decides which stakes are picked. It's saved, so reloading doesn't offer different ones for the same goods.</summary>
         public int stakeSeed;
@@ -61,8 +76,20 @@ namespace FreshQuests.Gambler
         {
             base.ExposeData();
             Scribe_References.Look(ref gambler, "gambler");
-            Scribe_Collections.Look(ref wins, "wins", LookMode.Value);
+            Scribe_Collections.Look(ref testWins, "testWins", LookMode.Value);
+            testWins ??= new List<bool>();
+            Scribe_Collections.Look(ref waiting, "waiting", LookMode.Deep);
+            waiting ??= new List<SavedStake>();
+            Scribe_Values.Look(ref round, "round");
+            Scribe_Values.Look(ref wins, "wonRounds");
+            Scribe_Values.Look(ref skipped, "skipped");
             Scribe_Values.Look(ref stakeSeed, "stakeSeed");
+            Scribe_Defs.Look(ref tale, "tale");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                // It might have come from another mod that has been removed.
+                tale ??= StoryHistory.Pick<GamblerTaleDef>();
+            }
         }
 
         public override void ReplacePawnReferences(Pawn replace, Pawn with)

@@ -7,12 +7,18 @@
   <FQ_GamblerTalk>Talk to {PAWN_nameDef} about a wager</FQ_GamblerTalk>
   <FQ_GamblerCannotTalk>{PAWN_nameDef} can't talk</FQ_GamblerCannotTalk>
 
-  <!-- The wager window -->
+  <!--
+    The wager window. {TALE}: a part of why this gambler plays, from Defs/GamblerTaleDefs. The other ways it can end
+    are there too.
+  -->
   <FQ_GamblerTitle>Heads or tails</FQ_GamblerTitle>
-  <FQ_GamblerIntro>{PAWN_nameDef} rolls a coin across {PAWN_possessive} knuckles and looks around your colony. "Care for a wager? You put something up, I'll put up something from the caravan worth about the same, and the coin decides. It's a fair coin, and you make the call. We'll start small, and the stakes go up with every flip."</FQ_GamblerIntro>
+  <FQ_GamblerIntro>{PAWN_nameDef} rolls a coin across {PAWN_possessive} knuckles and looks around your colony. "{TALE}"\n\n"So, care for a wager? You put something up, I'll put up something from the caravan worth about the same, and the coin decides. It's a fair coin, and you make the call. We'll start small, and the stakes go up with every flip."</FQ_GamblerIntro>
   <!-- When there's only one round -->
-  <FQ_GamblerIntroOneRound>{PAWN_nameDef} rolls a coin across {PAWN_possessive} knuckles and looks around your colony. "Care for a wager? You put something up, I'll put up something from the caravan worth about the same, and the coin decides. It's a fair coin, and you make the call. Just one flip, winner takes all."</FQ_GamblerIntroOneRound>
+  <FQ_GamblerIntroOneRound>{PAWN_nameDef} rolls a coin across {PAWN_possessive} knuckles and looks around your colony. "{TALE}"\n\n"So, care for a wager? You put something up, I'll put up something from the caravan worth about the same, and the coin decides. It's a fair coin, and you make the call. Just one flip, winner takes all."</FQ_GamblerIntroOneRound>
   <FQ_GamblerNothingToBet>{PAWN_nameDef} looks around your colony, sighs, and pockets the coin. "I don't see anything here worth playing for. Maybe next time."</FQ_GamblerNothingToBet>
+  <!-- When the player comes back after thinking about it. The second is when the wager they saw isn't possible anymore. -->
+  <FQ_GamblerBack>"So, have you decided?" {PAWN_nameDef} still has the coin out. "It's the same wager as before."</FQ_GamblerBack>
+  <FQ_GamblerBackChanged>"So, have you decided?" {PAWN_nameDef} still has the coin out. "That wager won't work anymore, but how about this one?"</FQ_GamblerBackChanged>
   <!-- Above the list of what each side puts up. {0}: its value. -->
   <FQ_GamblerYouBet>You bet (value of {0}):</FQ_GamblerYouBet>
   <FQ_GamblerYouGet>If you win, you get (value of {0}):</FQ_GamblerYouGet>
@@ -29,6 +35,7 @@
   <FQ_GamblerRefuse>Turn down the wager</FQ_GamblerRefuse>
   <!-- Can be used once. The next wager is always worth more. -->
   <FQ_GamblerSkip>Skip this wager and see the next one (only once)</FQ_GamblerSkip>
+  <FQ_GamblerLater>Let me think about it</FQ_GamblerLater>
   <FQ_GamblerStop>Stop here and keep your winnings</FQ_GamblerStop>
 
   <!-- {0}: heads or tails. {1}: what was won or lost. -->
@@ -36,19 +43,14 @@
   <FQ_GamblerTails>Tails</FQ_GamblerTails>
   <FQ_GamblerWon>{0}. You win! {PAWN_nameDef} hands over your winnings from the caravan: {1}.</FQ_GamblerWon>
   <!-- After the first win -->
-  <FQ_GamblerAgain>"Not bad. Care to make it interesting?"</FQ_GamblerAgain>
+  <FQ_GamblerAgain>"Not bad." {PAWN_nameDef} keeps talking while picking out the next bet. "{TALE}"\n\n"So, care to make it interesting?"</FQ_GamblerAgain>
   <!-- After the second win, before the last round -->
-  <FQ_GamblerAgainLastTwoWins>{PAWN_nameDef} isn't smiling anymore. "Twice in a row? All right. One last flip, then. Let's make it count."</FQ_GamblerAgainLastTwoWins>
+  <FQ_GamblerAgainLastTwoWins>{PAWN_nameDef} turns the coin over, and over again. "{TALE}"\n\n"So, that's twice in a row. One last flip, then. Let's make it count."</FQ_GamblerAgainLastTwoWins>
   <!-- Before the last round, after one win -->
-  <FQ_GamblerAgainLast>"Not bad. One last flip, then, and it's the big one."</FQ_GamblerAgainLast>
+  <FQ_GamblerAgainLast>"Not bad." {PAWN_nameDef} keeps talking while picking out the last bet. "{TALE}"\n\n"So, one last flip, and it's the big one."</FQ_GamblerAgainLast>
   <!-- After skipping a wager. The second is when the next round is the last. -->
-  <FQ_GamblerSkipped>{PAWN_nameDef} shrugs. "Not to your taste? Fine. The next one's bigger, but I won't be this patient twice."</FQ_GamblerSkipped>
-  <FQ_GamblerSkippedToLast>{PAWN_nameDef} shrugs. "Not to your taste? Fine. Then it's straight to the big one. One last flip."</FQ_GamblerSkippedToLast>
-  <!-- After turning down a wager without having won anything -->
-  <FQ_GamblerRefused>{PAWN_nameDef} pockets the coin. "Smart, probably. But you'll always wonder how it would have landed."</FQ_GamblerRefused>
-  <!-- After stopping with winnings -->
-  <FQ_GamblerStopped>{PAWN_nameDef} flips the coin one last time, and pockets it without looking. "Quitting while you're ahead? Hardly anyone does. Enjoy your winnings."</FQ_GamblerStopped>
-  <FQ_GamblerCleanedOut>{PAWN_nameDef} stares at the coin, and then puts it away. "That's enough for me. I know when I'm beaten."</FQ_GamblerCleanedOut>
-  <FQ_GamblerLost>{0}. You lose. {PAWN_nameDef} takes what you bet: {1}.\n\n"No hard feelings. The coin doesn't play favorites."</FQ_GamblerLost>
+  <FQ_GamblerSkipped>"Not to your taste? Fine." {PAWN_nameDef} keeps talking while picking out another bet. "{TALE}"\n\n"So, how about this wager? It's bigger, but I won't be this patient twice."</FQ_GamblerSkipped>
+  <FQ_GamblerSkippedToLast>"Not to your taste? Fine." {PAWN_nameDef} keeps talking while picking out the last bet. "{TALE}"\n\n"So, straight to the big one. One last flip."</FQ_GamblerSkippedToLast>
+  <FQ_GamblerLost>{0}. You lose. {PAWN_nameDef} takes what you bet: {1}.\n\n{TALE}</FQ_GamblerLost>
 
 </LanguageData>

@@ -57,7 +57,7 @@ namespace FreshQuests.Gambler
         {
         }
 
-        public override Vector2 InitialSize => new(760f, Mathf.Min(600f, UI.screenHeight));
+        public override Vector2 InitialSize => new(760f, Mathf.Min(680f, UI.screenHeight));
 
         public override void DoWindowContents(Rect inRect)
         {

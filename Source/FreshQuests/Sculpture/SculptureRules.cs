@@ -22,6 +22,12 @@ namespace FreshQuests.Sculpture
         /// <summary>How long the visitor is left alone by every artist, so that a colony full of them takes turns.</summary>
         private const int AnyArtistTicks = 2 * TicksPerHour;
 
+        /// <summary>How many parts of their story a visitor tells the artists.</summary>
+        public const int Confessions = 2;
+
+        /// <summary>How long a visitor waits before telling more of it, so that it's spread over the stay.</summary>
+        private const int ConfessionTicks = 24 * TicksPerHour;
+
         private const int Awful = 0;
         private const int Excellent = 4;
 
@@ -79,6 +85,11 @@ namespace FreshQuests.Sculpture
         {
             return sinceArrival >= SettleInTicks && (sinceThisArtist ?? SameArtistTicks) >= SameArtistTicks && (sinceAnyArtist ?? AnyArtistTicks) >= AnyArtistTicks;
         }
+
+        /// <summary>Whether the visitor tells the artist who's studying them another part of their story.</summary>
+        /// <param name="told">How many parts they've told so far.</param>
+        /// <param name="sinceLast">Ticks since they told the last one, or null if they haven't told any.</param>
+        public static bool IsReadyToConfess(int told, int? sinceLast) => told < Confessions && (sinceLast ?? ConfessionTicks) >= ConfessionTicks;
 
         /// <summary>How a visitor in this mood feels about their stay.</summary>
         /// <param name="mood">The visitor's mood, from 0 to 1.</param>

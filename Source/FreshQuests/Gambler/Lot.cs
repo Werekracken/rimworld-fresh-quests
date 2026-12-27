@@ -21,6 +21,8 @@ namespace FreshQuests.Gambler
 
         public IEnumerable<GamblerWindow.Row> Rows => parts.Select(p => p.Supply.RowFor(p.Count));
 
+        public List<SavedPart> Save() => parts.ConvertAll(p => new SavedPart { def = p.Supply.Key.Def, stuff = p.Supply.Key.Stuff, thingId = p.Supply.Key.ThingId, count = p.Count });
+
         public void HandOver(Action<Thing, int> give) => parts.ForEach(p => p.Supply.HandOver(p.Count, give));
     }
 }

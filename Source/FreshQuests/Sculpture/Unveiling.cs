@@ -59,11 +59,11 @@ namespace FreshQuests.Sculpture
 
         private DiaNode HandOver(Thing sculpture, SculptureRules.Payment payment)
         {
-            string text = !payment.Accepted ? "FQ_SculptureRefused"
-                : payment.Heirloom ? "FQ_SculptureDelighted"
-                : QualityOf(sculpture) <= QualityCategory.Poor ? "FQ_SculptureDisappointed"
-                : "FQ_SculpturePleased";
-            var node = new DiaNode(text.Translate(Visitor.Named("PAWN"), Describe(payment).Named("PAYMENT")) + HeirloomText(payment));
+            (string text, string reaction) = !payment.Accepted ? ("FQ_SculptureRefused", part.story.refused)
+                : payment.Heirloom ? ("FQ_SculptureDelighted", part.story.delighted)
+                : QualityOf(sculpture) <= QualityCategory.Poor ? ("FQ_SculptureDisappointed", part.story.disappointed)
+                : ("FQ_SculpturePleased", part.story.pleased);
+            var node = new DiaNode(text.Translate(Visitor.Named("PAWN"), Describe(payment).Named("PAYMENT"), part.StoryPart(reaction, "REACTION")) + HeirloomText(payment));
             node.options.Add(new DiaOption("Close".Translate()) { resolveTree = true });
 
             if (payment.Accepted)

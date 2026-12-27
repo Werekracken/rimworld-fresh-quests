@@ -39,6 +39,18 @@ namespace FreshQuests.Sculpture
             Make(ThingDefOf.WoodLog, QualityCategory.Excellent, visitor);
         }
 
+        [DebugAction(Category, "sculpture: change the story...", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        public static void ChangeStory()
+        {
+            if (QuestPart_Sculpture.Ongoing().FirstOrDefault() is not { } part)
+            {
+                Reject("There's no visitor here now.");
+                return;
+            }
+            Find.WindowStack.Add(new Dialog_DebugOptionListLister(DefDatabase<SculptureStoryDef>.AllDefs
+                .Select(d => new DebugMenuOption(d.label, DebugMenuOptionMode.Action, () => part.ChangeStory(d)))));
+        }
+
         [DebugAction(Category, "sculpture: run out of time", allowedGameStates = AllowedGameStates.PlayingOnMap)]
         public static void RunOutOfTime()
         {

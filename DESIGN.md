@@ -12,6 +12,7 @@ These apply to every quest.
 
 - **Work with RimWorld's own design.** Reuse its systems, rules, and look wherever possible. For example, attacking a quest giver has the game's normal consequences, with no special rules of ours.
 - **Fresh, but still RimWorld.** Quests can be funny, strange, or warm, but they belong in a harsh world, and the player can always handle them badly. Danger works best as the backdrop, not the whole point.
+- **Keep the stories believable.** Visitors are people with hard lives, and their stories reflect that, though not all of them have to be grim. Humor is dry, and in small doses. Anything stranger needs a quest that supports it, as dreams do.
 - **Give the player something new to do.** Each quest should ask for a kind of decision or task that RimWorld's quests rarely do, such as the gambler's choice of when to stop. A familiar theme is fine if the player's job in it is unfamiliar.
 - **Give the player control over the gamble.** They should know what's at stake, and decide for themselves when to stop.
 - **Make it personal.** A choice about something the colony already has, such as its goats, is harder than one about a random reward.
@@ -42,6 +43,7 @@ A guard with a trader caravan offers to bet on a coin flip: something the colony
 | When | The player's choice | What happens | How it ends |
 |---|---|---|---|
 | Any wager but the last | Skip it (once a game) | That wager is gone, and the next one is offered | The game goes on, with one less prize to win |
+| Any wager | Think about it | The gambler waits with the same wager, or another if something in it is gone | The game goes on, until the caravan leaves |
 | Any wager | Stop, or never play | The gambler leaves with the caravan | The player keeps any winnings |
 | Any wager but the last | Bet, and win | The prize is the player's, and the next stake is bigger | The game goes on |
 | The last wager | Bet, and win | The prize is the player's | The best ending: up to three prizes |
@@ -51,9 +53,26 @@ A guard with a trader caravan offers to bet on a coin flip: something the colony
 
 - **Winnings are the caravan's real stock.** Winning a copy of your own item felt odd.
 - **Only one wager can be skipped.** A dull one shouldn't end the game, but unlimited skips would make the early wagers pointless.
+- **Thinking about it doesn't change the wagers.** If something in one is used up or traded away in the meantime, another takes its place, as long as there's something that fits.
 - **No kind of item is favored.** Early versions kept betting the goats, and a pattern like that spoils the surprise.
-- **The coin is decided when the gambler arrives**, so reloading a save doesn't change how it lands.
+- **The coin is flipped when the player calls it.** Deciding it in advance would stop players from reloading for a better result, but losing again after calling the other side looks like cheating. The offered stakes still don't change after a reload.
+- **The player is told that the coin is fair**, with the odds, before they play. Losing something valuable makes anyone suspicious, and the gambler's own word isn't enough.
 - **It isn't called "double or nothing"**, because the prize isn't a copy and winnings are never at risk.
+- **Every gambler has a reason to play**, told a part at a time between the wagers. Playing on also means hearing more of it, which is one more temptation.
+- **The tales only change the story, never the odds or the stakes**, and nothing in them hints at how the coin will land.
+- **Tales that the player hasn't heard come first.** Turning the gambler down counts, but letting them leave without talking doesn't.
+- **The gambler could be anyone on this world.** Each has a believable reason. One is an addict who never admits it, and one is a professional who knows exactly what they're doing.
+
+**The tales.** Each is why a gambler plays:
+
+| Tale | First wager | Second wager | Last wager | The player wins it all | The player loses |
+|---|---|---|---|---|---|
+| The night watch | Two guards used to flip for the watch | They won, and stayed in bed | Raiders killed the other guard, and they've been trying to lose ever since | They finally lose one | They win again, and hate it |
+| The debt | They owe dangerous people, and one good day would clear it | They had enough once, and tried to double it | They'll stop after this one | It has to turn around, and please don't tell the trader | They forget about the debt, and look for another game |
+| The land | They want to settle down and start a family | They've picked a place that's easy to defend | Somebody else might take it first | Ten more years of work | They can afford the first room, and somebody at home will be glad |
+| The stake | They were a slave, and their owner bet them on a flip | Nobody told them there was a game | They earned their freedom, and were given the coin | This time, they agreed to it | They remember how quick it is |
+| The shell | A mortar shell landed by their bed, and didn't go off | They wonder if that used up their luck | Small bets can't tell them | There's a limit, so they'll be careful | There's some left, which worries them |
+| The professional | Guarding is only how they travel | The coin is fair, but most people don't know when to stop | They only bet what they can afford to lose | They planned for it | They won't tell you not to try to win it back |
 
 ### The sculpture
 
@@ -87,6 +106,23 @@ A happy visitor pays a bigger bonus on top of market value and gives more goodwi
 - **The favorite material can be hard to get, but never ruinous.** It's only needed for the best reward. Ore still hidden in a mountain counts, because the request is a hint that it's there.
 - **Pay is based on market value**, so normal work or better always covers the material.
 - **The sculpture's description is about the visitor**, not a random event like the game's other art.
+- **Every visitor has a reason to want a sculpture**, and how they take it depends on both that and the quality. It never changes what they pay.
+- **The artists hear the rest of the story**, in two parts at least a day apart. That gives studying the visitor a point, and gives the stay something to look forward to.
+- **Nothing depends on hearing it**, because a fast artist can finish first.
+- **Stories that the player hasn't been offered come first.**
+- **The visitors are here for their ego.** None of them are sentimental, and only one is played for a laugh, because more of that would be overdone.
+- **The best endings often change what the visitor wanted**, without saying so. A great sculpture makes them see themselves differently.
+
+**The stories.** Each is why a visitor wants a sculpture:
+
+| Story | What they say | What the artists hear | Awful | Excellent, in the favorite material |
+|---|---|---|---|---|
+| The rival | A rival got a sculpture for holding the gate | They both held it, but only the rival was wounded | They'd have lost twice | Putting it next to the rival's seems petty now |
+| The toppled leader | Their settlement pulled down their sculpture | They decided who ate when food ran low, and people they'd fed cheered as it fell | It would have been pulled down sooner | They look sure of themselves, but weren't always right |
+| The good side | They're good-looking, and want a record of it | They stay at the back in a fight, to protect their face | They ask if somebody hit it | It matters less what happens to the real one |
+| The empty grave | Raiders took them, and home gave them up for dead | They escaped alone, and found a grave and their things shared out | The people who buried them treated them better | They'll have the grave filled in, and put it by their front door |
+| The bad likeness | They were honored with a sculpture that looks nothing like them | They can't complain, because the sculptor was wounded in a raid, and is proud of it | They already have one like that | They'd started to think that the other one was accurate |
+| The crows | They need a decoy for some angry crows | They threw a rock once, and now have to plant at night | The crows aren't blind | It's too good to leave in a field |
 
 ### The loan
 

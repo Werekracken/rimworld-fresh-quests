@@ -14,6 +14,9 @@ namespace FreshQuests.Sculpture
     {
         public Pawn visitor;
 
+        /// <summary>Why they want a sculpture.</summary>
+        public SculptureStoryDef story;
+
         /// <summary>Where they come from. Their own faction is the player's while they stay.</summary>
         public Faction faction;
 
@@ -24,6 +27,10 @@ namespace FreshQuests.Sculpture
 
         /// <summary>When each artist last studied the visitor, by the artist's thing ID.</summary>
         private Dictionary<int, int> lastStudied = new Dictionary<int, int>();
+
+        /// <summary>How many parts of their story they've told, and when they told the last one.</summary>
+        private int confessed;
+        private int lastConfessedTick = -1;
 
         public override IEnumerable<GlobalTargetInfo> QuestLookTargets
         {
@@ -63,7 +70,38 @@ namespace FreshQuests.Sculpture
                 lastStudied.Count > 0 ? now - lastStudied.Values.Max() : null);
         }
 
-        public void Notify_Studied(Pawn artist) => lastStudied[artist.thingIDNumber] = Find.TickManager.TicksGame;
+        public void Notify_Studied(Pawn artist)
+        {
+            int now = Find.TickManager.TicksGame;
+            lastStudied[artist.thingIDNumber] = now;
+            if (SculptureRules.IsReadyToConfess(confessed, lastConfessedTick >= 0 ? now - lastConfessedTick : null))
+            {
+                Confess(artist);
+            }
+        }
+
+        /// <summary>For testing: starts a different story from the beginning.</summary>
+        public void ChangeStory(SculptureStoryDef other)
+        {
+            story = other;
+            confessed = 0;
+            lastConfessedTick = -1;
+        }
+
+        /// <summary>A part of the visitor's story, to put inside a longer text.</summary>
+        public NamedArgument StoryPart(string text, string name) => text.Formatted(visitor.Named("PAWN")).Named(name);
+
+        /// <summary>Tells the player the next part of the visitor's story.</summary>
+        private void Confess(Pawn artist)
+        {
+            string part = story.confessions[confessed++];
+            lastConfessedTick = Find.TickManager.TicksGame;
+            string key = confessed < SculptureRules.Confessions ? "FQ_SculptureConfession" : "FQ_SculptureConfessionLast";
+            Find.LetterStack.ReceiveLetter(
+                "FQ_SculptureConfessionLabel".Translate(visitor.Named("PAWN")),
+                key.Translate(artist.Named("ARTIST"), visitor.Named("PAWN"), StoryPart(part, "STORY")),
+                LetterDefOf.NeutralEvent, visitor, faction, quest);
+        }
 
         public bool CanTalkNow => quest.State == QuestState.Ongoing
             && visitor is { Dead: false, Spawned: true, Downed: false }
@@ -130,6 +168,14 @@ namespace FreshQuests.Sculpture
             Scribe_References.Look(ref heirloom, "heirloom");
             Scribe_Collections.Look(ref lastStudied, "lastStudied", LookMode.Value, LookMode.Value);
             lastStudied ??= new Dictionary<int, int>();
+            Scribe_Defs.Look(ref story, "story");
+            Scribe_Values.Look(ref confessed, "confessed");
+            Scribe_Values.Look(ref lastConfessedTick, "lastConfessedTick", -1);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                // It might have come from another mod that has been removed.
+                story ??= StoryHistory.Pick<SculptureStoryDef>();
+            }
         }
 
         public override void Notify_FactionRemoved(Faction faction)

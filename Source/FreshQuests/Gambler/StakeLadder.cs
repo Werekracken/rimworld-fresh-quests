@@ -77,12 +77,16 @@ namespace FreshQuests.Gambler
         /// <param name="randomIndex">Given a count, returns a random index below it.</param>
         public static List<Bet> Choose(IReadOnlyList<Entry> colony, IReadOnlyList<Entry> caravan, int silver, float cap, Func<int, int> randomIndex)
         {
+            return Choose(colony, caravan, silver, cap, MinTopStake, Rounds, randomIndex);
+        }
+
+        /// <summary>The same, with a minimum for the most valuable stake and a number of rounds.</summary>
+        private static List<Bet> Choose(IReadOnlyList<Entry> colony, IReadOnlyList<Entry> caravan, int silver, float limit, float minimum, int rounds, Func<int, int> randomIndex)
+        {
             var bets = new List<Bet>();
             var colonySide = new Side(colony, randomIndex);
             var caravanSide = new Side(caravan, randomIndex);
-            float limit = cap;
-            float minimum = MinTopStake;
-            while (bets.Count < Rounds)
+            while (bets.Count < rounds)
             {
                 List<Pick> stakes = StakesWithin(limit);
                 while (stakes.Count == 0 && limit >= minimum)
@@ -120,6 +124,56 @@ namespace FreshQuests.Gambler
             int SilverFor(float value, float prizeValue) => Math.Min(silver, (int)Math.Round(value - prizeValue));
 
             bool IsFair(float value, float prizeValue) => prizeValue + SilverFor(value, prizeValue) >= value * FairShare;
+        }
+
+        /// <summary>
+        /// Goes back to a game that the player left to think about. Every wager that both sides can still cover stays
+        /// the same. The others are replaced with something that fits between the ones that stay, if there is anything.
+        /// </summary>
+        /// <param name="waiting">The bets that were left, in playing order. Null for any with something in it that's gone.</param>
+        /// <param name="colony">What the colony could bet now.</param>
+        /// <param name="caravan">What the caravan could bet now, apart from silver.</param>
+        /// <param name="silver">How much silver the caravan has now.</param>
+        /// <param name="cap">The most a replacement can be worth.</param>
+        /// <param name="randomIndex">Given a count, returns a random index below it.</param>
+        /// <param name="isSame">Whether the first bet is still the one the player has seen.</param>
+        public static List<Bet> Resume(IReadOnlyList<Bet> waiting, IReadOnlyList<Entry> colony, IReadOnlyList<Entry> caravan, int silver, float cap, Func<int, int> randomIndex, out bool isSame)
+        {
+            var bets = new List<Bet>();
+            foreach (Bet bet in waiting)
+            {
+                bool isPossible = bet != null && bet.Silver <= silver && Has(colony, bet.Stake) && Has(caravan, bet.Prize);
+                bets.Add(isPossible ? bet : null);
+                silver -= isPossible ? bet.Silver : 0;
+            }
+            isSame = bets.Count > 0 && bets[0] != null;
+
+            // From the most valuable down, like the first time.
+            for (int i = bets.Count - 1; i >= 0; i--)
+            {
+                if (bets[i] != null)
+                {
+                    continue;
+                }
+                Bet below = bets.Take(i).LastOrDefault(b => b != null);
+                Bet above = bets.Skip(i + 1).FirstOrDefault(b => b != null);
+                float limit = above == null ? cap : above.Stake.Value * StepDown;
+                float minimum = Math.Max(above == null ? MinTopStake : MinStake, below == null ? 0f : below.Stake.Value / StepDown);
+                List<Entry> colonyLeft = Without(colony, bets.Select(b => b?.Stake));
+                List<Entry> caravanLeft = Without(caravan, bets.Select(b => b?.Prize));
+                bets[i] = Choose(colonyLeft, caravanLeft, silver, limit, minimum, rounds: 1, randomIndex).FirstOrDefault();
+                silver -= bets[i]?.Silver ?? 0;
+            }
+            bets.RemoveAll(b => b == null);
+            return bets;
+
+            static bool Has(IReadOnlyList<Entry> side, Pick pick) => pick == null || pick.Parts.All(p => p.Count <= side[p.Option].MaxCount);
+
+            static List<Entry> Without(IReadOnlyList<Entry> side, IEnumerable<Pick> picks)
+            {
+                var used = picks.Where(p => p != null).SelectMany(p => p.Parts.Select(x => x.Option)).ToHashSet();
+                return side.Select((e, i) => used.Contains(i) ? e with { MaxCount = 0 } : e).ToList();
+            }
         }
 
         /// <summary>What one side of the table still has to bet.</summary>

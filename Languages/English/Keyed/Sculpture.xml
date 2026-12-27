@@ -39,10 +39,16 @@
   <!-- {0}: the item, with its quality. -->
   <FQ_SculptureHeirloomIs>Heirloom: {0}</FQ_SculptureHeirloomIs>
 
-  <!-- How they react. {PAYMENT}: what they gave. -->
-  <FQ_SculptureRefused>{PAWN_nameDef} stares at the sculpture for a long time. "Is that what you think I look like?" {PAWN_nameDef} packs up without another word, and leaves the sculpture with you ({PAYMENT}).</FQ_SculptureRefused>
-  <FQ_SculptureDisappointed>{PAWN_nameDef} tilts {PAWN_possessive} head, and then the sculpture. "I suppose it has a nose." {PAWN_nameDef} pays up without another look at it: {PAYMENT}.</FQ_SculptureDisappointed>
-  <FQ_SculpturePleased>{PAWN_nameDef} walks all the way around it, smiling. "Yes. That's me." {PAWN_nameDef} gives you {PAYMENT}.</FQ_SculpturePleased>
-  <FQ_SculptureDelighted>{PAWN_nameDef} says nothing at first, and wipes {PAWN_possessive} eyes. "I'll be gone one day, and this won't. Here, this has been in my family for a long time. It should be yours." {PAWN_nameDef} gives you {PAYMENT}.</FQ_SculptureDelighted>
+  <!-- What the visitor tells an artist who comes to study them. {STORY}: a part of why they want a sculpture, from Defs/SculptureStoryDefs. -->
+  <FQ_SculptureConfessionLabel>{PAWN_nameDef}'s story</FQ_SculptureConfessionLabel>
+  <FQ_SculptureConfession>{ARTIST_nameDef} came to take a good look at {PAWN_nameDef}, who started talking.\n\n"{STORY}"</FQ_SculptureConfession>
+  <!-- The last part -->
+  <FQ_SculptureConfessionLast>{ARTIST_nameDef} asked {PAWN_nameDef} to hold still for a moment, and got the rest of the story instead.\n\n"{STORY}"</FQ_SculptureConfessionLast>
+
+  <!-- How they react. {REACTION}: a whole paragraph, from Defs/SculptureStoryDefs. {PAYMENT}: what they gave. -->
+  <FQ_SculptureRefused>{PAWN_nameDef} stares at the sculpture for a long time.\n\n{REACTION}\n\n{PAWN_nameDef} packs up without another word, and leaves the sculpture with you ({PAYMENT}).</FQ_SculptureRefused>
+  <FQ_SculptureDisappointed>{PAWN_nameDef} tilts {PAWN_possessive} head, and then the sculpture.\n\n{REACTION}\n\n{PAWN_nameDef} pays up without another look at it: {PAYMENT}.</FQ_SculptureDisappointed>
+  <FQ_SculpturePleased>{PAWN_nameDef} walks all the way around it, smiling.\n\n{REACTION}\n\n{PAWN_nameDef} gives you {PAYMENT}.</FQ_SculpturePleased>
+  <FQ_SculptureDelighted>{REACTION}\n\nThen {PAWN_nameDef} remembers something, and reaches into {PAWN_possessive} pack. "Here. This has been in my family for a long time, and it should be yours." {PAWN_nameDef} gives you {PAYMENT}.</FQ_SculptureDelighted>
 
 </LanguageData>

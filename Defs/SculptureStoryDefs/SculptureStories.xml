@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Why a visitor wants a sculpture of themselves. SculptureStoryDef.cs explains each part, and
+    Languages/English/Keyed/Sculpture.xml has the text around them. {PAWN_...} is the visitor.
+
+    Most of these are about the visitor's ego, in a believable life on a harsh world. None should be
+    sentimental, and only the crows are played for a laugh, because more of that would wear thin.
+
+    "confessions" are what they say to the artists who study them. The player can hand over a sculpture before hearing
+    any, so the rest has to make sense without them. Visitors can be any adult age, look like anything, and come from
+    any kind of faction. The sculpture is a bust, and can be of any material.
+  -->
+
+  <FreshQuests.Sculpture.SculptureStoryDef>
+    <defName>FQ_SculptureStoryRival</defName>
+    <label>the rival</label>
+    <reason>has a rival at home who got a sculpture for holding the gate against raiders, and means to have a better one</reason>
+    <arrival>{PAWN_nameDef} has asked twice how tall the finished sculpture will be.</arrival>
+    <confessions>
+      <li>There were two of us holding the gate, the night the raiders came. One of us got a sculpture in the middle of the settlement. The other one got thanked for helping.</li>
+      <li>My rival was hit twice at that gate, and people always bring it up. I wasn't hit at all. You'd think that would count for more.</li>
+    </confessions>
+    <topic>who really held the gate</topic>
+    <refused>"If I put that next to the other one, I'll have lost twice."</refused>
+    <disappointed>"I'll have it put up somewhere high. So people won't be able to see it well."</disappointed>
+    <pleased>"That's better than the other one. You haven't seen the other one, but you can take my word for it."</pleased>
+    <delighted>{PAWN_nameDef} looks at it for a long time, and stands up a little straighter. "I was going to put it right next to the other one. That seems petty now."</delighted>
+    <emptyHanded>There will still be only one sculpture in the middle of the settlement, and it's of somebody else.</emptyHanded>
+  </FreshQuests.Sculpture.SculptureStoryDef>
+
+  <FreshQuests.Sculpture.SculptureStoryDef>
+    <defName>FQ_SculptureStoryToppled</defName>
+    <label>the toppled leader</label>
+    <reason>led a settlement until the people there pulled down {PAWN_possessive} sculpture, and wants a new one</reason>
+    <arrival>{PAWN_nameDef} gave a few orders on the way in, and seemed surprised when nobody followed them.</arrival>
+    <confessions>
+      <li>I kept that settlement alive for five winters. When the food ran low, I decided who ate. Somebody had to.</li>
+      <li>They used the pack animals to pull the old one down. I could hear the cheering from the road. Some of the loudest were people I'd fed first.</li>
+    </confessions>
+    <topic>the winters that {PAWN_pronoun} got people through</topic>
+    <refused>"They'd have pulled that one down sooner."</refused>
+    <disappointed>"Well, nobody will go to the trouble of pulling it down."</disappointed>
+    <pleased>"That's how I looked when they still listened to me."</pleased>
+    <delighted>{PAWN_nameDef} looks at it for a long time. "I look so sure of myself." It's a while before {PAWN_pronoun} says anything else. "I wasn't always right, you know."</delighted>
+    <emptyHanded>There's nothing left of the old sculpture but the base.</emptyHanded>
+  </FreshQuests.Sculpture.SculptureStoryDef>
+
+  <FreshQuests.Sculpture.SculptureStoryDef>
+    <defName>FQ_SculptureStoryLooks</defName>
+    <label>the good side</label>
+    <reason>is very good-looking, by {PAWN_possessive} own account, and wants a record of it before something happens to spoil it</reason>
+    <arrival>{PAWN_nameDef} would like your artists to know that the left side is the better one.</arrival>
+    <confessions>
+      <li>It only takes one raid. I knew somebody with a perfect nose, and then somebody else had a club. Now people ask about the nose before they say hello.</li>
+      <li>When there's fighting, I stay at the back. People have noticed. I tell them that somebody has to watch the rear, but it's the face. I don't have another one.</li>
+    </confessions>
+    <topic>{PAWN_possessive} better side, and the light it needs</topic>
+    <refused>"Did somebody hit it?"</refused>
+    <disappointed>"You must have been working from my bad side."</disappointed>
+    <pleased>"I was worried that you couldn't do me justice. You came close, and I don't say that to everyone."</pleased>
+    <delighted>{PAWN_nameDef} can't look away from it. "There. Now it doesn't matter so much what happens to the real one."</delighted>
+    <emptyHanded>{PAWN_nameDef} is taking the safest road home, to avoid any damage.</emptyHanded>
+  </FreshQuests.Sculpture.SculptureStoryDef>
+
+  <FreshQuests.Sculpture.SculptureStoryDef>
+    <defName>FQ_SculptureStoryGrave</defName>
+    <label>the empty grave</label>
+    <reason>was taken by raiders and given up for dead, and wants a sculpture to put beside the empty grave at home</reason>
+    <arrival>{PAWN_nameDef} would like it known that nobody came looking.</arrival>
+    <confessions>
+      <li>The raiders had me for two months. Nobody paid, and nobody came. I got out by myself, and walked home. The first thing I saw was a grave with my name on it.</li>
+      <li>Everyone at home had shared out my things. I'd have done the same. But my neighbor was wearing my coat, and told me that I looked well. I want them to have to walk past me every day.</li>
+    </confessions>
+    <topic>the long walk home from a raider camp</topic>
+    <refused>"They gave me up for dead, and they still treated me better than that."</refused>
+    <disappointed>"It doesn't have to be pretty. It only has to be in everybody's way."</disappointed>
+    <pleased>"Good. That's going right beside the grave, where nobody can pretend that they haven't seen it."</pleased>
+    <delighted>{PAWN_nameDef} looks at it for a long time. "I was going to put it beside the grave. I think I'll have the grave filled in instead, and put this by my front door."</delighted>
+    <emptyHanded>The grave will still be the only thing at home with {PAWN_possessive} name on it.</emptyHanded>
+  </FreshQuests.Sculpture.SculptureStoryDef>
+
+  <FreshQuests.Sculpture.SculptureStoryDef>
+    <defName>FQ_SculptureStoryLikeness</defName>
+    <label>the bad likeness</label>
+    <reason>was honored with a sculpture at home that looks nothing like {PAWN_objective}, and wants a better one</reason>
+    <arrival>{PAWN_nameDef} asked to see some of your artists' other work before unpacking.</arrival>
+    <confessions>
+      <li>It was to thank me for getting us through a hard year. The whole settlement came to see it uncovered. Nobody said anything for a while, and then somebody clapped.</li>
+      <li>I can't complain about it. The sculptor lost two fingers in a raid, and it was the first thing they'd made since. They still ask me if I like it.</li>
+    </confessions>
+    <topic>a sculptor who meant well</topic>
+    <refused>"I already have one like that."</refused>
+    <disappointed>"It's better than the other one. I want you to know how little that means."</disappointed>
+    <pleased>"Everything is where it should be. You don't know how much that means to me."</pleased>
+    <delighted>{PAWN_nameDef} looks at it for a long time. "I was starting to think that the other one had it right."</delighted>
+    <emptyHanded>The other sculpture will be there to welcome {PAWN_objective} back.</emptyHanded>
+  </FreshQuests.Sculpture.SculptureStoryDef>
+
+  <!-- The funny one. It works because the visitor is serious about it, and has a point. -->
+  <FreshQuests.Sculpture.SculptureStoryDef>
+    <defName>FQ_SculptureStoryCrows</defName>
+    <label>the crows</label>
+    <reason>has made enemies of some crows at home, and wants a decoy to put in the field</reason>
+    <arrival>{PAWN_nameDef} looked up several times on the way in.</arrival>
+    <confessions>
+      <li>I threw a rock at a crow, to keep it off the seedlings. They remember faces. They leave everybody else alone, and they wait for me.</li>
+      <li>The neighbors think that it's funny. But I've been planting at night for a year now, and I can't see what I'm doing.</li>
+    </confessions>
+    <topic>some crows with long memories</topic>
+    <refused>"They're crows. They're not blind."</refused>
+    <disappointed>"From high enough up, maybe."</disappointed>
+    <pleased>"That should do it. From up there, it would fool me."</pleased>
+    <delighted>{PAWN_nameDef} looks at it for a long time. "It seems a shame to leave that out in a field. I might wear a hat, and keep this indoors."</delighted>
+    <emptyHanded>It will be another year of planting at night.</emptyHanded>
+  </FreshQuests.Sculpture.SculptureStoryDef>
+
+</Defs>
