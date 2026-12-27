@@ -87,7 +87,6 @@ A happy visitor pays a little more, and an unhappy one a little less.
 - **The favorite material can be hard to get, but never ruinous.** It's only needed for the best reward. Ore still hidden in a mountain counts, because the request is a hint that it's there.
 - **Pay is based on market value**, so normal work or better always covers the material.
 - **The sculpture's description is about the visitor**, not a random event like the game's other art.
-- **Players see "sculpture", not "bust" or "portrait".** "Betsy's Bust" can be read another way, and other mods add portraits.
 
 ### The loan
 
