@@ -108,4 +108,41 @@
     <unfinished>But they haven't tried on the crown yet! It's still warm.</unfinished>
   </FreshQuests.Sleep.SleepDreamDef>
 
+  <FreshQuests.Sleep.SleepDreamDef>
+    <defName>FQ_SleepDreamPlay</defName>
+    <label>the play</label>
+    <nights>
+      <li>They were all on a stage, in front of a full house. Nobody had learned any lines, and nobody knew which play it was. The audience leaned forward.</li>
+      <li>For lack of a better idea, they did their chores. The audience gasped at the washing up. When somebody swept the floor, a man in the front row had to be helped outside.</li>
+      <li>The curtain came down. Behind it was the colony, with dinner on the table. They sat down to eat, and tried to look natural. Somewhere in the dark, people were still clapping.</li>
+    </nights>
+    <finished>At breakfast, somebody pours a cup of water. {PAWN_nameDef} claps, and then looks embarrassed.</finished>
+    <unfinished>But the curtain hasn't come down yet! And it was so hard to fill all those seats.</unfinished>
+  </FreshQuests.Sleep.SleepDreamDef>
+
+  <FreshQuests.Sleep.SleepDreamDef>
+    <defName>FQ_SleepDreamChase</defName>
+    <label>the slow chase</label>
+    <nights>
+      <li>Something was chasing them, very slowly. They ran as fast as they could, which was also very slowly. It was hard to look frightened for that long.</li>
+      <li>The chase had been going on for days. At noon, everyone stopped for lunch, and sat a little way apart. Nobody ran again until the thing chasing them had finished eating. It seemed only fair.</li>
+      <li>It caught up with them at last, and went straight past without a glance. They looked back to see what it was running from. Then they all started running again.</li>
+    </nights>
+    <finished>{PAWN_nameDef} leaves at a run, very slowly, and looks back twice.</finished>
+    <unfinished>But it hasn't caught up with them yet! It's been trying so hard.</unfinished>
+  </FreshQuests.Sleep.SleepDreamDef>
+
+  <!-- Each night is a different day. It only works if the days are completely normal, so nothing strange can happen in them. -->
+  <FreshQuests.Sleep.SleepDreamDef>
+    <defName>FQ_SleepDreamQuiet</defName>
+    <label>quiet days</label>
+    <nights>
+      <li>It was an ordinary day, and nothing happened. The weather was mild, nobody was ill, and no raiders came. They stayed up late, to be sure.</li>
+      <li>It was another day, and nothing happened again. They did the laundry, and fixed a door that had been sticking. Somebody checked the walls, and they were fine. After dinner, somebody checked them again.</li>
+      <li>It was the quietest day yet. The food was good, and everyone got along. By evening, nobody could stand it, and somebody set fire to a wall. It spread to the roof before they could stop it. They put it out together, and slept better than they had in days.</li>
+    </nights>
+    <finished>{PAWN_nameDef} wishes everyone an eventful week, and seems to mean it kindly.</finished>
+    <unfinished>But it's only been quiet so far! Nobody can stand that for long.</unfinished>
+  </FreshQuests.Sleep.SleepDreamDef>
+
 </Defs>
