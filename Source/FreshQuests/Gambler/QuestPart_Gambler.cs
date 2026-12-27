@@ -88,7 +88,7 @@ namespace FreshQuests.Gambler
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 // It might have come from another mod that has been removed.
-                tale ??= StoryHistory.Pick<GamblerTaleDef>();
+                tale ??= StoryHistory.Pick<GamblerTaleDef>(gambler?.Faction);
             }
         }
 

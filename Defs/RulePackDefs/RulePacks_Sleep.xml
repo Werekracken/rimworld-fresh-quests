@@ -22,7 +22,7 @@
         <li>dream(trait==Cannibal,priority=1)->[DREAMER_nameDef] dreamed of a dinner party, and kept asking who was for dinner. Not what. Who.</li>
         <li>dream(trait==Abrasive,priority=1)->[DREAMER_nameDef] woke up twice, just to complain about the notes.</li>
         <li>dream(trait==TooSmart,priority=1)->[DREAMER_nameDef] solved something enormous at midnight, and couldn't explain it by morning.</li>
-        <li>dream(trait==Brawler,priority=1)->[DREAMER_nameDef] threw a rifle away in a dream, and a punch in real life.</li>
+        <li>dream(trait==Brawler,priority=1)->[DREAMER_nameDef] dropped a weapon in a dream, and threw a punch in real life.</li>
         <li>dream(trait==Masochist,priority=1)->[DREAMER_nameDef] stubbed a toe in a dream, and went back to do it again.</li>
         <li>dream(trait==NightOwl,priority=1)->[DREAMER_nameDef] dreamed of the sun going down, and sighed with relief.</li>
         <li>dream(trait==Greedy,priority=1)->[DREAMER_nameDef] dreamed of a bedroom the size of a mountain, and asked for a bigger one.</li>
@@ -51,8 +51,8 @@
         <li>dream(trait==SpeedOffset,degree==-1,priority=1)->[DREAMER_nameDef] dreamed of a race against a tortoise. It's still going.</li>
         <li>dream(trait==SpeedOffset,degree==1,priority=1)->[DREAMER_nameDef]'s feet never stopped moving. The blanket was found across the room.</li>
         <li>dream(trait==SpeedOffset,degree==2,priority=1)->[DREAMER_nameDef] ran all night without leaving the bed, and the bed moved.</li>
-        <li>dream(trait==DrugDesire,degree==2,priority=1)->[DREAMER_nameDef] dreamed of a drug lab, and called it home.</li>
-        <li>dream(trait==DrugDesire,degree==1,priority=1)->[DREAMER_nameDef] dreamed of a locked medicine cabinet, and of a great many ways to open it.</li>
+        <li>dream(trait==DrugDesire,degree==2,priority=1)->[DREAMER_nameDef] dreamed of a room full of drugs, and called it home.</li>
+        <li>dream(trait==DrugDesire,degree==1,priority=1)->[DREAMER_nameDef] dreamed of a locked medicine chest, and of a great many ways to open it.</li>
         <li>dream(trait==DrugDesire,degree==-1,priority=1)->[DREAMER_nameDef] was offered a beer in a dream, and gave the bartender a lecture.</li>
         <li>dream(trait==NaturalMood,degree==2,priority=1)->[DREAMER_nameDef] dreamed of the end of the world, and said that it was lovely weather for it.</li>
         <li>dream(trait==NaturalMood,degree==1,priority=1)->[DREAMER_nameDef] dreamed of falling, and admired the view.</li>

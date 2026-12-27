@@ -174,7 +174,7 @@ namespace FreshQuests.Sculpture
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 // It might have come from another mod that has been removed.
-                story ??= StoryHistory.Pick<SculptureStoryDef>();
+                story ??= StoryHistory.Pick<SculptureStoryDef>(faction);
             }
         }
 

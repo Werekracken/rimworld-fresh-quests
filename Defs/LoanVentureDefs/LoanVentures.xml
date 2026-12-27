@@ -103,7 +103,6 @@
   <FreshQuests.Loan.LoanVentureDef>
     <defName>FQ_LoanVentureBrewery</defName>
     <label>brewery</label>
-    <minTechLevel>Medieval</minTechLevel>
     <purpose>open a brewery</purpose>
     <pitch>My grandmother made a beer that had people weeping. I know the recipe by heart. All I'm missing is a brewery.</pitch>
     <trouble>The first batch exploded. That's a good sign, really, because it means it's strong. But it took half of the barrels with it.</trouble>

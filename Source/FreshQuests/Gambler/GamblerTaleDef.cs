@@ -7,7 +7,7 @@ namespace FreshQuests.Gambler
     /// stakes. {PAWN_...} is the gambler. The first part is for the quest's description, the next three are what they
     /// say, and the rest are the ways it can end.
     /// </summary>
-    public class GamblerTaleDef : Def
+    public class GamblerTaleDef : StoryDef
     {
         /// <summary>What the player hears about them first. A whole sentence.</summary>
         [MustTranslate]

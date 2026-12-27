@@ -7,7 +7,7 @@ namespace FreshQuests.Sleep
     /// A dream that everyone in the study has, told a part at a time each morning. It's only a story, and never
     /// changes what the study pays or finds. In the remarks, {PAWN_...} is the researcher.
     /// </summary>
-    public class SleepDreamDef : Def
+    public class SleepDreamDef : StoryDef
     {
         /// <summary>What happens in the dream, one part for each night.</summary>
         [MustTranslate]

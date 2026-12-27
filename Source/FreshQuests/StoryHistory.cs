@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using RimWorld;
 using Verse;
 
 namespace FreshQuests
@@ -21,13 +22,18 @@ namespace FreshQuests
 
         private static StoryHistory Instance => Current.Game.GetComponent<StoryHistory>();
 
-        public static void Add(Def story) => Instance.told.Add(story.defName);
+        public static void Add(StoryDef story) => Instance.told.Add(story.defName);
 
-        /// <summary>Picks a story of this kind that the player has been told the least.</summary>
-        public static T Pick<T>() where T : Def
+        /// <summary>Picks a story of this kind that suits everyone's technology, and that the player has been told the least.</summary>
+        /// <param name="visitors">Where the person telling it is from.</param>
+        public static T Pick<T>(Faction visitors) where T : StoryDef
         {
             List<string> told = Instance.told;
-            return DefDatabase<T>.AllDefs.GroupBy(s => told.Count(name => name == s.defName)).MinBy(g => g.Key).RandomElement();
+            return DefDatabase<T>.AllDefs
+                .Where(s => TechFit.Suits(s.minTechLevel, visitors))
+                .GroupBy(s => told.Count(name => name == s.defName))
+                .MinBy(g => g.Key)
+                .RandomElement();
         }
 
         public override void ExposeData()

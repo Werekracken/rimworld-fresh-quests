@@ -637,7 +637,7 @@ namespace FreshQuests.Loan
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 // It could be from another mod that has been removed.
-                venture ??= LoanVentureDef.PickFor(borrower?.Faction);
+                venture ??= StoryHistory.Pick<LoanVentureDef>(borrower?.Faction);
             }
         }
     }

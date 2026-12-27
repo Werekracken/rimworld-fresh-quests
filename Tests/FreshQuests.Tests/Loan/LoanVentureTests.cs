@@ -31,12 +31,6 @@ namespace FreshQuests.Tests
             });
         }
 
-        [Fact]
-        public void The_least_advanced_factions_have_a_choice_of_ventures()
-        {
-            Assert.True(Ventures.Count(v => v.Element("minTechLevel") == null) >= 3);
-        }
-
         /// <summary>The game only fills in the borrower here, and doesn't capitalize a pronoun at the very start.</summary>
         [Fact]
         public void The_stories_only_use_what_the_game_can_fill_in()

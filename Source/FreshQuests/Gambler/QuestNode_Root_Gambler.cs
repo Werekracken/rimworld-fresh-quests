@@ -25,7 +25,7 @@ namespace FreshQuests.Gambler
             slate.Set("map", gambler.Map);
             slate.Set("faction", gambler.Faction);
 
-            GamblerTaleDef tale = StoryHistory.Pick<GamblerTaleDef>();
+            GamblerTaleDef tale = StoryHistory.Pick<GamblerTaleDef>(gambler.Faction);
             slate.Set("rumor", tale.rumor.Formatted(gambler.Named("PAWN")).Resolve());
 
             quest.AddPart(new QuestPart_Gambler { gambler = gambler, tale = tale, stakeSeed = Rand.Int });

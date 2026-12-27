@@ -46,7 +46,7 @@ namespace FreshQuests.Sculpture
             ThingDef favorite = FavoriteMaterial.OptionsFor(map).RandomElement();
             Thing heirloom = GiveHeirloom(visitor);
 
-            SculptureStoryDef story = StoryHistory.Pick<SculptureStoryDef>();
+            SculptureStoryDef story = StoryHistory.Pick<SculptureStoryDef>(faction);
             StoryHistory.Add(story);
 
             slate.Set("map", map);

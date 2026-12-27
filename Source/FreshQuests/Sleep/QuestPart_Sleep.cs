@@ -105,7 +105,7 @@ namespace FreshQuests.Sleep
         protected override void Enable(SignalArgs receivedArgs)
         {
             base.Enable(receivedArgs);
-            dream = StoryHistory.Pick<SleepDreamDef>();
+            dream = StoryHistory.Pick<SleepDreamDef>(faction);
             StoryHistory.Add(dream);
             if (researcher.MapHeld is { } map)
             {

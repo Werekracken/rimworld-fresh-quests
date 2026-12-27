@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using RimWorld;
 using Verse;
 
 namespace FreshQuests.Loan
@@ -9,11 +8,8 @@ namespace FreshQuests.Loan
     /// What a borrower wants the silver for, and how that turns out. It only changes the story, never the odds or the
     /// amounts. Each text is a part of a longer one in the language files.
     /// </summary>
-    public class LoanVentureDef : Def
+    public class LoanVentureDef : StoryDef
     {
-        /// <summary>Only factions this advanced come up with it, so that it suits a medieval world too.</summary>
-        public TechLevel minTechLevel = TechLevel.Undefined;
-
         /// <summary>For the quest's description, after "has come to ask for a loan to".</summary>
         [MustTranslate]
         public string purpose;
@@ -72,17 +68,6 @@ namespace FreshQuests.Loan
 
             /// <summary>What happens if the borrower fails. The player is warned about it first.</summary>
             public LoanRules.Aftermath afterLost;
-        }
-
-        /// <summary>Picks one that suits the faction, and that the player has seen the least.</summary>
-        public static LoanVentureDef PickFor(Faction faction)
-        {
-            LoanHistory history = Current.Game.GetComponent<LoanHistory>();
-            return DefDatabase<LoanVentureDef>.AllDefs
-                .Where(v => v.minTechLevel <= (faction?.def.techLevel ?? TechLevel.Undefined))
-                .GroupBy(v => history.TimesSeen(v))
-                .MinBy(g => g.Key)
-                .RandomElement();
         }
 
         public override IEnumerable<string> ConfigErrors()

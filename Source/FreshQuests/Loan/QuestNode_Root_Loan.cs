@@ -38,8 +38,8 @@ namespace FreshQuests.Loan
             Faction faction = VisitingFactions.For(map).RandomElement();
             Pawn borrower = quest.GeneratePawn(faction.def.basicMemberKind ?? faction.RandomPawnKind(), faction, mustBeCapableOfViolence: false, ensureNonNumericName: true, forceGenerateNewPawn: true);
 
-            LoanVentureDef venture = LoanVentureDef.PickFor(faction);
-            Current.Game.GetComponent<LoanHistory>().Add(venture);
+            LoanVentureDef venture = StoryHistory.Pick<LoanVentureDef>(faction);
+            StoryHistory.Add(venture);
 
             slate.Set("map", map);
             slate.Set("faction", faction);

@@ -7,7 +7,7 @@ namespace FreshQuests.Sculpture
     /// Why a visitor wants a sculpture of themselves. It only changes the story, never what they pay. {PAWN_...} is
     /// the visitor. The player might not hear the confessions, so nothing else can depend on them.
     /// </summary>
-    public class SculptureStoryDef : Def
+    public class SculptureStoryDef : StoryDef
     {
         /// <summary>For the quest's description, right after their name and where they're from.</summary>
         [MustTranslate]

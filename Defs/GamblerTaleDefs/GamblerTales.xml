@@ -71,6 +71,7 @@
   <FreshQuests.Gambler.GamblerTaleDef>
     <defName>FQ_GamblerTaleShell</defName>
     <label>the shell</label>
+    <minTechLevel>Industrial</minTechLevel>
     <rumor>{PAWN_nameDef} lived through something that should have been fatal, and hasn't stopped testing that luck since.</rumor>
     <opening>A mortar shell came through my roof one night, and landed next to the bed. It didn't go off. It was still warm when I climbed over it.</opening>
     <middle>Everyone told me how lucky I was. All I could think about was whether I'd just used it all up.</middle>
