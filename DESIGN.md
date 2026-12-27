@@ -1,21 +1,45 @@
 # Design
 
-Spoilers! This covers what Fresh Quests is for, how we decide what goes in it, and every quest we've built or might build. Update it whenever a quest is built, a new idea comes up, or our thinking changes.
+Spoilers! This covers what Fresh Quests is for, how I decide what goes in it, and every quest I've built or might build. Update it whenever a quest is built, a new idea comes up, or my thinking changes.
 
 ## Goal
 
-Add quest variety for experienced players, who know the existing quests by heart. Every quest should be an original concept, not a rehash of one RimWorld already has.
+Add quest variety for both newbies and experienced players who know the existing quests by heart. Every quest should be an original concept, not a rehash of one RimWorld already has, and should still be worth playing when it comes around again.
 
 ## Principles
 
-These apply to every quest.
+These apply to every quest. A quest's own section only covers what's particular to it, including any exceptions.
+
+### Play
+
+- **Give the player something new to do.** Each quest should ask for a kind of decision or task that RimWorld's quests rarely do, such as the gambler's choice of when to stop. A familiar theme is fine if the player's job in it is unfamiliar.
+- **Give the player some control over the risk.** They should know the odds or the stakes before each choice, and decide for themselves when to stop, or whether to accept the quest at all.
+- **Make it personal.** A choice about something the colony already has, or something it needs, is harder than one about a random reward.
+- **Make it replayable.** The same quest will come up again, in this game or the next, so it should play out differently. Each one has several stories to tell, and varies what happens where it can. Avoid patterns that a player could learn, because knowing what's coming spoils it.
+- **Reloading shouldn't pay.** What a quest decides by chance is settled ahead of time where possible, so loading a save doesn't change it.
+
+### Stories
+
+- **Every quest tells a story.** The people in it have their own reasons for being there, and the player hears more as the quest goes on. That gives them another reason to carry on.
+- **Stories the player has heard least come first**, so a repeated quest has something new to say.
+- **A story never changes the odds or the pay, and doesn't rely on players needing to pay careful attention.** The player can enjoy it without having to study it, and nothing depends on hearing all of it.
+- **Keep the stories believable.** Visitors are people with hard lives, and their stories reflect that, though not all of them have to be grim. Humor is dry, and in small doses. Anything stranger needs a quest that supports it, as dreams do.
+
+### Immersion
+
+Nothing in a quest should pull an engrossed player out of the world they're playing in.
+
+- **Fresh, but still RimWorld.** Quests can be funny, strange, or warm, but they belong in a harsh world, and the player can always handle them badly. Danger works best as the backdrop, not the whole point.
+- **Respect the technology of the game being played.** An ultratech colony shouldn't get a quest made for a neolithic one, or the other way around. Both the colony and the visitor's faction matter. A colony's level comes from its research, not only how it started, so a tribe that learns about electricity starts to hear industrial stories. Visitors can come from a different background, as they do in the game, but what they ask for and talk about has to make sense on both sides.
+  - **Prefer quests and stories that suit any level.** They need no checks, and everyone gets to see them.
+  - **If only some of a quest's stories don't fit, leave those out.** A story can set the lowest level it suits. Enough have to be left at every level to keep the quest replayable.
+  - **If the idea itself doesn't fit, don't offer the quest.**
+- **Stories have to make sense however the quest goes**, whatever the player did and whoever is telling them.
+- **Quest text stays in the world.** It says to have a colonist speak with someone, not what to click.
+
+### Compatibility
 
 - **Work with RimWorld's own design.** Reuse its systems, rules, and look wherever possible. For example, attacking a quest giver has the game's normal consequences, with no special rules of ours.
-- **Fresh, but still RimWorld.** Quests can be funny, strange, or warm, but they belong in a harsh world, and the player can always handle them badly. Danger works best as the backdrop, not the whole point.
-- **Keep the stories believable.** Visitors are people with hard lives, and their stories reflect that, though not all of them have to be grim. Humor is dry, and in small doses. Anything stranger needs a quest that supports it, as dreams do.
-- **Give the player something new to do.** Each quest should ask for a kind of decision or task that RimWorld's quests rarely do, such as the gambler's choice of when to stop. A familiar theme is fine if the player's job in it is unfamiliar.
-- **Give the player control over the gamble.** They should know what's at stake, and decide for themselves when to stop.
-- **Make it personal.** A choice about something the colony already has, such as its goats, is harder than one about a random reward.
 - **Expansions are optional where possible.** A quest can require an expansion or another mod if the idea needs it.
 - **Support other popular mods where applicable.** Players use a lot of mods together, so quests should work alongside them, and make use of what they add where it fits. Using the game's own systems helps, because other mods' changes then carry over.
 
@@ -29,12 +53,12 @@ A mod full of quests shouldn't overwhelm players, on top of the game's own quest
 4. **Ours can weigh at most 4 in the pool, all together.** The game's own quests weigh about 7 without expansions, so ours would soon crowd them out if each weighed 1. When we reach the limit, each one has to weigh less.
 
 - **We don't change the storyteller or other mods' quests.** Players chose those. It means that another quest can still arrive just after one of ours.
-- **There's no setting for how often quests come.** We can add one if players ask for it.
+- **There's no setting for how often quests come.** We are not going to get into the business of modding mods.
 - **The tests check rules 2 to 4**, including that every quest asks for room before it starts. Debug actions ignore the spacing.
 
 ## Built quests
 
-Each quest has its pitch, a table of its paths, and the reasons behind it. Leave out how it works and any numbers that aren't in a table, because the code has those. Update the tables whenever a quest changes.
+Each quest has its pitch, a table of its paths, the reasons behind it that aren't already in the principles, and its stories. Leave out how it works and any numbers that aren't in a table, because the code has those. Update the tables whenever a quest changes.
 
 ### The gambler
 
@@ -54,16 +78,15 @@ A guard with a trader caravan offers to bet on a coin flip: something the colony
 - **Winnings are the caravan's real stock.** Winning a copy of your own item felt odd.
 - **Only one wager can be skipped.** A dull one shouldn't end the game, but unlimited skips would make the early wagers pointless.
 - **Thinking about it doesn't change the wagers.** If something in one is used up or traded away in the meantime, another takes its place, as long as there's something that fits.
-- **No kind of item is favored.** Early versions kept betting the goats, and a pattern like that spoils the surprise.
-- **The coin is flipped when the player calls it.** Deciding it in advance would stop players from reloading for a better result, but losing again after calling the other side looks like cheating. The offered stakes still don't change after a reload.
-- **The player is told that the coin is fair**, with the odds, before they play. Losing something valuable makes anyone suspicious, and the gambler's own word isn't enough.
+- **No kind of item is favored.** Early versions kept betting the goats.
+- **The coin is flipped when the player calls it**, so a reload can change how it lands. Losing again after calling the other side would look like cheating. The offered stakes still don't change.
+- **The quest itself says that the coin is fair.** Losing something valuable makes anyone suspicious, and the gambler's own word isn't enough.
 - **It isn't called "double or nothing"**, because the prize isn't a copy and winnings are never at risk.
-- **Every gambler has a reason to play**, told a part at a time between the wagers. Playing on also means hearing more of it, which is one more temptation.
-- **The tales only change the story, never the odds or the stakes**, and nothing in them hints at how the coin will land.
-- **Tales that the player hasn't heard come first.** Turning the gambler down counts, but letting them leave without talking doesn't.
-- **The gambler could be anyone on this world.** Each has a believable reason. One is an addict who never admits it, and one is a professional who knows exactly what they're doing.
+- **The tale is told a part at a time, between the wagers.** Hearing more of it is one more temptation to play on.
+- **Turning the gambler down counts as hearing their tale**, but letting them leave without talking doesn't.
+- **The gambler could be anyone on this world.** One is an addict who never admits it, and one is a professional who knows exactly what they're doing.
 
-**The tales.** Each is why a gambler plays:
+**The tales.** Each is why a gambler plays. All of them suit any technology but the shell, which needs industrial or up:
 
 | Tale | First wager | Second wager | Last wager | The player wins it all | The player loses |
 |---|---|---|---|---|---|
@@ -106,10 +129,8 @@ A happy visitor pays a bigger bonus on top of market value and gives more goodwi
 - **The favorite material can be hard to get, but never ruinous.** It's only needed for the best reward. Ore still hidden in a mountain counts, because the request is a hint that it's there.
 - **Pay is based on market value**, so normal work or better always covers the material.
 - **The sculpture's description is about the visitor**, not a random event like the game's other art.
-- **Every visitor has a reason to want a sculpture**, and how they take it depends on both that and the quality. It never changes what they pay.
-- **The artists hear the rest of the story**, in two parts at least a day apart. That gives studying the visitor a point, and gives the stay something to look forward to.
-- **Nothing depends on hearing it**, because a fast artist can finish first.
-- **Stories that the player hasn't been offered come first.**
+- **How the visitor takes it depends on their story and the quality**, but the pay only depends on the quality, the material, and how happy they are.
+- **The artists hear the rest of the story**, in two parts at least a day apart. That gives studying the visitor a point, and gives the stay something to look forward to. A fast artist can finish before hearing it all.
 - **The visitors are here for their ego.** None of them are sentimental, and only one is played for a laugh, because more of that would be overdone.
 - **The best endings often change what the visitor wanted**, without saying so. A great sculpture makes them see themselves differently.
 
@@ -151,24 +172,25 @@ Each loan has at most one complication: the buyer, a claimant, the second loan, 
 
 **The ventures** are what the borrower wants the silver for. Each one is a story that runs through the whole quest.
 
-| Venture | Factions | Why a second loan | Why ride once | Why ride twice | Fails first | Fails after one ride | Fails after two rides | Battle |
+| Venture | Technology | Why a second loan | Why ride once | Why ride twice | Fails first | Fails after one ride | Fails after two rides | Battle |
 |---|---|---|---|---|---|---|---|---|
 | Cryptocurrency | Industrial and up | The computer caught fire | Everyone wants some, even mother | A second one, named after the cat | Everyone sells on the same afternoon | The same, and mother sells first | Someone asks what it's for | None |
 | Treasure map | Any | The other half costs more now | The chest held another map | And that one held a third | Someone had already dug there | An empty hole, and a note: "Too slow." | It leads back to the first hole | Feud, if it fails first |
 | Racing muffalo | Any | He ate a saddle | The championship | A race against a thrumbo | He ran the wrong way, very fast | He saw the crowd, and ran home | The thrumbo noticed that it was a race | None |
-| Brewery | Medieval and up | The first batch exploded | A town wants it for a festival | Three more towns, and a second brewery | The brewery explodes | The whole festival is ill, and the town takes everything | Both breweries explode | None |
+| Brewery | Any | The first batch exploded | A town wants it for a festival | Three more towns, and a second brewery | The brewery explodes | The whole festival is ill, and the town takes everything | Both breweries explode | None |
 | Wedding | Any | So many cousins | The guests want weddings too | One huge wedding, to end a feud | A cousin insults another's hat | The two brides run off together | The feud is back on | Feud, whenever it fails |
 | Ransom | Any | The raiders raised the price | To rob the raiders | To free their other prisoners | They keep the brother | They were waiting | They stay behind to hold off the raiders, and aren't seen again | Raid, if it fails, or once repaid after riding |
 
 **Why it's like this:**
 
-- **The player always knows the odds or the stakes.** The borrower admits the risk before every choice, including a battle.
+- **The borrower admits the risk before every choice**, including the risk of a battle.
 - **The case hints at value without promising any.** The borrower only says that it means a great deal to them. It's never worth more than the loan, and opening a keepsake should sting.
 - **Patient players still find out what was inside**, because the borrower opens it for them.
 - **A lying claimant can be caught.** The case has a mark that the player can check against their story.
 - **Letting it ride has a risk**, or it would always be the right answer. It's worth it on average.
-- **Ventures only change the story, never the odds**, and nobody's remarks hint at how it will end. Most are funny and one is serious, so the player can't assume that every borrower is a fool.
-- **The stories have to make sense.** A failure has to explain losing everything, and the case never holds something the venture needs. Each venture also suits the borrower's technology, for medieval playthroughs.
+- **The venture decides whether failing leads to a battle**, but never how likely it is to fail.
+- **Most ventures are funny and one is serious**, so the player can't assume that every borrower is a fool.
+- **A failure has to explain losing everything**, and the case never holds something the venture needs.
 - **The feuding groups are made up for the fight**, like the refugees in the game's own quest. Real factions might not be enemies, and shouldn't become enemies over a loan.
 
 **Ideas for later:** the borrower pays in goods worth more than the silver, or dies and an heir comes with part of the money. A case that needs care, such as being kept frozen, was considered and dropped.
@@ -177,7 +199,7 @@ Each loan has at most one complication: the buyer, a claimant, the second loan, 
 
 A researcher stays for three nights to write down what the colonists mumble in their sleep, and pays for each one studied. The dreams can also reveal hidden traits, which are permanent, and can be good or bad. The question is whether the silver is worth finding out, and when to stop.
 
-Everyone they study also shares one dream, which goes on from night to night. It's only a story, and never changes what the study pays or finds.
+Everyone they study also shares one dream, which goes on from night to night.
 
 | When | The player's choice | What happens | How it ends |
 |---|---|---|---|
@@ -194,14 +216,12 @@ Everyone they study also shares one dream, which goes on from night to night. It
 - **Nobody has more than one hidden trait**, even over several studies. Otherwise, colonists would slowly collect them.
 - **Traits are picked the way the game picks them for new people**, so they never repeat or conflict with what someone has, and traits from other mods can turn up.
 - **Results come one night at a time**, so the player can stop when they've learned enough.
-- **What turns up is decided when the quest is made**, so reloading a save doesn't change a night's results, as long as the same colonists are studied.
 - **The mood penalty is the game's own.** A researcher walking around at night disturbs people's sleep, so another penalty would be one too many.
 - **Only colonists who are studied count.** The silver, the lost sleep, and the risk all come from the same hour by the bed. The length of the night limits the pay, so there's no need for a cap.
 - **The researcher is a night owl, but keeps the hours that suit the colony.** They're normally up at night, but in a colony that sleeps in the day, they sleep at another time. Otherwise, a colony of night owls would have nobody to study.
 - **Children are left out.** They're still growing into their traits.
 - **The researcher brings the dreams, and draws out the traits.** That's their story, and the player works it out from clues that build up: nobody at home will sleep near them, their notes are dated too early, and they know the dream a little too well. Nobody ever says it outright, because working it out is more fun than being told.
 - **The shared dream ends on the last night**, so stopping early means never hearing how it ends. It never promises that something will really happen, because nothing does.
-- **Dreams that the colony hasn't had come first**, so another study tells a new story.
 
 **The shared dreams.** One is picked when the player accepts:
 
@@ -215,6 +235,9 @@ Everyone they study also shares one dream, which goes on from night to night. It
 | The sea under the floor | They hear waves | People in a boat are fishing upward | They're caught, and thrown back for being too small |
 | The mountain | It gets closer each time they look | It's sleepwalking | They turn it around, and walk it home |
 | The boomrat king | It takes charge | It rules well | It leaves them the crown, which ticks, and they understand its laws |
+| The play | They're on a stage, and nobody knows the lines | They do their chores, and the audience gasps | The curtain falls, but the clapping goes on |
+| The slow chase | Something chases them, very slowly | Both sides stop for lunch | It runs straight past them, away from something else |
+| Quiet days | An ordinary day, and nothing happens | Another one, and somebody checks the walls twice | They can't stand it, and somebody sets fire to a wall |
 
 ## Quests not built yet
 
@@ -228,7 +251,7 @@ None of these need the player to travel. Quest givers come to the colony, or som
 
 ### Race the clock
 
-These two are close to each other. Merge them, or make them clearly different.
+These two are close to each other. Merge them, or make them clearly different. Both are built around hacking, so they may not suit a low-tech colony.
 
 - **Firewalled mystery box.** There's a small chance to find one for sale from a trader. Starting to hack it begins a countdown of a couple of days. Finish in time and the colony gets the loot. Fail, and the box catches fire with the loot in it. The hacking needed should be challenging for the colony, and is calculated when the countdown starts. The loot is always randomized, but worth much more than the player paid, so the pawns' time and the drama are worth it.
 - **Sealed cargo pod.** Can be placed during map generation. Hacking it open starts a timer. Several things might be in the pod. Each has a bad effect if the timer runs out first, and a good effect or reward if the hacking finishes in time.
@@ -240,17 +263,11 @@ These overlap as well, so consider releasing them apart.
 - **Foster beast.** Someone leaves a strange egg, with care instructions that are partly wrong. The player watches how it reacts to temperature and care. Cared for well, it hatches tame. Cared for poorly, it hatches maddened. Otherwise, it hatches wild.
 - **The seed vault.** A botanist leaves one unknown seed that needs careful growing. It could yield a rare crop, a medicine, or something that bites. It probably needs a custom plant that hides what it is until it matures.
 
-## Story chains
+### Graded work
 
-A side story told over several quests, about five to start with. None are planned yet.
+- **Neutral ground.** Two groups with bad blood between them need somewhere neutral for an event, such as a wedding, a funeral, or signing a truce. The player runs it: the room, the food, the seating, and whether weapons stay at the door. Some choices please one side more than the other, and how well it goes decides the reward. Biotech already has sanguophages who meet at the colony, but the player only provides the place, and might have to defend it. Here, hosting has to be the challenge. If it goes badly, that should come from how it was hosted, not from a raid.
 
-- **The player chooses to follow it.** Each step can be accepted, dismissed, or ignored, like any other quest.
-- **It starts once per game.** The opening can be found in several ways, but stops appearing after it's been found.
-- **Each step says what to do next**, and plays differently from the ones before it.
-- **Each step is worth doing by itself**, so stopping early doesn't feel like a loss.
-- **The final reward is impressive.** For example, a masterwork, legendary, or unique weapon, or a technology that's still far out of the colony's reach.
-
-## Styles worth adding
+### Styles worth adding
 
 Suggestions to balance the mix. None are decided yet.
 
@@ -264,6 +281,16 @@ Suggestions to balance the mix. None are decided yet.
 | Callback | The gambler returns a year later, rich or broke depending on who won | Low to medium |
 
 A suggested first release is about eight quests: three gambles, two graded work, and one each of restraint, dilemma, and nurturing.
+
+## Story chains
+
+A side story told over several quests, about five to start with. None are planned yet.
+
+- **The player chooses to follow it.** Each step can be accepted, dismissed, or ignored, like any other quest.
+- **It starts once per game.** The opening can be found in several ways, but stops appearing after it's been found.
+- **Each step says what to do next**, and plays differently from the ones before it.
+- **Each step is worth doing by itself**, so stopping early doesn't feel like a loss.
+- **The final reward is impressive.** For example, a masterwork, legendary, or unique weapon, or a technology that's still far out of the colony's reach. A colony that already has everything needs a different one.
 
 ## What RimWorld already does
 
