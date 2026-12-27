@@ -3,10 +3,10 @@ using RimWorld;
 using Verse;
 using Verse.AI;
 
-namespace FreshQuests.Bust
+namespace FreshQuests.Sculpture
 {
     /// <summary>The right-click option on the visitor. RimWorld finds this class by itself.</summary>
-    public class FloatMenuOptionProvider_Bust : FloatMenuOptionProvider
+    public class FloatMenuOptionProvider_Sculpture : FloatMenuOptionProvider
     {
         protected override bool Drafted => true;
 
@@ -17,14 +17,14 @@ namespace FreshQuests.Bust
         protected override FloatMenuOption GetSingleOptionFor(Pawn clickedPawn, FloatMenuContext context)
         {
             Pawn colonist = context.FirstSelectedPawn;
-            if (colonist == clickedPawn || QuestPart_Bust.For(clickedPawn) is not { } part)
+            if (colonist == clickedPawn || QuestPart_Sculpture.For(clickedPawn) is not { } part)
             {
                 return null;
             }
-            string label = "FQ_BustTalk".Translate(clickedPawn.Named("PAWN"));
+            string label = "FQ_SculptureTalk".Translate(clickedPawn.Named("PAWN"));
             if (!clickedPawn.Awake())
             {
-                return new FloatMenuOption(label + ": " + "FQ_BustAsleep".Translate(clickedPawn.Named("PAWN")), null);
+                return new FloatMenuOption(label + ": " + "FQ_SculptureAsleep".Translate(clickedPawn.Named("PAWN")), null);
             }
             if (!part.CanTalkNow)
             {
@@ -36,11 +36,11 @@ namespace FreshQuests.Bust
             }
             if (!colonist.health.capacities.CapableOf(PawnCapacityDefOf.Talking))
             {
-                return new FloatMenuOption(label + ": " + "FQ_BustCannotTalk".Translate(colonist.Named("PAWN")), null);
+                return new FloatMenuOption(label + ": " + "FQ_SculptureCannotTalk".Translate(colonist.Named("PAWN")), null);
             }
             var option = new FloatMenuOption(label, () =>
             {
-                Job job = JobMaker.MakeJob(FreshQuestsDefOf.FQ_BustTalk, clickedPawn);
+                Job job = JobMaker.MakeJob(FreshQuestsDefOf.FQ_SculptureTalk, clickedPawn);
                 job.playerForced = true;
                 colonist.jobs.TryTakeOrderedJob(job, JobTag.Misc);
             }, MenuOptionPriority.InitiateSocial, null, clickedPawn);
@@ -48,7 +48,7 @@ namespace FreshQuests.Bust
         }
     }
 
-    /// <summary>Walks to the visitor, and shows them the busts.</summary>
+    /// <summary>Walks to the visitor, and shows them the sculptures.</summary>
     public class JobDriver_TalkToVisitor : JobDriver
     {
         private Pawn Visitor => (Pawn)TargetThingA;
@@ -58,10 +58,10 @@ namespace FreshQuests.Bust
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOnDespawnedOrNull(TargetIndex.A);
-            this.FailOn(() => QuestPart_Bust.For(Visitor) is not { CanTalkNow: true });
+            this.FailOn(() => QuestPart_Sculpture.For(Visitor) is not { CanTalkNow: true });
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
             Toil talk = ToilMaker.MakeToil("TalkToVisitor");
-            talk.initAction = () => Unveiling.Open(QuestPart_Bust.For(Visitor), pawn);
+            talk.initAction = () => Unveiling.Open(QuestPart_Sculpture.For(Visitor), pawn);
             yield return talk;
         }
     }

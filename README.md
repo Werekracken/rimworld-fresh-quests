@@ -14,7 +14,7 @@ powershell -ExecutionPolicy Bypass -File ./Tools/Check.ps1
 
 To make the mod appear in RimWorld's mod list, build it, and then run `powershell -ExecutionPolicy Bypass -File ./Tools/LinkMod.ps1`. [TESTING.md](TESTING.md) has the whole test plan, including playtesting, and also has spoilers.
 
-Everything a quest adds is named after its folder in `Source/FreshQuests`, such as `FQ_GamblerIntro` and `gambler: win every flip`. The sculpture quest is `Bust`. Anything shared between quests uses `shared`.
+Everything a quest adds is named after its folder in `Source/FreshQuests`, such as `FQ_GamblerIntro` and `gambler: win every flip`. Anything shared between quests uses `shared`.
 
 ## AI disclosure
 

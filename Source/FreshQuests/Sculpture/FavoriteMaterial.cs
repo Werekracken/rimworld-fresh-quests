@@ -4,23 +4,23 @@ using System.Linq;
 using RimWorld;
 using Verse;
 
-namespace FreshQuests.Bust
+namespace FreshQuests.Sculpture
 {
     /// <summary>Works out which materials a visitor to this map could have as their favorite.</summary>
     public static class FavoriteMaterial
     {
-        /// <summary>Everything a bust can be made of, including materials from other mods, that suits this colony.</summary>
+        /// <summary>Everything a sculpture can be made of, including materials from other mods, that suits this colony.</summary>
         public static IEnumerable<ThingDef> OptionsFor(Map map)
         {
             float wealth = map.wealthWatcher.WealthTotal;
-            return GenStuff.AllowedStuffsFor(FreshQuestsDefOf.FQ_BustSculpture).Where(m => BustRules.IsSuitable(Describe(m, map), wealth));
+            return GenStuff.AllowedStuffsFor(FreshQuestsDefOf.FQ_SculptureItem).Where(m => SculptureRules.IsSuitable(Describe(m, map), wealth));
         }
 
-        private static BustRules.Material Describe(ThingDef material, Map map)
+        private static SculptureRules.Material Describe(ThingDef material, Map map)
         {
             // Small units, such as silver's, need more of them to make the same thing.
-            int needed = (int)Math.Ceiling(FreshQuestsDefOf.FQ_BustSculpture.CostStuffCount / material.VolumePerUnit);
-            return new BustRules.Material(needed, material.BaseMarketValue, map.resourceCounter.GetCount(material), CanGet(material, needed, map), material.smallVolume);
+            int needed = (int)Math.Ceiling(FreshQuestsDefOf.FQ_SculptureItem.CostStuffCount / material.VolumePerUnit);
+            return new SculptureRules.Material(needed, material.BaseMarketValue, map.resourceCounter.GetCount(material), CanGet(material, needed, map), material.smallVolume);
         }
 
         /// <summary>Whether this many can be mined, harvested, or made. It includes ore that hasn't been found yet.</summary>

@@ -2,14 +2,14 @@
 <Defs>
 
   <JobDef>
-    <defName>FQ_BustTalk</defName>
-    <driverClass>FreshQuests.Bust.JobDriver_TalkToVisitor</driverClass>
+    <defName>FQ_SculptureTalk</defName>
+    <driverClass>FreshQuests.Sculpture.JobDriver_TalkToVisitor</driverClass>
     <reportString>talking to TargetA about a sculpture.</reportString>
   </JobDef>
 
   <JobDef>
-    <defName>FQ_BustStudy</defName>
-    <driverClass>FreshQuests.Bust.JobDriver_StudyVisitor</driverClass>
+    <defName>FQ_SculptureStudy</defName>
+    <driverClass>FreshQuests.Sculpture.JobDriver_StudyVisitor</driverClass>
     <reportString>studying TargetA for a sculpture.</reportString>
   </JobDef>
 

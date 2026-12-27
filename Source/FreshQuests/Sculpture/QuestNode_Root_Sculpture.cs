@@ -4,10 +4,10 @@ using RimWorld;
 using RimWorld.QuestGen;
 using Verse;
 
-namespace FreshQuests.Bust
+namespace FreshQuests.Sculpture
 {
-    /// <summary>Builds the bust quest: the offer, the visit, and the ways it can end without a bust.</summary>
-    public class QuestNode_Root_Bust : QuestNode
+    /// <summary>Builds the sculpture quest: the offer, the visit, and the ways it can end without a sculpture.</summary>
+    public class QuestNode_Root_Sculpture : QuestNode
     {
         private const int StayTicks = 5 * GenDate.TicksPerDay;
 
@@ -16,7 +16,7 @@ namespace FreshQuests.Bust
 
         protected override bool TestRunInt(Slate slate)
         {
-            return !Find.QuestManager.QuestsListForReading.Any(q => q.root == FreshQuestsDefOf.FQ_Bust && !q.Historical)
+            return !Find.QuestManager.QuestsListForReading.Any(q => q.root == FreshQuestsDefOf.FQ_Sculpture && !q.Historical)
                 && QuestSpacing.HasRoomInPool(slate) && SuitableMaps().Any();
         }
 
@@ -33,7 +33,7 @@ namespace FreshQuests.Bust
         /// <summary>The art bench needs no research in the game itself, but mods can change that.</summary>
         private static bool CanHaveBench(Map map)
         {
-            return FreshQuestsDefOf.FQ_BustSculpt.AllRecipeUsers.Any(bench => bench.IsResearchFinished || map.listerBuildings.ColonistsHaveBuilding(bench));
+            return FreshQuestsDefOf.FQ_SculptureMake.AllRecipeUsers.Any(bench => bench.IsResearchFinished || map.listerBuildings.ColonistsHaveBuilding(bench));
         }
 
         protected override void RunInt()
@@ -53,7 +53,7 @@ namespace FreshQuests.Bust
             slate.Set("heirloomLabel", heirloom?.LabelNoCount ?? "");
             slate.Set("hasHeirloom", heirloom != null);
             slate.Set("stayTicks", StayTicks);
-            slate.Set("billLabel", FreshQuestsDefOf.FQ_BustSculpt.label);
+            slate.Set("billLabel", FreshQuestsDefOf.FQ_SculptureMake.label);
 
             var visitors = new List<Pawn> { visitor };
             quest.ExtraFaction(faction, visitors, ExtraFactionType.HomeFaction);
@@ -66,7 +66,7 @@ namespace FreshQuests.Bust
                 pawns = visitors.ToList(),
                 disabledWorkTags = WorkTags.AllWork,
             });
-            quest.AddPart(new QuestPart_Bust
+            quest.AddPart(new QuestPart_Sculpture
             {
                 visitor = visitor,
                 faction = faction,
@@ -74,12 +74,12 @@ namespace FreshQuests.Bust
                 heirloom = heirloom,
             });
 
-            // They can still be given a bust on their way out, so the quest only ends once they're gone.
+            // They can still be given a sculpture on their way out, so the quest only ends once they're gone.
             quest.Delay(StayTicks, () =>
             {
                 quest.Letter(LetterDefOf.NeutralEvent, relatedFaction: faction, lookTargets: visitors, label: "[leavingLetterLabel]", text: "[leavingLetterText]");
                 quest.Leave(visitors, sendStandardLetter: false, leaveOnCleanup: false, wakeUp: true);
-            }, inspectStringTargets: visitors, inspectString: "FQ_BustLeavesIn".Translate(), expiryInfoPart: "FQ_BustLeavesIn".Translate(), expiryInfoPartTip: "FQ_BustLeavesOn".Translate());
+            }, inspectStringTargets: visitors, inspectString: "FQ_SculptureLeavesIn".Translate(), expiryInfoPart: "FQ_SculptureLeavesIn".Translate(), expiryInfoPartTip: "FQ_SculptureLeavesOn".Translate());
 
             // Arresting them already has the game's own consequences.
             foreach (string signal in new[] { "visitor.LeftMap", "visitor.Arrested", "map.MapRemoved" })

@@ -4,13 +4,13 @@ using RimWorld;
 using RimWorld.Planet;
 using Verse;
 
-namespace FreshQuests.Bust
+namespace FreshQuests.Sculpture
 {
     /// <summary>
     /// Who the visitor is, and what they want. While they stay, they're a temporary colonist, like the guests in
     /// the game's own quests.
     /// </summary>
-    public class QuestPart_Bust : QuestPart
+    public class QuestPart_Sculpture : QuestPart
     {
         /// <summary>How long an artist waits before studying the visitor again. About twice a day.</summary>
         private const int StudyInterval = 10 * GenDate.TicksPerHour;
@@ -67,19 +67,19 @@ namespace FreshQuests.Bust
             && !visitor.HostileTo(Faction.OfPlayer);
 
         /// <summary>The ongoing quest where this person is the visitor, if there is one.</summary>
-        public static QuestPart_Bust For(Pawn pawn) => Ongoing().FirstOrDefault(p => p.visitor == pawn);
+        public static QuestPart_Sculpture For(Pawn pawn) => Ongoing().FirstOrDefault(p => p.visitor == pawn);
 
-        public static IEnumerable<QuestPart_Bust> Ongoing() => All().Where(p => p.quest.State == QuestState.Ongoing);
+        public static IEnumerable<QuestPart_Sculpture> Ongoing() => All().Where(p => p.quest.State == QuestState.Ongoing);
 
         /// <summary>The current visitor's quest, or the last one if they just left.</summary>
-        public static QuestPart_Bust Latest() => Ongoing().FirstOrDefault() ?? All().Where(p => p.quest.EverAccepted).MaxBy(p => p.quest.acceptanceTick);
+        public static QuestPart_Sculpture Latest() => Ongoing().FirstOrDefault() ?? All().Where(p => p.quest.EverAccepted).MaxBy(p => p.quest.acceptanceTick);
 
-        private static IEnumerable<QuestPart_Bust> All()
+        private static IEnumerable<QuestPart_Sculpture> All()
         {
             return Find.QuestManager.QuestsListForReading
-                .Where(q => q.root == FreshQuestsDefOf.FQ_Bust)
+                .Where(q => q.root == FreshQuestsDefOf.FQ_Sculpture)
                 .SelectMany(q => q.PartsListForReading)
-                .OfType<QuestPart_Bust>();
+                .OfType<QuestPart_Sculpture>();
         }
 
         public override bool QuestPartReserves(Pawn p) => p == visitor;
@@ -103,7 +103,7 @@ namespace FreshQuests.Bust
         /// <summary>Removes the bills, and gives back most of the material from anything half finished, as canceling it does.</summary>
         private static void CancelWork(Map map)
         {
-            RecipeDef recipe = FreshQuestsDefOf.FQ_BustSculpt;
+            RecipeDef recipe = FreshQuestsDefOf.FQ_SculptureMake;
             foreach (Building_WorkTable table in map.listerBuildings.allBuildingsColonist.OfType<Building_WorkTable>())
             {
                 foreach (Bill bill in table.BillStack.Bills.Where(b => b.recipe == recipe).ToList())

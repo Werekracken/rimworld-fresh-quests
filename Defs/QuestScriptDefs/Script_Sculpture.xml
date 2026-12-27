@@ -2,7 +2,7 @@
 <Defs>
 
   <QuestScriptDef>
-    <defName>FQ_Bust</defName>
+    <defName>FQ_Sculpture</defName>
     <rootSelectionWeight>1</rootSelectionWeight>
     <rootEarliestDay>30</rootEarliestDay>
     <minRefireDays>60</minRefireDays>
@@ -32,7 +32,7 @@
         <li>leavingLetterText->[visitor_nameDef] has run out of time, and is heading home. If you have a sculpture to hand over, you can still catch [visitor_objective] before [visitor_pronoun] leaves the area.</li>
       </rulesStrings>
     </questContentRules>
-    <root Class="FreshQuests.Bust.QuestNode_Root_Bust" />
+    <root Class="FreshQuests.Sculpture.QuestNode_Root_Sculpture" />
   </QuestScriptDef>
 
 </Defs>

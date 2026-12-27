@@ -57,7 +57,7 @@ namespace FreshQuests.Tests
         [InlineData(6)]
         public void A_sculpture_of_any_quality_has_a_choice_of_descriptions(int quality)
         {
-            var likenesses = RulesByDef().Single(d => d.Name == "FQ_BustArt").Rules.Where(r => r.Keyword == "likeness");
+            var likenesses = RulesByDef().Single(d => d.Name == "FQ_SculptureArt").Rules.Where(r => r.Keyword == "likeness");
 
             Assert.True(likenesses.Count(r => Allows(r, quality)) >= 8, "Too few to keep several sculptures of one visitor from sounding alike.");
         }

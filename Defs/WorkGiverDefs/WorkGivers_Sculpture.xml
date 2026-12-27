@@ -3,9 +3,9 @@
 
   <!-- Comes before sculpting, which has a priority of 100. -->
   <WorkGiverDef>
-    <defName>FQ_BustStudy</defName>
+    <defName>FQ_SculptureStudy</defName>
     <label>study visitor for a sculpture</label>
-    <giverClass>FreshQuests.Bust.WorkGiver_BustStudy</giverClass>
+    <giverClass>FreshQuests.Sculpture.WorkGiver_SculptureStudy</giverClass>
     <workType>Art</workType>
     <verb>study</verb>
     <gerund>studying</gerund>

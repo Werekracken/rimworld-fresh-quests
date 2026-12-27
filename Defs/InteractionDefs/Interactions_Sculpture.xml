@@ -3,12 +3,12 @@
 
   <!-- INITIATOR is the artist, and RECIPIENT is the visitor. -->
   <InteractionDef>
-    <defName>FQ_BustStudied</defName>
+    <defName>FQ_SculptureStudied</defName>
     <label>study for a sculpture</label>
     <symbol>Things/Mote/SpeechSymbols/DeepTalk</symbol>
     <initiatorXpGainSkill>Artistic</initiatorXpGainSkill>
     <initiatorXpGainAmount>50</initiatorXpGainAmount>
-    <recipientThought>FQ_BustStudied</recipientThought>
+    <recipientThought>FQ_SculptureStudied</recipientThought>
     <logRulesInitiator>
       <rulesStrings>
         <li>r_logentry(p=2)->[INITIATOR_nameDef] asked [RECIPIENT_nameDef] about [past].</li>

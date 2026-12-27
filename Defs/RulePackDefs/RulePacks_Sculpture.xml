@@ -9,7 +9,7 @@
     themselves. Not everyone has hair or a beard, and people from some mods have unusual features.
   -->
   <RulePackDef>
-    <defName>FQ_BustArt</defName>
+    <defName>FQ_SculptureArt</defName>
     <rulePack>
       <rulesStrings>
         <!-- Titles -->

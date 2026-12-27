@@ -3,11 +3,11 @@
 
   <!-- Written out, instead of using the item's recipeMaker, because that can't have a workerClass. -->
   <RecipeDef>
-    <defName>FQ_BustSculpt</defName>
+    <defName>FQ_SculptureMake</defName>
     <label>make sculpture of visitor</label>
     <description>Make a sculpture of the visitor who asked for one: a bust in their likeness. Precious materials, such as jade, are left out unless you allow them in the bill's details.</description>
     <jobString>Making a sculpture.</jobString>
-    <workerClass>FreshQuests.Bust.RecipeWorker_Bust</workerClass>
+    <workerClass>FreshQuests.Sculpture.RecipeWorker_Sculpture</workerClass>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Artistic</workSkill>
     <unfinishedThingDef>UnfinishedSculpture</unfinishedThingDef>
@@ -52,7 +52,7 @@
       </disallowedThingDefs>
     </defaultIngredientFilter>
     <products>
-      <FQ_BustSculpture>1</FQ_BustSculpture>
+      <FQ_SculptureItem>1</FQ_SculptureItem>
     </products>
   </RecipeDef>
 

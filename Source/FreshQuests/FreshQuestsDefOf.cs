@@ -10,13 +10,13 @@ namespace FreshQuests
         public static QuestScriptDef FQ_Gambler;
         public static JobDef FQ_GamblerTalk;
 
-        public static QuestScriptDef FQ_Bust;
-        public static JobDef FQ_BustTalk;
-        public static JobDef FQ_BustStudy;
-        public static InteractionDef FQ_BustStudied;
-        public static ThingDef FQ_BustSculpture;
-        public static RecipeDef FQ_BustSculpt;
-        public static RulePackDef FQ_BustArt;
+        public static QuestScriptDef FQ_Sculpture;
+        public static JobDef FQ_SculptureTalk;
+        public static JobDef FQ_SculptureStudy;
+        public static InteractionDef FQ_SculptureStudied;
+        public static ThingDef FQ_SculptureItem;
+        public static RecipeDef FQ_SculptureMake;
+        public static RulePackDef FQ_SculptureArt;
 
         public static QuestScriptDef FQ_Loan;
         public static JobDef FQ_LoanTalk;

@@ -69,9 +69,9 @@ Use a colony with an art bench and an artist. These are in the same menu:
 
 | Action | What it does |
 |---|---|
-| bust: offer the quest | Offers the quest now, if the colony can have it |
-| bust: make one of each quality | Drops seven sculptures of the visitor in their favorite material, and an excellent wooden one |
-| bust: run out of time | Makes the visitor start to leave |
+| sculpture: offer the quest | Offers the quest now, if the colony can have it |
+| sculpture: make one of each quality | Drops seven sculptures of the visitor in their favorite material, and an excellent wooden one |
+| sculpture: run out of time | Makes the visitor start to leave |
 
 - [ ] **Play it through:** the visitor lives with you, artists study them, and the sculptures and their descriptions suit them. They pay what the window says, and leave.
 - [ ] **Do badly:** hand over awful work, run out of time, and harm the visitor.
