@@ -21,7 +21,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->[borrower_nameFull] of [faction_name] has come to ask for a loan to [purpose], and has brought a sealed case as security.\n\nYou choose how much to lend. Every day adds [dailyRate] of it to what [borrower_nameDef] owes you, but [borrower_pronoun] can't say when [borrower_pronoun] will be back to pay. Until then, keep the case at your colony. If it's missing when [borrower_pronoun] returns, you'll only get back what you lent.\n\nIf you don't want to wait, a colonist can open the case. That settles the loan, and you keep what's inside. There's no telling what it's worth.\n\nTo talk about it, select a colonist and right-click [borrower_nameDef]. [borrower_pronoun] will wait near your colony for about a day.</li>
+        <li>questDescription->[borrower_nameFull] of [faction_name] has come to ask for a loan to [purpose], and has brought a sealed case as security.\n\nYou choose how much to lend. Every day adds [dailyRate] of it to what [borrower_nameDef] owes you, but [borrower_pronoun] can't say when [borrower_pronoun] will be back to pay. Until then, keep the case at your colony. If it's missing when [borrower_pronoun] returns, you'll only get back what you lent.\n\nIf you don't want to wait, a colonist can open the case. That settles the loan, and you keep what's inside. There's no telling what it's worth.\n\nTo talk about it, have a colonist speak with [borrower_nameDef]. [borrower_pronoun] will wait near your colony for about a day.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="FreshQuests.Loan.QuestNode_Root_Loan" />

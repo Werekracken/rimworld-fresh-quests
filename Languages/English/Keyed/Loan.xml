@@ -111,7 +111,7 @@
   <FQ_LoanLostRuined>News has reached you about {PAWN_nameDef}. {STORY}\n\nYour silver is gone, and {PAWN_nameDef} won't be able to pay you back.</FQ_LoanLostRuined>
   <FQ_LoanLostCaught>Word has reached you that {PAWN_nameDef} was caught by the people the case was stolen from. {PAWN_pronoun} won't be paying you back.</FQ_LoanLostCaught>
   <FQ_LoanLostGone>{PAWN_nameDef} isn't coming back, and neither is your silver.</FQ_LoanLostGone>
-  <FQ_LoanLostKeepCase>The case is yours now. Select a colonist and right-click it to see what it was worth.</FQ_LoanLostKeepCase>
+  <FQ_LoanLostKeepCase>The case is yours now. Have a colonist open it to see what it was worth.</FQ_LoanLostKeepCase>
 
   <!-- If it ends in a raid -->
   <FQ_LoanLostRaid>The raiders found out who was paying. Expect them at your colony within hours.</FQ_LoanLostRaid>
@@ -120,7 +120,7 @@
   <!-- If two groups fight over the case -->
   <FQ_LoanFeudCase>Someone from {FIRST_name} slipped into your colony to take the case, and someone from {SECOND_name} tried to stop them. The case was smashed open in the struggle, and what was inside is lost. Now both sides have sent fighters to settle it, and they're about to meet right outside your colony.</FQ_LoanFeudCase>
   <FQ_LoanFeudNoCase>Fighters from {FIRST_name} and {SECOND_name} are both on their way to your colony for the case. It isn't here, but they're about to find each other.</FQ_LoanFeudNoCase>
-  <FQ_LoanFeudLoot>Neither side is your enemy, unless you harm them. You can stay out of it, and whoever falls won't need their belongings any more.</FQ_LoanFeudLoot>
+  <FQ_LoanFeudLoot>Neither side is your enemy, unless you harm them. You can stay out of it, and whoever falls won't need their belongings anymore.</FQ_LoanFeudLoot>
   <!-- If they can't come -->
   <FQ_LoanFeudNobody>Nobody has come to collect the case, though. Perhaps they're too busy blaming each other.</FQ_LoanFeudNobody>
 

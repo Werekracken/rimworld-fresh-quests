@@ -26,6 +26,16 @@ namespace FreshQuests.Tests
             Assert.Equal(english.Order(), used.Order());
         }
 
+        /// <summary>The game's own quests talk about the colony, not about the mouse.</summary>
+        [Fact]
+        public void The_text_never_mentions_the_controls()
+        {
+            var text = Defs().Concat(Files("Languages", "*.xml").Select(f => XDocument.Load(f).Root))
+                .SelectMany(e => e.Descendants()).Where(e => !e.HasElements).Select(e => e.Value);
+
+            Assert.DoesNotContain(text, t => Regex.IsMatch(t, @"\bclick|\bselect a colonist\b", RegexOptions.IgnoreCase));
+        }
+
         [Fact]
         public void Every_def_named_in_the_code_exists()
         {
