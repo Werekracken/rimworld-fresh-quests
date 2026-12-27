@@ -22,6 +22,11 @@ namespace FreshQuests
         public static JobDef FQ_LoanTalk;
         public static ThingDef FQ_LoanCase;
 
+        public static QuestScriptDef FQ_Sleep;
+        public static JobDef FQ_SleepTalk;
+        public static JobDef FQ_SleepWatch;
+        public static RulePackDef FQ_SleepDreams;
+
         static FreshQuestsDefOf()
         {
             DefOfHelper.EnsureInitializedInCtor(typeof(FreshQuestsDefOf));

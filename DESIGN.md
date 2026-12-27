@@ -137,6 +137,49 @@ Each loan has at most one complication: the buyer, a claimant, the second loan, 
 
 **Ideas for later:** the borrower pays in goods worth more than the silver, or dies and an heir comes with part of the money. A case that needs care, such as being kept frozen, was considered and dropped.
 
+### The sleep study
+
+A researcher stays for three nights to write down what the colonists mumble in their sleep, and pays for each one studied. The dreams can also reveal hidden traits, which are permanent, and can be good or bad. The question is whether the silver is worth finding out, and when to stop.
+
+Everyone they study also shares one dream, which goes on from night to night. It's only a story, and never changes what the study pays or finds.
+
+| When | The player's choice | What happens | How it ends |
+|---|---|---|---|
+| The offer | Decline it, or let it expire | The researcher never comes | Nothing gained or lost |
+| Each morning | None | 40 silver for each colonist who was studied that night. Their sleep was probably disturbed, which the game takes off their mood | The study goes on |
+| Each morning | None | 50% chance that at least one hidden trait is revealed | The study goes on |
+| Any time | End the study | The researcher goes home | The player keeps the silver, and any traits |
+| The last morning | None | The researcher goes home | The player keeps the silver and any traits, and gains 10 goodwill |
+| Any time | Harm the researcher | The game's usual consequences | Failure, and goodwill lost |
+
+**Why it's like this:**
+
+- **Something will probably turn up, but it might not.** A whole study has about a 7 in 8 chance to reveal something, in a colony of any size. More colonists means that it could be anyone, not that there's more to find.
+- **Nobody has more than one hidden trait**, even over several studies. Otherwise, colonists would slowly collect them.
+- **Traits are picked the way the game picks them for new people**, so they never repeat or conflict with what someone has, and traits from other mods can turn up.
+- **Results come one night at a time**, so the player can stop when they've learned enough.
+- **What turns up is decided when the quest is made**, so reloading a save doesn't change a night's results, as long as the same colonists are studied.
+- **The mood penalty is the game's own.** A researcher walking around at night disturbs people's sleep, so another penalty would be one too many.
+- **Only colonists who are studied count.** The silver, the lost sleep, and the risk all come from the same hour by the bed. The length of the night limits the pay, so there's no need for a cap.
+- **The researcher is a night owl, but keeps the hours that suit the colony.** They're normally up at night, but in a colony that sleeps in the day, they sleep at another time. Otherwise, a colony of night owls would have nobody to study.
+- **Children are left out.** They're still growing into their traits.
+- **The researcher brings the dreams, and draws out the traits.** That's their story, and the player works it out from clues that build up: nobody at home will sleep near them, their notes are dated too early, and they know the dream a little too well. Nobody ever says it outright, because working it out is more fun than being told.
+- **The shared dream ends on the last night**, so stopping early means never hearing how it ends. It never promises that something will really happen, because nothing does.
+- **Dreams that the colony hasn't had come first**, so another study tells a new story.
+
+**The shared dreams.** One is picked when the player accepts:
+
+| Dream | First night | Second night | Last night |
+|---|---|---|---|
+| The extra door | Someone is knocking on a door that isn't there by day | Behind it is the same colony, reversed | They meet themselves, and agree not to ask who's the dream |
+| The trial | A muffalo judge reads the charges | The witnesses are damning | Guilty, but the judge sees that they already live like muffalo |
+| The ship | It has a seat for everyone | Everyone they left behind is aboard | They choose to stay |
+| The potato | It grows as big as a house | They move in | They have to eat it |
+| One too many | There's an extra person at dinner | Everyone can prove they belong | They send people away until one is left, who counts two |
+| The sea under the floor | They hear waves | People in a boat are fishing upward | They're caught, and thrown back for being too small |
+| The mountain | It gets closer each time they look | It's sleepwalking | They turn it around, and walk it home |
+| The boomrat king | It takes charge | It rules well | It leaves them the crown, which ticks, and they understand its laws |
+
 ## Quests not built yet
 
 None of these need the player to travel. Quest givers come to the colony, or something on the colony's map starts the quest. Later quests don't have to share that.
@@ -160,10 +203,6 @@ These overlap as well, so consider releasing them apart.
 
 - **Foster beast.** Someone leaves a strange egg, with care instructions that are partly wrong. The player watches how it reacts to temperature and care. Cared for well, it hatches tame. Cared for poorly, it hatches maddened. Otherwise, it hatches wild.
 - **The seed vault.** A botanist leaves one unknown seed that needs careful growing. It could yield a rare crop, a medicine, or something that bites. It probably needs a custom plant that hides what it is until it matures.
-
-### Discovery
-
-- **Sleep study.** A researcher pays to monitor the colonists' dreams. It reveals hidden traits, but the player may not be happy with what's discovered.
 
 ## Story chains
 

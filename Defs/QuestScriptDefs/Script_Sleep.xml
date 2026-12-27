@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <QuestScriptDef>
+    <defName>FQ_Sleep</defName>
+    <rootSelectionWeight>1</rootSelectionWeight>
+    <rootEarliestDay>30</rootEarliestDay>
+    <minRefireDays>60</minRefireDays>
+    <affectedByPoints>false</affectedByPoints>
+    <defaultChallengeRating>1</defaultChallengeRating>
+    <expireDaysRange>4~8</expireDaysRange>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->The Sleep Study</li>
+        <li>questName->[researcher_nameDef]'s Sleep Study</li>
+        <li>questName->Notes on Dreaming</li>
+        <li>questName->While You Were Sleeping</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->[researcher_nameFull] of [faction_name] studies dreams, and has heard that people who live together sometimes dream together. Nobody at home will sleep under the same roof as [researcher_objective] anymore. [researcher_pronoun] would like to stay at your colony for [nights] nights, sit by your colonists' beds, and write down what they mumble in their sleep. [researcher_pronoun] will be a temporary colonist who needs food and a bed, but won't do any work.\n\nEach morning, [researcher_nameDef] will pay [silverEach] silver for each colonist [researcher_pronoun] studied that night. [researcher_pronoun] spends an hour at each bed, so [researcher_pronoun] might not get to everyone in a large colony, and [researcher_pronoun] doesn't study children. If you see the study through, your relations with [faction_name] will improve.\n\nNobody sleeps well with a stranger walking around their bed, so expect some grumbling. And [researcher_nameDef] has a way of bringing things out in people. The study will probably reveal a hidden trait in at least one of your colonists, and could reveal one in several. It might be a gift, or something you'd rather not have known. Either way, it's permanent. Nobody has more than one to find.\n\nYou can end the study at any time and keep what you've been paid. To do that, have a colonist speak with [researcher_nameDef], who sleeps while your colonists are up.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <questContentRules>
+      <rulesStrings>
+        <li>arrivedLetterLabel->[researcher_nameDef] arrived</li>
+        <li>arrivedLetterText->[researcher_nameFull] of [faction_name] has arrived with a stack of notebooks, one of them already full, and will stay at your colony for [nights] nights as a temporary colonist.\n\nYour colonists only have to sleep, as well as they can. [researcher_nameDef] will go over the notes each morning, and pay you for the night.</li>
+      </rulesStrings>
+    </questContentRules>
+    <root Class="FreshQuests.Sleep.QuestNode_Root_Sleep" />
+  </QuestScriptDef>
+
+</Defs>

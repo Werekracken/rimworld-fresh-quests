@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <JobDef>
+    <defName>FQ_SleepTalk</defName>
+    <driverClass>FreshQuests.Sleep.JobDriver_TalkToResearcher</driverClass>
+    <reportString>talking to TargetA about the sleep study.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>FQ_SleepWatch</defName>
+    <driverClass>FreshQuests.Sleep.JobDriver_WatchSleeper</driverClass>
+    <reportString>watching TargetA sleep.</reportString>
+  </JobDef>
+
+</Defs>

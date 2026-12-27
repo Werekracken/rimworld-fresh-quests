@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- On the researcher and in the quest's tab. {0}: a length of time. -->
+  <FQ_SleepEndsIn>Study ends in {0}</FQ_SleepEndsIn>
+  <!-- {0}: a date. -->
+  <FQ_SleepEndsOn>Study ends on {0}</FQ_SleepEndsOn>
+  <!-- {0}: nights so far. {1}: nights in total. {2}: silver so far. {3}: a number of traits. -->
+  <FQ_SleepProgress>Nights studied: {0} of {1}\nSilver paid: {2}\nHidden traits revealed: {3}</FQ_SleepProgress>
+
+  <!-- The right-click menu -->
+  <FQ_SleepTalk>Talk to {PAWN_nameDef} about the sleep study</FQ_SleepTalk>
+  <FQ_SleepCannotTalk>{PAWN_nameDef} can't talk</FQ_SleepCannotTalk>
+  <FQ_SleepAsleep>{PAWN_nameDef} is asleep</FQ_SleepAsleep>
+
+  <!-- The window for ending the study early -->
+  <FQ_SleepTitle>The sleep study</FQ_SleepTitle>
+  <FQ_SleepAsk>{PAWN_nameDef} closes the notebook on one finger, to keep the page. "Shall I carry on? It would be a shame to stop before it gets interesting."</FQ_SleepAsk>
+  <!-- Once there has been part of a shared dream. -->
+  <FQ_SleepAskMidDream>{PAWN_nameDef} closes the notebook on one finger, to keep the page. "Shall I carry on? They're all in the middle of the same dream, you know. Don't you want to hear how it ends? I've worked so hard on it. They have, I mean."</FQ_SleepAskMidDream>
+  <FQ_SleepAskTerms>If you end the study now, you keep the silver and {PAWN_nameDef} goes home, but your relations won't improve.</FQ_SleepAskTerms>
+  <FQ_SleepCarryOn>Carry on with the study</FQ_SleepCarryOn>
+  <FQ_SleepEndNow>End the study now</FQ_SleepEndNow>
+  <FQ_SleepGoodbye>"Ah. Well, some doors are best left shut." {PAWN_nameDef} packs up the notebooks, and looks back at the beds a little wistfully.</FQ_SleepGoodbye>
+  <!-- {REMARK}: about the shared dream, which they won't hear the end of. -->
+  <FQ_SleepGoodbyeMidDream>"{REMARK}" {PAWN_nameDef} packs up the notebooks, and looks back at the beds a little wistfully.</FQ_SleepGoodbyeMidDream>
+
+  <!-- The letter each morning. {0}: which night it was. -->
+  <FQ_SleepLetterLabel>Sleep study: night {0}</FQ_SleepLetterLabel>
+  <!-- {STUDIED}: how many colonists were studied. {SILVER}: what the researcher paid. -->
+  <FQ_SleepNobodyStudied>{PAWN_nameDef} spent the night with a notebook and nobody to write about. Nobody was studied, so there's no pay.</FQ_SleepNobodyStudied>
+  <FQ_SleepNothingFound>{PAWN_nameDef} has filled a notebook. The dreams were strange, but nobody gave themselves away.\n\nColonists studied: {STUDIED}\nSilver paid: {SILVER}</FQ_SleepNothingFound>
+  <FQ_SleepFound>{PAWN_nameDef} has filled a notebook, and would like a word about something in it.\n\nColonists studied: {STUDIED}\nSilver paid: {SILVER}</FQ_SleepFound>
+  <!-- The researcher brings the dreams, and draws out the hidden traits. These hint at it, but never say it outright. -->
+  <!-- The part of the dream that everyone shared comes after these. It's in Defs/SleepDreamDefs. -->
+  <FQ_SleepDreamBegins>One dream fills most of the pages, and it was the same at every bed. {PAWN_nameDef} doesn't seem surprised.</FQ_SleepDreamBegins>
+  <FQ_SleepDreamGoesOn>The same dream came back, and picked up where it left off. Some of the notes about it are dated the day before.</FQ_SleepDreamGoesOn>
+  <FQ_SleepDreamEnds>The same dream came back for the last time. Somebody woke up in the middle of it, and saw {PAWN_nameDef} by the bed, mouthing the words.</FQ_SleepDreamEnds>
+  <!-- Before the hidden traits. -->
+  <FQ_SleepPersonal>The rest of the notes are more personal. {PAWN_nameDef} seems to have been asking questions.</FQ_SleepPersonal>
+  <!-- After the dream, and before the game's own description of the trait. {TRAIT}: such as "pyromaniac". -->
+  <FQ_SleepTrait>{PAWN_nameDef} has a hidden trait: {TRAIT}.</FQ_SleepTrait>
+  <!-- {NIGHTS}: how many are left. -->
+  <FQ_SleepAnotherNight>Nights left: {NIGHTS}. If you'd rather not know any more, talk to {PAWN_nameDef} before the next morning to end the study.</FQ_SleepAnotherNight>
+  <!-- {GOODWILL}: a number. -->
+  <FQ_SleepDone>The study is finished. {PAWN_nameDef} thanks everyone for their time, calls them all by the wrong names, and heads home (+{GOODWILL} goodwill).</FQ_SleepDone>
+  <!-- {REMARK}: how the researcher leaves after hearing the whole of the shared dream. -->
+  <FQ_SleepDoneWithDream>The study is finished. {REMARK}\n\n{PAWN_nameDef} is heading home (+{GOODWILL} goodwill).</FQ_SleepDoneWithDream>
+
+</LanguageData>

@@ -6,6 +6,7 @@ using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
 using Xunit;
 
 namespace FreshQuests.Tests
@@ -30,7 +31,7 @@ namespace FreshQuests.Tests
         [RimWorldFact]
         public void The_game_still_sends_the_signals_that_end_a_quest()
         {
-            var signals = Regex.Matches(ModTextTests.Source, "\"(?:gambler|visitor|faction|map)\\.([A-Z]\\w+)\"").Select(m => m.Groups[1].Value).Distinct().ToList();
+            var signals = Regex.Matches(ModTextTests.Source, "\"(?:gambler|visitor|researcher|faction|map)\\.([A-Z]\\w+)\"").Select(m => m.Groups[1].Value).Distinct().ToList();
             var gameText = TextInTheGamesCode();
 
             Assert.NotEmpty(signals);
@@ -66,6 +67,32 @@ namespace FreshQuests.Tests
             var gameRules = GameDefFiles().Where(f => Path.GetFileName(f).StartsWith("RulePacks_Art_", StringComparison.Ordinal)).Select(File.ReadAllText).ToList();
 
             Assert.All(TextRuleTests.FromTheGame, symbol => Assert.Contains(gameRules, text => text.Contains($"<li>{symbol}->", StringComparison.Ordinal)));
+        }
+
+        [RimWorldFact]
+        public void The_game_still_has_the_places_we_add_behavior_to()
+        {
+            var places = ModTextTests.Defs().SelectMany(d => d.Elements("insertTag")).Select(e => e.Value).ToList();
+            var gameTrees = GameDefFiles().Where(f => f.Contains("ThinkTreeDefs", StringComparison.Ordinal)).Select(File.ReadAllText).ToList();
+
+            Assert.NotEmpty(places);
+            Assert.All(places, place => Assert.Contains(gameTrees, text => text.Contains($"<insertTag>{place}</insertTag>", StringComparison.Ordinal)));
+        }
+
+        /// <summary>A trait without a dream of its own still works, but a dream for a trait that's gone would never be seen.</summary>
+        [RimWorldFact]
+        public void Every_trait_in_the_base_game_has_a_dream_and_every_dream_has_a_trait()
+        {
+            var traits = Directory.EnumerateFiles(Path.Combine(GameInstall.Dir, "Data", "Core", "Defs", "TraitDefs"), "*.xml")
+                .SelectMany(f => XDocument.Load(f).Root.Elements("TraitDef"))
+                .Where(d => d.Element("defName") != null)
+                .SelectMany(d => d.Element("degreeDatas").Elements("li").Select(li => $"{d.Element("defName").Value} {li.Element("degree")?.Value ?? "0"}"));
+            var dreams = ModTextTests.Defs().Single(d => d.Element("defName")?.Value == "FQ_SleepDreams").Descendants("li")
+                .Select(li => Regex.Match(li.Value, @"^dream\(trait==(\w+)(?:,degree==(-?\d+))?,"))
+                .Where(m => m.Success)
+                .Select(m => $"{m.Groups[1].Value} {(m.Groups[2].Success ? m.Groups[2].Value : "0")}");
+
+            Assert.Equal(traits.Order(), dreams.Order());
         }
 
         private static IEnumerable<string> GameDefFiles()

@@ -17,6 +17,7 @@
     <Compile Include="..\..\Source\FreshQuests\Gambler\StakeLadder.cs" Link="Mod\StakeLadder.cs" />
     <Compile Include="..\..\Source\FreshQuests\Sculpture\SculptureRules.cs" Link="Mod\SculptureRules.cs" />
     <Compile Include="..\..\Source\FreshQuests\Loan\LoanRules.cs" Link="Mod\LoanRules.cs" />
+    <Compile Include="..\..\Source\FreshQuests\Sleep\SleepRules.cs" Link="Mod\SleepRules.cs" />
   </ItemGroup>
 
   <ItemGroup>

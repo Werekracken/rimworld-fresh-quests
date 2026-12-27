@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Adds to what people do when they've nothing else to do. The game made this place in its own think tree for mods. -->
+  <ThinkTreeDef>
+    <defName>FQ_SleepWatching</defName>
+    <insertTag>Humanlike_PostMain</insertTag>
+    <insertPriority>0</insertPriority>
+    <thinkRoot Class="FreshQuests.Sleep.JobGiver_WatchSleeper" />
+  </ThinkTreeDef>
+
+</Defs>

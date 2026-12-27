@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    The dream that gives away a hidden trait. DREAMER is the colonist. trait and degree are the trait's defName and
+    degree in the game. Traits without a dream of their own, such as those from other mods, get one of the first few.
+  -->
+  <RulePackDef>
+    <defName>FQ_SleepDreams</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>dream->[DREAMER_nameDef] talked all night, and gave away more than [DREAMER_pronoun] meant to.</li>
+        <li>dream->[DREAMER_nameDef] had the same dream four times, and explained it a little better each time.</li>
+        <li>dream->[DREAMER_nameDef] answered every question that [DREAMER_pronoun] was asked, without waking up.</li>
+        <li>dream->[DREAMER_nameDef] said one thing at midnight, very clearly. It's underlined twice in the notes.</li>
+        <li>dream->[DREAMER_nameDef] argued with [DREAMER_objective]self until dawn, and lost.</li>
+
+        <li>dream(trait==Nudist,priority=1)->[DREAMER_nameDef] dreamed of giving a speech with no clothes on, and enjoyed it.</li>
+        <li>dream(trait==Bloodlust,priority=1)->[DREAMER_nameDef] dreamed of a battlefield, and laughed.</li>
+        <li>dream(trait==Kind,priority=1)->[DREAMER_nameDef] dreamed of a raid, and brought everyone soup.</li>
+        <li>dream(trait==Psychopath,priority=1)->[DREAMER_nameDef] dreamed of a funeral, and asked what was for lunch.</li>
+        <li>dream(trait==Cannibal,priority=1)->[DREAMER_nameDef] dreamed of a dinner party, and kept asking who was for dinner. Not what. Who.</li>
+        <li>dream(trait==Abrasive,priority=1)->[DREAMER_nameDef] woke up twice, just to complain about the notes.</li>
+        <li>dream(trait==TooSmart,priority=1)->[DREAMER_nameDef] solved something enormous at midnight, and couldn't explain it by morning.</li>
+        <li>dream(trait==Brawler,priority=1)->[DREAMER_nameDef] threw a rifle away in a dream, and a punch in real life.</li>
+        <li>dream(trait==Masochist,priority=1)->[DREAMER_nameDef] stubbed a toe in a dream, and went back to do it again.</li>
+        <li>dream(trait==NightOwl,priority=1)->[DREAMER_nameDef] dreamed of the sun going down, and sighed with relief.</li>
+        <li>dream(trait==Greedy,priority=1)->[DREAMER_nameDef] dreamed of a bedroom the size of a mountain, and asked for a bigger one.</li>
+        <li>dream(trait==Jealous,priority=1)->[DREAMER_nameDef] spent the whole dream measuring everyone else's bedroom.</li>
+        <li>dream(trait==Ascetic,priority=1)->[DREAMER_nameDef] dreamed of a palace, and slept on its floor.</li>
+        <li>dream(trait==Gay,priority=1)->[DREAMER_nameDef] dreamed of a wedding, and it answered a few questions.</li>
+        <li>dream(trait==Bisexual,priority=1)->[DREAMER_nameDef] dreamed of a dance, and couldn't choose between partners.</li>
+        <li>dream(trait==Asexual,priority=1)->[DREAMER_nameDef] dreamed of a romantic dinner, and was only there for the food.</li>
+        <li>dream(trait==AnnoyingVoice,priority=1)->[DREAMER_nameDef] sang in [DREAMER_possessive] sleep. Two pages of the notes are just the word "why".</li>
+        <li>dream(trait==CreepyBreathing,priority=1)->[DREAMER_nameDef] didn't say a word all night. The breathing takes up nine pages.</li>
+        <li>dream(trait==Pyromaniac,priority=1)->[DREAMER_nameDef] dreamed that the colony was burning, and asked everyone to stand back so [DREAMER_pronoun] could see.</li>
+        <li>dream(trait==Wimp,priority=1)->[DREAMER_nameDef] was stung by a bee in a dream, and wrote a will.</li>
+        <li>dream(trait==Nimble,priority=1)->[DREAMER_nameDef] dodged a pillow without waking up. The researcher tried it four more times.</li>
+        <li>dream(trait==FastLearner,priority=1)->[DREAMER_nameDef] began the night dreaming in one language, and ended it in three.</li>
+        <li>dream(trait==SlowLearner,priority=1)->[DREAMER_nameDef] dreamed of the same locked door all night. It said "pull".</li>
+        <li>dream(trait==Undergrounder,priority=1)->[DREAMER_nameDef] dreamed of a mountain closing over [DREAMER_objective], and smiled.</li>
+        <li>dream(trait==Transhumanist,priority=1)->[DREAMER_nameDef] dreamed of a drawer full of better arms, and couldn't pick.</li>
+        <li>dream(trait==BodyPurist,priority=1)->[DREAMER_nameDef] dreamed of a wooden leg, and woke up to count both of [DREAMER_possessive] own.</li>
+        <li>dream(trait==DislikesMen,priority=1)->[DREAMER_nameDef] dreamed of a town without a single man in it, and didn't want to leave.</li>
+        <li>dream(trait==DislikesWomen,priority=1)->[DREAMER_nameDef] dreamed of a town without a single woman in it, and didn't want to leave.</li>
+        <li>dream(trait==GreatMemory,priority=1)->[DREAMER_nameDef] recited an entire conversation from nine years ago, with the pauses.</li>
+        <li>dream(trait==Tough,priority=1)->[DREAMER_nameDef] was run over by a thrumbo in a dream, and told it to be careful.</li>
+        <li>dream(trait==TorturedArtist,priority=1)->[DREAMER_nameDef] dreamed of a masterpiece, and wept, because nobody in the dream understood it.</li>
+        <li>dream(trait==Gourmand,priority=1)->[DREAMER_nameDef] ate a seven-course dinner in a dream, and part of a pillow.</li>
+        <li>dream(trait==QuickSleeper,priority=1)->[DREAMER_nameDef] finished every dream early, and lay there waiting for everyone else.</li>
+        <li>dream(trait==SpeedOffset,degree==-1,priority=1)->[DREAMER_nameDef] dreamed of a race against a tortoise. It's still going.</li>
+        <li>dream(trait==SpeedOffset,degree==1,priority=1)->[DREAMER_nameDef]'s feet never stopped moving. The blanket was found across the room.</li>
+        <li>dream(trait==SpeedOffset,degree==2,priority=1)->[DREAMER_nameDef] ran all night without leaving the bed, and the bed moved.</li>
+        <li>dream(trait==DrugDesire,degree==2,priority=1)->[DREAMER_nameDef] dreamed of a drug lab, and called it home.</li>
+        <li>dream(trait==DrugDesire,degree==1,priority=1)->[DREAMER_nameDef] dreamed of a locked medicine cabinet, and of a great many ways to open it.</li>
+        <li>dream(trait==DrugDesire,degree==-1,priority=1)->[DREAMER_nameDef] was offered a beer in a dream, and gave the bartender a lecture.</li>
+        <li>dream(trait==NaturalMood,degree==2,priority=1)->[DREAMER_nameDef] dreamed of the end of the world, and said that it was lovely weather for it.</li>
+        <li>dream(trait==NaturalMood,degree==1,priority=1)->[DREAMER_nameDef] dreamed of falling, and admired the view.</li>
+        <li>dream(trait==NaturalMood,degree==-1,priority=1)->[DREAMER_nameDef] dreamed of finding a chest of gold, and worried about carrying it.</li>
+        <li>dream(trait==NaturalMood,degree==-2,priority=1)->[DREAMER_nameDef] dreamed of a gray field with nothing in it, and wasn't surprised.</li>
+        <li>dream(trait==Nerves,degree==2,priority=1)->[DREAMER_nameDef] was chased by something with far too many legs, and told it to get in line.</li>
+        <li>dream(trait==Nerves,degree==1,priority=1)->[DREAMER_nameDef] had a nightmare, waited for it to finish, and went on sleeping.</li>
+        <li>dream(trait==Nerves,degree==-1,priority=1)->[DREAMER_nameDef] dreamed of a loud noise, and then of worrying about the next one.</li>
+        <li>dream(trait==Nerves,degree==-2,priority=1)->[DREAMER_nameDef] lost a game of horseshoes in a dream, and burned the dream down.</li>
+        <li>dream(trait==Neurotic,degree==1,priority=1)->[DREAMER_nameDef] dreamed of checking that the door was shut. It was. It was still shut an hour later.</li>
+        <li>dream(trait==Neurotic,degree==2,priority=1)->[DREAMER_nameDef] spent the night sorting the stars by size, and started again when one of them blinked.</li>
+        <li>dream(trait==Industriousness,degree==2,priority=1)->[DREAMER_nameDef] built an entire house in a dream, and got up angry that it wasn't there.</li>
+        <li>dream(trait==Industriousness,degree==1,priority=1)->[DREAMER_nameDef] dreamed of a day off, and used it to fix the roof.</li>
+        <li>dream(trait==Industriousness,degree==-1,priority=1)->[DREAMER_nameDef] dreamed of work, and called in sick.</li>
+        <li>dream(trait==Industriousness,degree==-2,priority=1)->[DREAMER_nameDef] dreamed of being asleep. In that dream, [DREAMER_pronoun] was also asleep.</li>
+        <li>dream(trait==PsychicSensitivity,degree==2,priority=1)->[DREAMER_nameDef] described everybody else's dreams, in order.</li>
+        <li>dream(trait==PsychicSensitivity,degree==1,priority=1)->[DREAMER_nameDef] asked the researcher to stop thinking so loudly.</li>
+        <li>dream(trait==PsychicSensitivity,degree==-1,priority=1)->[DREAMER_nameDef] dreamed of a voice from the stars, and asked it to speak up.</li>
+        <li>dream(trait==PsychicSensitivity,degree==-2,priority=1)->[DREAMER_nameDef] dreamed of total silence. The researcher has never seen a page so blank.</li>
+        <li>dream(trait==ShootingAccuracy,degree==1,priority=1)->[DREAMER_nameDef] aimed at one apple all night, and hit it at dawn.</li>
+        <li>dream(trait==ShootingAccuracy,degree==-1,priority=1)->[DREAMER_nameDef] aimed at nothing all night, and hit everything else.</li>
+        <li>dream(trait==Beauty,degree==2,priority=1)->The researcher forgot to take notes on [DREAMER_nameDef], and drew a portrait.</li>
+        <li>dream(trait==Beauty,degree==1,priority=1)->[DREAMER_nameDef] looked so peaceful that the notes trail off into compliments.</li>
+        <li>dream(trait==Beauty,degree==-1,priority=1)->[DREAMER_nameDef] dreamed of a mirror. The mirror apologized.</li>
+        <li>dream(trait==Beauty,degree==-2,priority=1)->[DREAMER_nameDef] turned over at midnight, into the lamplight. The notes say only: "Oh no."</li>
+        <li>dream(trait==Immunity,degree==1,priority=1)->[DREAMER_nameDef] dreamed of a plague, and it caught something from [DREAMER_objective].</li>
+        <li>dream(trait==Immunity,degree==-1,priority=1)->[DREAMER_nameDef] dreamed of a sneeze, and woke up with a cold.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+</Defs>

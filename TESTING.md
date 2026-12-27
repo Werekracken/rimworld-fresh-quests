@@ -93,6 +93,20 @@ Use a colony with at least 500 silver in storage. These are in the same menu:
 - [ ] **Meet each visitor:** the buyer, both kinds of claimant, the second loan, and letting it ride. The text reads well, and they leave as soon as you've answered.
 - [ ] **Fail into a battle:** the ransom brings a raid. The wedding brings two families who fight outside the colony, and don't fight again after you rescue someone from each.
 
+### The sleep study
+
+Use a colony with at least three adult colonists. These are in the same menu:
+
+| Action | What it does |
+|---|---|
+| sleep: offer the quest | Offers the quest now, if the colony can have it |
+| sleep: skip to the morning | Brings the results now, as if every colonist had been studied |
+| sleep: skip to the morning, and reveal everyone | The same, but reveals a hidden trait in everyone who doesn't have one yet |
+| sleep: change the shared dream... | Starts a different dream, from its first night |
+
+- [ ] **Play it through** without skipping: the researcher is a night owl, who sleeps in the day and sits up with sleeping colonists at night. Each morning brings pay for the colonists who were studied, the next part of the shared dream, and any traits that were found. They leave after the third.
+- [ ] **End it early** by talking to the researcher, and check that nothing more is revealed.
+
 ## Reporting problems
 
 Say what you did and what happened, and include the log: `%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs\Player.log`.
