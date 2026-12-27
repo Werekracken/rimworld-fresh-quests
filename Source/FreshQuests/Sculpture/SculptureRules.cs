@@ -36,7 +36,7 @@ namespace FreshQuests.Sculpture
 
         private const int MoodGoodwill = 5;
 
-        private static readonly int[] Bonus = { 0, 0, 200, 400, 700, 1000, 1500 };
+        private static readonly int[] Bonus = { 0, 0, 150, 300, 500, 750, 1100 };
         private static readonly int[] Goodwill = { -15, -5, 5, 10, 15, 20, 25 };
 
         /// <summary>How the visitor feels about their stay.</summary>

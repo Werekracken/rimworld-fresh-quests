@@ -72,11 +72,11 @@ A visitor stays for a few days while the colony sculpts their likeness, and pays
 |---|---|---|---|
 | Awful | None, and the visitor refuses it | -15 | No |
 | Poor | Market value | -5 | No |
-| Normal | Market value + 200 | +5 | No |
-| Good | Market value + 400 | +10 | No |
-| Excellent | Market value + 700 | +15 | Yes |
-| Masterwork | Market value + 1,000 | +20 | Yes |
-| Legendary | Market value + 1,500 | +25 | Yes |
+| Normal | Market value + 150 | +5 | No |
+| Good | Market value + 300 | +10 | No |
+| Excellent | Market value + 500 | +15 | Yes |
+| Masterwork | Market value + 750 | +20 | Yes |
+| Legendary | Market value + 1,100 | +25 | Yes |
 
 A happy visitor pays a bigger bonus on top of market value and gives more goodwill, and an unhappy one less of both.
 

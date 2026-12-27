@@ -80,9 +80,9 @@ namespace FreshQuests.Tests
         [Fact]
         public void A_happy_guest_pays_more_and_an_unhappy_one_pays_less()
         {
-            Assert.Equal(new SculptureRules.Payment(true, 680, 15, false), SculptureRules.PaymentFor(3, 200f, isFavorite: true, Stay.Happy));
-            Assert.Equal(new SculptureRules.Payment(true, 600, 10, false), SculptureRules.PaymentFor(3, 200f, isFavorite: true, Stay.Fine));
-            Assert.Equal(new SculptureRules.Payment(true, 520, 5, false), SculptureRules.PaymentFor(3, 200f, isFavorite: true, Stay.Unhappy));
+            Assert.Equal(new SculptureRules.Payment(true, 560, 15, false), SculptureRules.PaymentFor(3, 200f, isFavorite: true, Stay.Happy));
+            Assert.Equal(new SculptureRules.Payment(true, 500, 10, false), SculptureRules.PaymentFor(3, 200f, isFavorite: true, Stay.Fine));
+            Assert.Equal(new SculptureRules.Payment(true, 440, 5, false), SculptureRules.PaymentFor(3, 200f, isFavorite: true, Stay.Unhappy));
         }
 
         [Theory]
@@ -90,8 +90,8 @@ namespace FreshQuests.Tests
         [InlineData(5058f)] // Made of gold.
         public void Mood_changes_the_pay_by_the_same_amount_for_any_material(float marketValue)
         {
-            Assert.Equal((int)marketValue + 240, SculptureRules.PaymentFor(2, marketValue, isFavorite: false, Stay.Happy).Silver);
-            Assert.Equal((int)marketValue + 160, SculptureRules.PaymentFor(2, marketValue, isFavorite: false, Stay.Unhappy).Silver);
+            Assert.Equal((int)marketValue + 180, SculptureRules.PaymentFor(2, marketValue, isFavorite: false, Stay.Happy).Silver);
+            Assert.Equal((int)marketValue + 120, SculptureRules.PaymentFor(2, marketValue, isFavorite: false, Stay.Unhappy).Silver);
         }
 
         [Fact]
