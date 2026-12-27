@@ -83,9 +83,6 @@ namespace FreshQuests.Sleep
 
         public static IEnumerable<QuestPart_Sleep> Ongoing() => All().Where(p => p.quest.State == QuestState.Ongoing);
 
-        /// <summary>The thing IDs of everyone a study has ever revealed a trait of. Nobody has a second one to find.</summary>
-        public static HashSet<int> EveryoneRevealed() => All().SelectMany(p => p.revealed).ToHashSet();
-
         private static IEnumerable<QuestPart_Sleep> All()
         {
             return Find.QuestManager.QuestsListForReading
@@ -108,7 +105,8 @@ namespace FreshQuests.Sleep
         protected override void Enable(SignalArgs receivedArgs)
         {
             base.Enable(receivedArgs);
-            dream = SleepDreamDef.Pick(All().Where(p => p != this).Select(p => p.dream));
+            dream = StoryHistory.Pick<SleepDreamDef>();
+            StoryHistory.Add(dream);
             if (researcher.MapHeld is { } map)
             {
                 KeepHoursFor(map);
@@ -198,8 +196,7 @@ namespace FreshQuests.Sleep
         /// <summary>Pays for the night, and tells the player what turned up.</summary>
         private void GoOverNotes(Map map, bool revealAll)
         {
-            var known = EveryoneRevealed();
-            var unknown = SubjectsOn(map).Where(p => WasStudied(p) && !known.Contains(p.thingIDNumber)).ToList();
+            var unknown = SubjectsOn(map).Where(p => WasStudied(p) && !SleepHistory.WasRevealed(p)).ToList();
             float chance = revealAll ? 1f : SleepRules.RevealChance(unknown.Count);
             string sharedDream = studied.Count > 0 ? NextPartOfDream() : "";
             var findings = new StringBuilder();
@@ -253,6 +250,7 @@ namespace FreshQuests.Sleep
                 string personalDream = DreamText.For(dreamer, trait);
                 dreamer.story.traits.GainTrait(trait);
                 revealed.Add(dreamer.thingIDNumber);
+                SleepHistory.AddRevealed(dreamer);
                 return personalDream + "\n\n" + "FQ_SleepTrait".Translate(dreamer.Named("PAWN"), trait.Label.Named("TRAIT")).Resolve() + "\n" + trait.TipString(dreamer);
             }
             finally

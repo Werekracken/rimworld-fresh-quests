@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using Verse;
 
 namespace FreshQuests.Sleep
@@ -21,14 +20,6 @@ namespace FreshQuests.Sleep
         /// <summary>What the researcher says if they're sent home before the end. They seem to know what was coming, but the player never hears it.</summary>
         [MustTranslate]
         public string unfinished;
-
-        /// <summary>Picks one that this colony has dreamed the least.</summary>
-        /// <param name="dreamed">Every dream there's been in this game so far.</param>
-        public static SleepDreamDef Pick(IEnumerable<SleepDreamDef> dreamed)
-        {
-            var seen = dreamed.ToList();
-            return DefDatabase<SleepDreamDef>.AllDefs.GroupBy(d => seen.Count(s => s == d)).MinBy(g => g.Key).RandomElement();
-        }
 
         public override IEnumerable<string> ConfigErrors()
         {

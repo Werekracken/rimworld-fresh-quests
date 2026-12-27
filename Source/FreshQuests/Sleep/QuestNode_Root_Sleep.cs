@@ -21,9 +21,8 @@ namespace FreshQuests.Sleep
         /// <summary>The colonies with enough dreamers that something is left to find out about, and a faction to visit from.</summary>
         private static IEnumerable<Map> SuitableMaps()
         {
-            var known = QuestPart_Sleep.EveryoneRevealed();
             return Find.Maps.Where(map => map.IsPlayerHome && !map.Tile.LayerDef.isSpace
-                && QuestPart_Sleep.SubjectsOn(map).Count(p => !known.Contains(p.thingIDNumber)) >= SleepRules.MinSubjects
+                && QuestPart_Sleep.SubjectsOn(map).Count(p => !SleepHistory.WasRevealed(p)) >= SleepRules.MinSubjects
                 && VisitingFactions.For(map).Any());
         }
 
