@@ -15,53 +15,53 @@
     <label>cryptocurrency</label>
     <minTechLevel>Industrial</minTechLevel>
     <purpose>start a cryptocurrency</purpose>
-    <pitch>I'm starting a new kind of money. Nobody can hold it, or see it, or explain it. That's what makes it so valuable. All I need is some of the old kind to get it going.</pitch>
-    <trouble>Everyone wanted some at once, and then the computer caught fire. The money's fine! It's just that nobody can get to it until I buy another computer.</trouble>
+    <pitch>I'm starting a brand-new kind of money. Nobody can hold it, or weigh it, or even explain how it works, and that's exactly why people are going to want it. All I need is a little of the old kind of money to get the servers humming.</pitch>
+    <trouble>Everybody tried to buy in at the exact same minute, and the main computer caught fire. The money itself is completely fine! It's just inaccessible until I can afford new servers.</trouble>
     <stages>
       <li>
-        <returned>I named the new money after my dog, and people can't buy it fast enough.</returned>
-        <lost>Everyone who had bought the new money sold it on the same afternoon. By evening, the computer it was kept on was worth more.</lost>
-        <ride>Now everyone wants some. Even my mother, and she hates that dog.</ride>
+        <returned>I named the new coin after my pet porcupine, scribbled a logo on a napkin, and people couldn't throw their silver at me fast enough.</returned>
+        <lost>Everyone who had bought the new money decided to sell it on the exact same afternoon. By evening, the busted computer it was stored on was worth more for scrap.</lost>
+        <ride>Word's out now, and everybody wants a piece of it. Even my mother wrote to ask how to buy in, and she can't stand that porcupine.</ride>
       </li>
       <li>
-        <returned>It's worth four times what it was, and I still can't tell you why.</returned>
-        <lost>Everyone who had bought the new money sold it on the same afternoon. The first to sell was {PAWN_nameDef}'s mother.</lost>
-        <ride>So I'm making another one, named after the cat. The people who missed the first one are furious, and they've brought silver.</ride>
+        <returned>It's trading at four times what it was last week, and I still couldn't tell you what backs it besides pure stubbornness.</returned>
+        <lost>Everyone who had bought the new money panicked and sold on the exact same afternoon. Word is the first person to dump her share was {PAWN_nameDef}'s own mother.</lost>
+        <ride>So I'm launching a second one, named after my pet boomrat. Half the folks who missed the porcupine coin are furious about it, and they're already lined up with silver.</ride>
       </li>
       <li>
-        <returned>The cat did even better than the dog. I'm getting out before somebody asks what it's for.</returned>
-        <lost>Somebody finally asked what the new money was for. Nobody had an answer, and by evening it was worthless.</lost>
+        <returned>The boomrat coin somehow did even better than the porcupine. I cashed out the whole lot this morning before anybody thought to ask what it's actually for.</returned>
+        <lost>Somebody at a trading post finally stood up and asked what the new money was actually good for. Nobody in the room had an answer, and by sundown it was worthless.</lost>
       </li>
     </stages>
     <buyerRemark>And for money that nobody can even hold.</buyerRemark>
     <claimantRemark>And now it's paying for imaginary money.</claimantRemark>
     <note>In case the new money doesn't work.</note>
     <filler>a certificate that declares the case to be worth a fortune</filler>
-    <keepsake>a photo of a small, ugly dog, worn soft at the corners</keepsake>
+    <keepsake>a photo of an angry, bristling porcupine, worn soft at the corners</keepsake>
   </FreshQuests.Loan.LoanVentureDef>
 
   <FreshQuests.Loan.LoanVentureDef>
     <defName>FQ_LoanVentureTreasure</defName>
     <label>treasure map</label>
     <purpose>dig up a buried treasure</purpose>
-    <pitch>I have half of a treasure map, and I know who has the other half. They'll sell it to me, but not for a promise.</pitch>
-    <trouble>The owner of the other half worked out why I wanted it. Now it costs a lot more.</trouble>
+    <pitch>I've got half of an old treasure map, torn right down the middle, and I tracked down the prospector holding the other half. He's willing to part with it, but not for a handshake.</pitch>
+    <trouble>The fellow with the other half figured out why I was so eager to buy it. Suddenly the price of old parchment went up.</trouble>
     <rivals>the {0} crew</rivals>
     <stages>
       <li>
-        <returned>We put the two halves together, and dug where they said. There was a chest, and it was full!</returned>
-        <lost>The two halves of the map fit together perfectly, and led straight to a large, empty hole. Someone had already dug there. Two crews still hadn't been paid for their digging, and {PAWN_nameDef} promised both of them the sealed case.</lost>
+        <returned>We lined up the torn edges, marched out to the ridge, and sank our shovels right where the ink met. There really was a chest down there, and it was packed to the lid.</returned>
+        <lost>The two halves of the map matched up to the inch, and led straight to a freshly dug, empty hole. Worse, two hired crews hadn't been paid for the digging, and {PAWN_nameDef} promised both of them the sealed case.</lost>
         <afterLost>Feud</afterLost>
-        <ride>At the bottom of the chest was another map. A whole one, this time, but it's a long way, and I'd need a crew.</ride>
+        <ride>Tucked under the gold at the bottom of the chest was another map. A whole one, this time, but it's days past the foothills, and I'll need to hire a proper crew.</ride>
       </li>
       <li>
-        <returned>The second map was real too. It took nine days of digging, and the crew only mutinied once.</returned>
-        <lost>The second map led straight to a large, empty hole. At the bottom was a note that said, "Too slow."</lost>
-        <ride>There was a third map in there. I know how that sounds. But whoever buried all this was saving the best for last.</ride>
+        <returned>The second map was good, too. It took nine days of hacking through frozen dirt, and the crew only tried to mutiny once, so I'm counting it as a smooth trip.</returned>
+        <lost>The second map led straight to a neat, empty hole in the mud. Pinned to the bottom with a rusty nail was a note that just said, "Too slow."</lost>
+        <ride>There was a third map folded into the lining of that chest. I hear how that sounds, believe me. But whoever buried all this clearly saved the real haul for last.</ride>
       </li>
       <li>
-        <returned>The third chest was the biggest of all. There was no map in it. I checked twice.</returned>
-        <lost>The third map led across two mountains and a swamp, and back to the hole where the first treasure had been.</lost>
+        <returned>The third chest was the biggest one yet, and heavy enough to break a pack mule's back. No map inside it this time. I made sure of it.</returned>
+        <lost>The third map dragged {PAWN_nameDef} across two mountain passes and a miserable swamp, only to bring {PAWN_objective} right back to the empty hole where the first treasure had been.</lost>
       </li>
     </stages>
     <buyerRemark>And for half of a map.</buyerRemark>
@@ -75,22 +75,22 @@
     <defName>FQ_LoanVentureRacer</defName>
     <label>racing muffalo</label>
     <purpose>buy a racing muffalo</purpose>
-    <pitch>I've found the fastest muffalo alive, and the owner has no idea. I need to buy him before anyone else sees him run.</pitch>
-    <trouble>He ate something he shouldn't have. A saddle, mostly. He'll run again, but healing a muffalo costs more than you'd think.</trouble>
+    <pitch>I've found the fastest muffalo alive, and his current owner thinks he's just bad-tempered. I need to buy him before anybody else watches him clear a fence at a dead sprint.</pitch>
+    <trouble>He got loose in the tack room and ate something he shouldn't have. A leather saddle, mostly. He'll run again, but patching up a muffalo's stomach costs more than you'd think.</trouble>
     <stages>
       <li>
-        <returned>He won by so much that they checked him for wheels.</returned>
-        <lost>The muffalo was every bit as fast as promised. But when the race began, he ran the wrong way, very fast. Nobody has seen him since.</lost>
-        <ride>The championship is next, and the entry fee is ridiculous. But so is he.</ride>
+        <returned>He beat the field by so many lengths that the track judges actually lifted his wool to check him for wheels.</returned>
+        <lost>The muffalo was every bit as fast as promised. Unfortunately, when the starting horn blew, he bolted the wrong way down the track at top speed and hasn't been seen since.</lost>
+        <ride>The regional championship is next week, and the entry fee is highway robbery. Still, with how fast he runs, taking their prize pot feels like robbery too.</ride>
       </li>
       <li>
-        <returned>He won the championship! He also ate the trophy, so you'll have to take my word for it.</returned>
-        <lost>The muffalo was winning the championship easily. Then he saw the crowd waving, turned around, and ran home.</lost>
-        <ride>There's one more race, against a thrumbo. Everyone says it can't be done, so the odds are wonderful.</ride>
+        <returned>He took the championship by a nose! He also ate the silver-plated trophy before I could grab it, so you'll just have to take my word for how shiny it was.</returned>
+        <lost>The muffalo was leading the championship by twenty paces. Then he spotted the crowd waving flags, panicked, spun around, and ran all the way home.</lost>
+        <ride>There's one last exhibition race, against an actual thrumbo. Everybody swears it can't be done, which means the payout odds are glorious.</ride>
       </li>
       <li>
-        <returned>He beat the thrumbo! It stopped to eat a tree, but a win is a win. He's retired now.</returned>
-        <lost>The muffalo was well ahead, until the thrumbo noticed that it was a race.</lost>
+        <returned>He actually beat the thrumbo! Granted, the thrumbo stopped halfway down the stretch to eat an oak tree, but a win's a win. I'm retiring him on grass and apples.</returned>
+        <lost>The muffalo was comfortably ahead until the thrumbo finally realized it was in a race, at which point the contest lasted about four seconds.</lost>
       </li>
     </stages>
     <buyerRemark>And for a muffalo!</buyerRemark>
@@ -104,22 +104,22 @@
     <defName>FQ_LoanVentureBrewery</defName>
     <label>brewery</label>
     <purpose>open a brewery</purpose>
-    <pitch>My grandmother made a beer that had people weeping. I know the recipe by heart. All I'm missing is a brewery.</pitch>
-    <trouble>The first batch exploded. That's a good sign, really, because it means it's strong. But it took half of the barrels with it.</trouble>
+    <pitch>My grandmother brewed a dark beer so good it had grown men weeping into their mugs. I know every step of her recipe by heart. All I'm missing is a kettle and a roof to put it under.</pitch>
+    <trouble>The very first batch blew the bungs out and exploded. That's actually a good sign, since it means the yeast has spirit, but it took half my barrels with it.</trouble>
     <stages>
       <li>
-        <returned>People wept, just like they did for my grandmother. Then they ordered more.</returned>
-        <lost>The first batch of beer had exploded. The next one did too, and took the whole brewery with it. They say it smelled wonderful.</lost>
-        <ride>There's a whole town that wants barrels of it for a festival.</ride>
+        <returned>First sip, people wept just like they used to for my grandmother. Second sip, they started ordering casks for the trip home.</returned>
+        <lost>The first batch of beer had exploded. The second batch had even more spirit, and took the whole brewery roof off with it. Folks miles downwind said it smelled like hops.</lost>
+        <ride>There's a whole market town down the river that wants thirty barrels of it for their harvest festival.</ride>
       </li>
       <li>
-        <returned>The festival went on for three days longer than planned, and they drank every drop.</returned>
-        <lost>Everyone at the festival was ill for a week. The town took the brewery, the barrels, and all of the silver to make up for it.</lost>
-        <ride>Now three more towns want festivals of their own, so I'd need a second brewery.</ride>
+        <returned>That festival ran three days past schedule, and they drank every single drop down to the dregs.</returned>
+        <lost>Half the town was sick for a week after the festival. The mayor confiscated the brewery, the remaining barrels, and every bit of {PAWN_nameDef}'s silver as damages.</lost>
+        <ride>Now three neighboring towns want festivals of their own, and my little kettle can't keep up. I'd need to build a second brewery.</ride>
       </li>
       <li>
-        <returned>Both breweries are busy day and night, and nothing has exploded for weeks.</returned>
-        <lost>The second brewery was built right beside the first. When one exploded, so did the other.</lost>
+        <returned>Both breweries are steaming day and night, the silver's pouring in, and not a single barrel has exploded in weeks.</returned>
+        <lost>The second brewery was built wall-to-wall beside the first to save on timber. When one boiler finally blew, it took the other one with it.</lost>
       </li>
     </stages>
     <buyerRemark>And for beer that nobody has tasted yet.</buyerRemark>
@@ -133,25 +133,25 @@
     <defName>FQ_LoanVentureWedding</defName>
     <label>wedding</label>
     <purpose>pay for a wedding</purpose>
-    <pitch>I'm getting married. The other family wants proof that I'm somebody, which means a feast, and musicians, and a very large cake. The wedding gifts will more than cover it.</pitch>
-    <trouble>The guest list has doubled. There are cousins. There are so many cousins.</trouble>
+    <pitch>I'm getting married! The only catch is our two families have been feuding since before we were born, so my in-laws want a peace offering: a proper feast, hired musicians, and a cake tall enough to need scaffolding. If we keep everyone fed, the wedding gifts will cover it twice over.</pitch>
+    <trouble>Word got out about the feast, and the guest list doubled overnight. There are cousins. I didn't even know I had this many cousins.</trouble>
     <rivals>the {0} family</rivals>
     <stages>
       <li>
-        <returned>It was perfect! The cake was as tall as I am, and you wouldn't believe the gifts.</returned>
-        <lost>The wedding lasted until one cousin insulted another cousin's hat. Both families want compensation for the damage, and {PAWN_nameDef} promised both of them the sealed case.</lost>
+        <returned>It went off without a hitch! The cake was as tall as my shoulder, the music didn't quit till dawn, and you wouldn't believe the silver people pinned to our coats.</returned>
+        <lost>The reception went smoothly until one cousin insulted another cousin's hat. Now both families are demanding compensation for the broken tables, and {PAWN_nameDef} promised both of them the sealed case.</lost>
         <afterLost>Feud</afterLost>
-        <ride>Now half of the guests want me to plan their weddings too. The cousins alone would keep me busy.</ride>
+        <ride>Now half the guests want me to organize their weddings, too. Just keeping up with the unmarried cousins would keep me in business all year.</ride>
       </li>
       <li>
-        <returned>Four weddings, and only one fight. The cousins are delighted.</returned>
-        <lost>Halfway through a double wedding, the two brides ran off together. The families blame each other, and {PAWN_nameDef} promised both of them the sealed case to calm them down.</lost>
+        <returned>Four weddings in one month, and only a single fistfight behind the barn. The cousins are thrilled with me.</returned>
+        <lost>Halfway through a double wedding, the two brides slipped out the back together. Both families blame each other, and {PAWN_nameDef} promised both sides the sealed case just to keep the knives sheathed.</lost>
         <afterLost>Feud</afterLost>
-        <ride>Now two families want one huge wedding, to end their feud. I'd have to pay for everything up front.</ride>
+        <ride>Now two rival families want one massive joint wedding to bury a ten-year feud. If I pull this off, I'm set. I just have to front the silver for the hall.</ride>
       </li>
       <li>
-        <returned>The feud is over! Now both families are angry at the musicians instead.</returned>
-        <lost>The two feuding families made it as far as the toasts. The hall has burned down, the feud is back on, and {PAWN_nameDef} promised both families the sealed case.</lost>
+        <returned>The feud is officially over! Both families got along so well they banded together to start a brand-new feud with the neighbor who complained about the noise.</returned>
+        <lost>The two feuding families made it as far as the opening toasts. Within an hour the hall had burned down, the feud was back on, and {PAWN_nameDef} had promised both families the sealed case.</lost>
         <afterLost>Feud</afterLost>
       </li>
     </stages>
@@ -167,26 +167,26 @@
     <defName>FQ_LoanVentureRansom</defName>
     <label>ransom</label>
     <purpose>pay a brother's ransom</purpose>
-    <pitch>Raiders took my brother. They've named a price, and I'm short. Once he's home, we'll both work until you're paid.</pitch>
-    <trouble>They saw that I could pay, so they raised the price.</trouble>
+    <pitch>Raiders took my brother off the road three days ago. They've named a price for him, and I'm still short. Once he's back on his feet, we'll both work double shifts until every piece of silver is repaid.</pitch>
+    <trouble>When I showed up with the ransom, they saw I could scrape silver together, so they doubled the price on the spot.</trouble>
     <stages>
       <li>
-        <returned>My brother's home. He's thin, and he doesn't sleep much, but he's home. We both worked for this.</returned>
-        <lost>The raiders took the ransom, and kept {PAWN_possessive} brother.</lost>
+        <returned>My brother's home. He's thin, and he still wakes up reaching for a knife, but he's breathing. We both worked day and night to put this together.</returned>
+        <lost>The raiders took every piece of the ransom silver, and kept {PAWN_possessive} brother anyway.</lost>
         <afterLost>Raid</afterLost>
-        <ride>He saw where the raiders keep their silver, and who guards it. We'd need weapons, and people who can use them. Even if it works, they'll come looking for whoever paid for it.</ride>
+        <ride>While he was chained up, he counted their guards and saw where they stash their plunder. We'd need rifles, and a few people steady enough to use them.</ride>
       </li>
       <li>
-        <returned>We were in and out before they woke. My brother laughed all the way home. I'd forgotten what that sounded like. But they're on our trail, so be ready for them.</returned>
+        <returned>We hit the camp before their sentries woke, and got out clean. My brother laughed the whole walk home. I'd almost forgotten what he sounded like. They're on our trail, though.</returned>
         <afterRepaid>Raid</afterRepaid>
-        <lost>The raiders were awake, and waiting. {PAWN_nameDef} and {PAWN_possessive} brother got away with their lives, and nothing else.</lost>
+        <lost>The raiders were awake and waiting in the brush. {PAWN_nameDef} and {PAWN_possessive} brother barely escaped with their lives, and left everything else behind.</lost>
         <afterLost>Raid</afterLost>
-        <ride>There are others locked up in there. Their families would pay to have them home, but someone has to go and get them first. The raiders won't forgive that, or you.</ride>
+        <ride>There were still other prisoners locked in those cages, with families back home who'd pay everything they own to see them again. Someone has to go back for them, even with the whole camp on edge.</ride>
       </li>
       <li>
-        <returned>Eleven people went home. The youngest is six. The raiders aren't far behind us, so be ready for them.</returned>
+        <returned>Eleven people walked back to their families tonight. The youngest was six years old. The raiders aren't far behind us, so bar your gates.</returned>
         <afterRepaid>Raid</afterRepaid>
-        <lost>The prisoners all made it home. {PAWN_nameDef} and {PAWN_possessive} brother stayed behind to hold off the raiders, and nobody has seen them since.</lost>
+        <lost>All eleven prisoners made it out through the woods. {PAWN_nameDef} and {PAWN_possessive} brother stayed behind at the gate to hold off the raiders, and nobody has heard from either of them since.</lost>
         <afterLost>Raid</afterLost>
       </li>
     </stages>

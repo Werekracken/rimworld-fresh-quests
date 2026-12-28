@@ -16,11 +16,11 @@
     <defName>FQ_SleepDreamDoor</defName>
     <label>the extra door</label>
     <nights>
-      <li>There was a door in the colony that isn't there in the daytime. Nobody remembered building it. Someone was knocking on the other side, very politely.</li>
-      <li>The knocking had stopped, and the door was open. Behind it was the same colony, the wrong way around. At the far end, some people with their backs turned were staring at a door of their own.</li>
-      <li>They knocked, very politely, and the people turned around. They were the same people, the wrong way around. Everyone was embarrassed. Somebody asked which of them were the dream, and they all agreed that it would be rude to find out. Then they shut the door, from both sides.</li>
+      <li>There was an extra door in the colony wall that isn't there in the daytime, set into the stone with neat, unfamiliar hinges. Nobody remembered building it, and nobody wanted to touch the handle. On the other side, someone was knocking, three light taps at a time, very politely.</li>
+      <li>The knocking had stopped, and the door was standing half open. Beyond it lay the exact same colony, built the wrong way around, with the tables on the left and the doors opening outward. At the far end of the room, a handful of people with their backs turned were staring at a door of their own.</li>
+      <li>They knocked, very politely, and the people at the far end turned around. They were the exact same people, only the wrong way around, down to the scars and the crooked buttons. Everyone looked terribly embarrassed. Somebody finally asked which side was the dream, and they all agreed it would be rude to find out, so they shut the door gently from both sides.</li>
     </nights>
-    <finished>On the way out, {PAWN_nameDef} knocks on a bare wall, very politely, and waits for a moment.</finished>
+    <finished>On the way out, {PAWN_nameDef} knocks on a bare patch of wall, very politely, and waits a moment with {PAWN_possessive} head tilted before leaving.</finished>
     <unfinished>But they haven't met who's behind the door yet! They would have got on so well.</unfinished>
   </FreshQuests.Sleep.SleepDreamDef>
 
@@ -28,23 +28,23 @@
     <defName>FQ_SleepDreamTrial</defName>
     <label>the trial</label>
     <nights>
-      <li>They were all on trial, and the judge was a muffalo. The charges took hours to read. They were in muffalo, but the tone was clear.</li>
-      <li>The court heard from the witnesses: a chicken, a tree stump, and a dining chair. The chair described everything it had been through, one evening at a time. It didn't look good for the colony.</li>
-      <li>The judge found them guilty, and sentenced them to carry heavy things from one place to another for the rest of their lives. They said that they already did. The judge looked at them for a long time. "So do we," it said, and let them go.</li>
+      <li>They were all standing in a cramped courtroom, and the judge was a large, patient muffalo behind a wooden desk. The clerk read out the charges for hours without stopping. Every word was in muffalo, low and rumbling, but the disapproval was unmistakable.</li>
+      <li>The court called its witnesses one by one: a chicken, an old tree stump, and a dining chair. The chicken gave brief, bitter testimony about winter, and the stump mostly glared. Then the dining chair described everything it had been through, one evening at a time, and by the end it didn't look good for the colony.</li>
+      <li>The muffalo found them guilty on all counts and sentenced them to carry heavy things from one place to another for the rest of their lives. They protested that they already did that every day. The judge looked down at them over its spectacles for a long, quiet minute. "So do I," it said, and unlocked the door.</li>
     </nights>
-    <finished>{PAWN_nameDef} thinks that the verdict was fair, and says that the chair was much more convincing this time.</finished>
-    <unfinished>But the verdict! The judge has been practicing it all week.</unfinished>
+    <finished>{PAWN_nameDef} remarks that the verdict seemed fair, and mutters that the dining chair was much more convincing this time.</finished>
+    <unfinished>But the verdict! The judge has been practicing that speech all week.</unfinished>
   </FreshQuests.Sleep.SleepDreamDef>
 
   <FreshQuests.Sleep.SleepDreamDef>
     <defName>FQ_SleepDreamShip</defName>
     <label>the ship</label>
     <nights>
-      <li>A ship landed outside the colony without a sound, and left its lights on. There were seats inside. Each one had a name on it, and nobody's was missing.</li>
-      <li>They went aboard to look. Everyone they'd ever left behind was sitting there, keeping the seats warm. Nobody was angry. Someone's grandmother asked what had taken them so long.</li>
-      <li>The engines started. They looked at the seats, and then out of the window at the colony, where somebody had left a lamp on. One by one, they got off. Nobody aboard was surprised. The grandmother had already packed them a lunch.</li>
+      <li>A white ship landed just outside the perimeter without a sound, not even bending the grass. Its hatch stood open, spilling warm yellow light across the dirt. Inside were rows of cushioned seats, each with a brass nameplate, and nobody in the colony was missing one.</li>
+      <li>They went up the ramp together to have a look. Every seat was already taken by people they'd lost or left behind over the years, sitting quietly to keep the cushions warm. Nobody looked angry or surprised to see them. Someone's grandmother tucked her knitting away and asked what had taken them so long.</li>
+      <li>The engines began to hum, low enough to feel in their teeth. They looked at each other, then back out the viewport at the colony, where somebody had left a single lamp burning by the door. One by one, they stood up and walked back down the ramp. Nobody aboard seemed surprised, and the grandmother had already packed them a lunch for the walk.</li>
     </nights>
-    <finished>{PAWN_nameDef} is quiet this morning. Most colonies stay on the ship, apparently.</finished>
+    <finished>{PAWN_nameDef} is unusually quiet this morning. Most colonies stay on the ship, apparently.</finished>
     <unfinished>But they haven't made up their minds yet! And there's a lunch packed, and everything.</unfinished>
   </FreshQuests.Sleep.SleepDreamDef>
 
@@ -52,59 +52,59 @@
     <defName>FQ_SleepDreamPotato</defName>
     <label>the potato</label>
     <nights>
-      <li>They planted one potato. By nightfall it was as big as a house, and still growing. They took turns being proud of it.</li>
-      <li>They cut a door in the potato, and moved in. There were windows, a staircase, and a room for guests. Everybody agreed that it was the best house they'd ever had, and nobody mentioned the smell.</li>
-      <li>Winter came, and the food ran out. For three days, nobody said it. Then somebody was caught licking the banister. They ate the guest room first, and by spring they were sitting in a field, very full, with nowhere to live. They'd saved one small piece, and they planted it.</li>
+      <li>They planted a single potato in good soil, and by dusk it had swollen as big as a storehouse and was still creaking outward. Nobody knew what else to do with it, so they stood around in a circle and took turns being proud of it.</li>
+      <li>They carved a front door into the skin, hollowed out the middle, and moved their beds inside. Before long there were round windows, a tidy staircase, and a spare room for guests. Everyone agreed it was the finest house they'd ever lived in, and by unspoken agreement nobody mentioned the earthy smell.</li>
+      <li>Winter came hard, and the pantry ran dry. For three days nobody said a word about the walls, until somebody was caught in the hallway licking the banister. They ate the guest room first, then the stairs, and by spring they were sitting in an empty field, very full, with nowhere to live. They'd saved one small piece with an eye on it, and they planted it.</li>
     </nights>
-    <finished>{PAWN_nameDef} calls it the most important work of {PAWN_possessive} career, and asks what's for breakfast.</finished>
-    <unfinished>But it isn't winter yet! They still think that it's only a... never mind. It was a very good potato.</unfinished>
+    <finished>{PAWN_nameDef} calls the study the finest work of {PAWN_possessive} career, and asks politely what's for breakfast.</finished>
+    <unfinished>But it isn't winter yet! They still think it's only a... never mind. It was a very good potato.</unfinished>
   </FreshQuests.Sleep.SleepDreamDef>
 
   <FreshQuests.Sleep.SleepDreamDef>
     <defName>FQ_SleepDreamCount</defName>
     <label>one too many</label>
     <nights>
-      <li>There was one more person at dinner than there should have been. Everybody knew everybody, so it was hard to bring up.</li>
-      <li>They lined up to be counted, and there was still one too many. They asked each other questions that only a real colonist could answer. Everyone got them right.</li>
-      <li>They held a vote, and sent somebody away. They counted again, and there was still one too many, so they held another vote. By nightfall, one person was left at the table. They counted, to be sure, and got two.</li>
+      <li>There was one more person sitting at the dinner table than there should have been, passing the salt like they belonged there. Every face was familiar, and everybody knew everybody's name, which made it very awkward to bring up.</li>
+      <li>They stood in a line by the wall to be counted, and when the tally came back, there was still one too many. So they went down the line asking questions that only a real colonist could answer, about how they came to the colony and things only they would know about the others. Every single person got every answer right.</li>
+      <li>They held a quiet vote and sent somebody out into the dark. When they counted again, there was still one too many, so they held another vote. By the end of the night, only one person was left sitting at the long table. They counted themselves, just to be sure, and got two.</li>
     </nights>
     <finished>{PAWN_nameDef} counts everyone at breakfast, frowns, and counts again. The second time, {PAWN_pronoun} remembers to leave out the researcher.</finished>
-    <unfinished>But they haven't voted yet! It's so much better once they've voted.</unfinished>
+    <unfinished>But they haven't voted yet! It's so much better once they've started voting.</unfinished>
   </FreshQuests.Sleep.SleepDreamDef>
 
   <FreshQuests.Sleep.SleepDreamDef>
     <defName>FQ_SleepDreamSea</defName>
     <label>the sea under the floor</label>
     <nights>
-      <li>There was a sea under the floor. They could hear the waves, and there was salt on everyone's socks.</li>
-      <li>They lifted a floorboard. Far below, in the dark water, was a small boat with a lamp. The people in it were fishing, with their lines going straight up, through the floor and into the colony.</li>
-      <li>One of the lines went tight, and they were all pulled down through the floor, beds and blankets and all. The people in the boat held them up to the lamp, and measured them. "Too small," said one, and threw them back.</li>
+      <li>There was a cold sea moving right beneath the colony floorboards. If they stood still, they could hear slow waves slapping against the joists, and by morning everyone's socks were wet.</li>
+      <li>They pried up a floorboard with a crowbar and peered down. Far below, in black water, drifted a small wooden boat with a single oil lamp at the bow. The people in it were fishing quietly, with their lines rising straight up through the cracks in the floor and into the colony.</li>
+      <li>One of the lines jerked tight, and the whole colony was hauled down through the floorboards, beds and blankets and all. The fishers held each of them up beside the lamp and measured them carefully with a notched stick. "Too small," one said mildly, and tossed them all back up.</li>
     </nights>
-    <finished>{PAWN_nameDef} has spent the morning with one ear against the floor. "Nothing," {PAWN_pronoun} says, sounding disappointed, and wrings out a sock.</finished>
-    <unfinished>But they haven't been measured yet!</unfinished>
+    <finished>{PAWN_nameDef} has spent the morning crouched with one ear pressed to the floorboards. "Nothing," {PAWN_pronoun} says, sounding genuinely disappointed, and wrings out a sock.</finished>
+    <unfinished>But they haven't been measured yet! Nobody ever believes how small they are.</unfinished>
   </FreshQuests.Sleep.SleepDreamDef>
 
   <FreshQuests.Sleep.SleepDreamDef>
     <defName>FQ_SleepDreamMountain</defName>
     <label>the mountain</label>
     <nights>
-      <li>There was a mountain on the horizon, and each time they looked, it was a little closer. Nobody wanted to be the first to say so.</li>
-      <li>The mountain was right outside. Up close, they could see that its eyes were shut. It was walking in its sleep. They took off their boots, and spoke in whispers.</li>
-      <li>Everyone knows that you shouldn't wake a sleepwalker. So they all put their hands on the mountain, turned it around, and walked it home. It took all night. It mumbled the whole way, and somebody wrote it down.</li>
+      <li>There was a gray mountain on the northern horizon, and every time someone looked up from their work, it had crept a little closer. It never seemed to move while anyone was watching, so nobody wanted to be the first to say anything about it.</li>
+      <li>By dusk the mountain was standing right outside the fence, blocking half the stars. Up close, they could see two huge stone eyelids, shut tight. It was walking in its sleep. Everyone pulled off their boots and spoke in whispers so they wouldn't startle it.</li>
+      <li>Everyone knows you shouldn't wake a sleepwalker. So they all pressed their palms against the cold rock, leaned their shoulders in, and carefully turned the mountain around to walk it home. It took until dawn, and the mountain mumbled softly to itself the whole way while somebody hurried alongside with a notebook.</li>
     </nights>
-    <finished>The notes include everything that the mountain said. {PAWN_nameDef} tears out that page before leaving, and says that it was private.</finished>
-    <unfinished>But somebody has to walk it home! It can't find the way by itself.</unfinished>
+    <finished>The study notes include a full page of what the mountain mumbled. {PAWN_nameDef} tears that page out before leaving, explaining that it was private.</finished>
+    <unfinished>But somebody has to walk it home! It can't find the way back by itself.</unfinished>
   </FreshQuests.Sleep.SleepDreamDef>
 
   <FreshQuests.Sleep.SleepDreamDef>
     <defName>FQ_SleepDreamKing</defName>
     <label>the boomrat king</label>
     <nights>
-      <li>A boomrat in a small crown walked in, and announced that it was in charge now. Nobody could think of a reason why not.</li>
-      <li>The boomrat had made some laws. No running, no candles, and a nap after lunch. The colony had never been run so well. Nobody liked to say so in front of the old leader.</li>
-      <li>The boomrat retired, and left them the crown. They took turns wearing it. It was warm, and it ticked a little. Whoever had it on understood the laws at once, and walked back to their chair very, very carefully.</li>
+      <li>A plump boomrat wearing a crown strolled through the main gate and announced, in a crisp voice, that it was in charge now. Everyone looked at one another, and nobody could think of a single good reason to argue.</li>
+      <li>The boomrat issued three simple laws: no running indoors, no open candles near the beds, and a mandatory nap after lunch. Within a day, the colony had never been run so smoothly. Nobody liked to say so out loud in front of the usual leader.</li>
+      <li>At sunset the boomrat retired, set the little crown on the table, and waddled out into the grass. They took turns trying it on. It was oddly warm, and ticked faintly against their temples. Whoever wore it understood every law at once, and walked back to their chair very, very carefully.</li>
     </nights>
-    <finished>{PAWN_nameDef} walks to the edge of the colony very, very carefully, and blows out every candle on the way.</finished>
+    <finished>{PAWN_nameDef} walks to the edge of the colony very, very carefully, and reminds everyone on the way out not to run.</finished>
     <unfinished>But they haven't tried on the crown yet! It's still warm.</unfinished>
   </FreshQuests.Sleep.SleepDreamDef>
 
@@ -112,11 +112,11 @@
     <defName>FQ_SleepDreamPlay</defName>
     <label>the play</label>
     <nights>
-      <li>They were all on a stage, in front of a full house. Nobody had learned any lines, and nobody knew which play it was. The audience leaned forward.</li>
-      <li>For lack of a better idea, they did their chores. The audience gasped at the washing up. When somebody swept the floor, a man in the front row had to be helped outside.</li>
-      <li>The curtain came down. Behind it was the colony, with dinner on the table. They sat down to eat, and tried to look natural. Somewhere in the dark, people were still clapping.</li>
+      <li>They woke up standing under hot lights on a wooden stage, facing a packed theater. Nobody had been given a script, nobody knew which play it was, and the curtain was already up. Out in the dark, hundreds of people leaned forward in their seats.</li>
+      <li>For lack of a better idea, they just started doing their usual chores. The audience gasped softly when someone washed a pot. When somebody fetched a broom and swept the floorboards, a man in the front row had to be helped outside for air.</li>
+      <li>At last the heavy velvet curtain came down. Behind it sat their own colony, with warm dinner already laid out on the table. They pulled up chairs and tried to eat like nothing had happened, while somewhere beyond the dark walls, people were still clapping.</li>
     </nights>
-    <finished>At breakfast, somebody pours a cup of water. {PAWN_nameDef} claps, and then looks embarrassed.</finished>
+    <finished>At breakfast, somebody starts sweeping the floor. {PAWN_nameDef} begins to clap, catches {PAWN_objective}self, and looks deeply embarrassed.</finished>
     <unfinished>But the curtain hasn't come down yet! And it was so hard to fill all those seats.</unfinished>
   </FreshQuests.Sleep.SleepDreamDef>
 
@@ -124,24 +124,23 @@
     <defName>FQ_SleepDreamChase</defName>
     <label>the slow chase</label>
     <nights>
-      <li>Something was chasing them, very slowly. They ran as fast as they could, which was also very slowly. It was hard to look frightened for that long.</li>
-      <li>The chase had been going on for days. At noon, everyone stopped for lunch, and sat a little way apart. Nobody ran again until the thing chasing them had finished eating. It seemed only fair.</li>
-      <li>It caught up with them at last, and went straight past without a glance. They looked back to see what it was running from. Then they all started running again.</li>
+      <li>Something large was chasing them across an open plain, very slowly. They ran as fast as they could, which was also very slowly, arms pumping through air that felt like warm syrup. It was exhausting trying to look frightened for that long.</li>
+      <li>The chase had dragged on for days. At noon everyone stopped together for lunch, sitting in the grass a polite distance apart. Nobody got up to run again until the thing chasing them had finished its sandwich and wiped its mouth. It only seemed fair.</li>
+      <li>At last it caught up with them, shuffled straight past without so much as a glance, and kept going. They stood catching their breath, then turned to look back over their shoulders to see what it was running from. A moment later, they all started running again.</li>
     </nights>
-    <finished>{PAWN_nameDef} leaves at a run, very slowly, and looks back twice.</finished>
+    <finished>{PAWN_nameDef} sets off down the road at a brisk walk, glancing back over {PAWN_possessive} shoulder twice.</finished>
     <unfinished>But it hasn't caught up with them yet! It's been trying so hard.</unfinished>
   </FreshQuests.Sleep.SleepDreamDef>
 
-  <!-- Each night is a different day. It only works if the days are completely normal, so nothing strange can happen in them. -->
   <FreshQuests.Sleep.SleepDreamDef>
     <defName>FQ_SleepDreamQuiet</defName>
     <label>quiet days</label>
     <nights>
-      <li>It was an ordinary day, and nothing happened. The weather was mild, nobody was ill, and no raiders came. They stayed up late, to be sure.</li>
-      <li>It was another day, and nothing happened again. They did the laundry, and fixed a door that had been sticking. Somebody checked the walls, and they were fine. After dinner, somebody checked them again.</li>
-      <li>It was the quietest day yet. The food was good, and everyone got along. By evening, nobody could stand it, and somebody set fire to a wall. It spread to the roof before they could stop it. They put it out together, and slept better than they had in days.</li>
+      <li>It was an ordinary day, and nothing happened. The weather stayed mild, nobody caught a chill, and no raiders appeared on the edge of the map. They sat up late by the fire, just to be sure.</li>
+      <li>It was another day, and nothing happened again. They washed the clothes, oiled a hinge, and fixed a door that had been sticking since spring. Somebody walked the perimeter, and everything was fine. After dinner, somebody went out and walked the perimeter again.</li>
+      <li>It was the quietest day yet. The stew was good, the roofs didn't leak, and everybody got along without a single sharp word. By evening, nobody could stand it anymore. So someone quietly set fire to a wall. It reached the rafters before they could stop it, so they formed a bucket line, put it out together, and slept better than they had in weeks.</li>
     </nights>
-    <finished>{PAWN_nameDef} wishes everyone an eventful week, and seems to mean it kindly.</finished>
+    <finished>{PAWN_nameDef} wishes everyone a pleasantly eventful week, and seems to mean it kindly.</finished>
     <unfinished>But it's only been quiet so far! Nobody can stand that for long.</unfinished>
   </FreshQuests.Sleep.SleepDreamDef>
 

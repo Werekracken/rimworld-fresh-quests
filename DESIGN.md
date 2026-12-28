@@ -176,7 +176,7 @@ Each loan has at most one complication: the buyer, a claimant, the second loan, 
 
 | Venture | Technology | Why a second loan | Why ride once | Why ride twice | Fails first | Fails after one ride | Fails after two rides | Battle |
 |---|---|---|---|---|---|---|---|---|
-| Cryptocurrency | Industrial and up | The computer caught fire | Everyone wants some, even mother | A second one, named after the cat | Everyone sells on the same afternoon | The same, and mother sells first | Someone asks what it's for | None |
+| Cryptocurrency | Industrial and up | The computer caught fire | Everyone wants some, even mother | A second one, named after a pet boomrat | Everyone sells on the same afternoon | The same, and mother sells first | Someone asks what it's for | None |
 | Treasure map | Any | The other half costs more now | The chest held another map | And that one held a third | Someone had already dug there | An empty hole, and a note: "Too slow." | It leads back to the first hole | Feud, if it fails first |
 | Racing muffalo | Any | He ate a saddle | The championship | A race against a thrumbo | He ran the wrong way, very fast | He saw the crowd, and ran home | The thrumbo noticed that it was a race | None |
 | Brewery | Any | The first batch exploded | A town wants it for a festival | Three more towns, and a second brewery | The brewery explodes | The whole festival is ill, and the town takes everything | Both breweries explode | None |
