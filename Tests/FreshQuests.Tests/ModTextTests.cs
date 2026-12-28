@@ -88,6 +88,15 @@ namespace FreshQuests.Tests
             Assert.Distinct(quests.Select(q => q.Element("label").Value));
         }
 
+        [Fact]
+        public void The_Workshop_page_describes_every_quest_like_the_settings_do()
+        {
+            string page = File.ReadAllText(Path.Combine(ModContentTests.Root, "Workshop", "Description.bbcode"));
+
+            Assert.All(Defs().Where(d => d.Name.LocalName == "QuestScriptDef"),
+                q => Assert.Contains($"[*][b]{q.Element("label")?.Value}.[/b] {q.Element("description")?.Value}", page));
+        }
+
         /// <summary>Each quest has a folder in the source named after it, and "Shared" is for the rest. See the README.</summary>
         [Fact]
         public void Everything_a_quest_adds_is_named_after_its_folder()

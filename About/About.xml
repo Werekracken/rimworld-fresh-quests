@@ -9,7 +9,7 @@
   <url>https://github.com/Werekracken/rimworld-fresh-quests</url>
   <!-- The question mark from RimWorld's "view quest" button, loaded from the game, so no art is copied into the mod. -->
   <modIconPath>UI/Commands/ViewQuest</modIconPath>
-  <description>New kinds of quests for RimWorld, made for players who know the existing ones by heart.</description>
+  <description>New kinds of quests for RimWorld, for new players and for those who know the existing ones by heart.</description>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
