@@ -174,7 +174,7 @@
         <returned>My brother's home. He's thin, and he still wakes up reaching for a knife, but he's breathing. We both worked day and night to put this together.</returned>
         <lost>The raiders took every piece of the ransom silver, and kept {PAWN_possessive} brother anyway.</lost>
         <afterLost>Raid</afterLost>
-        <ride>While he was chained up, he counted their guards and saw where they stash their plunder. We'd need weapons, and a few people steady enough to use them.</ride>
+        <ride>While he was chained up, he counted their guards and saw where they stash their plunder. We'd need weapons, and a few people steady enough to use them. Even if it works, they won't let it go.</ride>
       </li>
       <li>
         <returned>We hit the camp before their sentries woke, and got out clean. My brother laughed the whole walk home. I'd almost forgotten what he sounded like. They're on our trail, though.</returned>
