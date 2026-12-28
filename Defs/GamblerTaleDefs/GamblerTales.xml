@@ -78,8 +78,8 @@
     <last>I've tried playing for a sack of rice, but luck that small isn't worth writing down. It has to be a bet that I'd be sorry to lose. Then I'd know if there's any left.</last>
     <cleanedOut>{PAWN_nameDef} takes out a small, worn notebook, writes one line, and underlines it. "So it does run out. Good to know. I'll keep my head down for a while."</cleanedOut>
     <won>{PAWN_nameDef} takes out a small, worn notebook, and adds a line to the list. "Another one," {PAWN_pronoun} says, like somebody reading out a bill.</won>
-    <stopped>{PAWN_nameDef} takes out a small, worn notebook, and then puts it away again. "Losing a little doesn't prove much. I'd have needed the big one to be sure."</stopped>
-    <refused>"Sensible. You can't tell how much luck you've got left until it runs out." {PAWN_nameDef} puts a small, worn notebook away without writing anything in it.</refused>
+    <stopped>{PAWN_nameDef} says, "Losing a little doesn't prove much. I'd have needed the big one to be sure."</stopped>
+    <refused>"Sensible. You can't tell how much luck you've got left until it runs out", {PAWN_nameDef} says.</refused>
   </FreshQuests.Gambler.GamblerTaleDef>
 
   <FreshQuests.Gambler.GamblerTaleDef>
