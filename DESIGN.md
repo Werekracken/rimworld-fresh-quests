@@ -42,6 +42,7 @@ Nothing in a quest should pull an engrossed player out of the world they're play
 
 - **Work with RimWorld's own design.** Reuse its systems, rules, and look wherever possible. For example, attacking a quest giver has the game's normal consequences, with no special rules of mine.
 - **Expansions are optional where possible.** A quest can require an expansion or another mod if the idea needs it.
+- **The mod can be removed cleanly.** A button in the mod settings clears everything of mine out of a game first. Otherwise, a visitor would stay for good, and my items would leave errors and gaps in storage. A new quest's items, jobs, and people have to be covered too.
 - **Support other popular mods where applicable.** Quests should work alongside them, and make use of what they add where it fits. Using the game's own systems helps, because other mods' changes then carry over.
 
 ## Spacing

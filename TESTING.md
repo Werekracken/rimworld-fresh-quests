@@ -49,6 +49,7 @@ After changing code or XML, build, and then restart RimWorld, which only loads m
 - [ ] **No red errors** in the log, with other mods, and with every expansion turned off.
 - [ ] **Spacing:** over a year at high speed, without debug actions, no two of my quests are active together.
 - [ ] **Turn quests off** in the mod settings, and restart RimWorld. They're still off, and don't come up in a year at high speed, but one that had already started carries on. Debug actions still work.
+- [ ] **Remove the mod** from a copy of a save with a visitor staying, a loan running, somebody working on a sculpture, and sealed cases and visitor sculptures in a stockpile, on a shelf, and on display. Use the button in the mod settings, save, turn off the mod, and load it. The visitor leaves, the items and their places in storage are gone, the social logs work, and the log has no errors about Fresh Quests.
 
 ### The gambler
 

@@ -4,4 +4,11 @@
   <!-- Above the list of quests in the mod settings. Their names and descriptions are in Defs/QuestScriptDefs. -->
   <FQ_SharedSettingsIntro>Choose which quests can come up. Turning one off doesn't affect a quest that you already have.</FQ_SharedSettingsIntro>
 
+  <!-- For taking the mod out of a game. The first is a button, and the second is shown in its place if no game is loaded. -->
+  <FQ_SharedRemoval>Prepare to remove this mod</FQ_SharedRemoval>
+  <FQ_SharedRemovalNoGame>To remove this mod from a game, load that game and come back here first. There will be a button that prepares it.</FQ_SharedRemovalNoGame>
+  <FQ_SharedRemovalFlying>To remove this mod from this game, wait until your gravship has landed. Then there will be a button here that prepares it.</FQ_SharedRemovalFlying>
+  <FQ_SharedRemovalConfirm>Prepare this game for removing Fresh Quests? This can't be undone, so save a backup first.\n\nAny Fresh Quests that you have will end, and their visitors will go home. You won't get back any silver that you've lent.\n\nEvery sealed case and visitor sculpture will be destroyed, including ones on display.</FQ_SharedRemovalConfirm>
+  <FQ_SharedRemovalDone>This game is ready for Fresh Quests to be removed. Save it now, and then turn off the mod.\n\nIf you load the save with the mod still on, you'll need to prepare it again.</FQ_SharedRemovalDone>
+
 </LanguageData>

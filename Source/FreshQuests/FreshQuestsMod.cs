@@ -29,7 +29,34 @@ namespace FreshQuests
                 listing.CheckboxLabeled(quest.LabelCap, ref on, quest.description);
                 Settings.Set(quest, on);
             }
+            listing.Gap(36f);
+            DoRemoval(listing);
             listing.End();
+        }
+
+        /// <summary>The button that clears the mod out of the current game, for a player who wants to stop using it.</summary>
+        private static void DoRemoval(Listing_Standard listing)
+        {
+            if (Current.ProgramState != ProgramState.Playing)
+            {
+                listing.Label("FQ_SharedRemovalNoGame".Translate());
+            }
+            else if (ModRemoval.IsPrepared)
+            {
+                listing.Label("FQ_SharedRemovalDone".Translate());
+            }
+            else if (ModRemoval.IsGravshipFlying)
+            {
+                listing.Label("FQ_SharedRemovalFlying".Translate());
+            }
+            else if (listing.ButtonText("FQ_SharedRemoval".Translate(), widthPct: 0.4f))
+            {
+                Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("FQ_SharedRemovalConfirm".Translate(), () =>
+                {
+                    ModRemoval.Prepare();
+                    Find.WindowStack.Add(new Dialog_MessageBox("FQ_SharedRemovalDone".Translate()));
+                }, destructive: true));
+            }
         }
     }
 }

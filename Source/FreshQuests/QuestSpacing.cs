@@ -7,7 +7,8 @@ namespace FreshQuests
 {
     /// <summary>
     /// Keeps this mod's quests apart from each other, and from other quests, and leaves out the ones that the player has
-    /// turned off. Each quest asks before it starts. If one from the random pool can't, the game picks another quest instead.
+    /// turned off. None can start once the game is ready for the mod to be removed. Each quest asks before it starts. If
+    /// one from the random pool can't, the game picks another quest instead.
     /// </summary>
     public static class QuestSpacing
     {
@@ -15,10 +16,10 @@ namespace FreshQuests
         private const string IgnoreVar = "ignoreSpacing";
 
         /// <summary>For quests in RimWorld's random pool.</summary>
-        public static bool CanStartFromPool(QuestScriptDef quest, Slate slate) => slate.Get(IgnoreVar, false) || CanStart(quest, fromPool: true);
+        public static bool CanStartFromPool(QuestScriptDef quest, Slate slate) => !ModRemoval.IsPrepared && (slate.Get(IgnoreVar, false) || CanStart(quest, fromPool: true));
 
         /// <summary>For quests that something else starts, such as a caravan arriving.</summary>
-        public static bool CanStartOutsidePool(QuestScriptDef quest) => CanStart(quest, fromPool: false);
+        public static bool CanStartOutsidePool(QuestScriptDef quest) => !ModRemoval.IsPrepared && CanStart(quest, fromPool: false);
 
         /// <summary>For testing: settings for a quest that can start at any time, even if it's turned off.</summary>
         public static Slate SlateForTesting()

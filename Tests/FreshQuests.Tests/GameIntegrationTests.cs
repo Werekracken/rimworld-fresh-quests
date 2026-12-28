@@ -109,6 +109,17 @@ namespace FreshQuests.Tests
             return packageId == null || Directory.Exists(Path.Combine(GameInstall.Dir, "Data", packageId.Split('.')[^1]));
         }
 
+        /// <summary>Preparing a game for the mod's removal puts these in place of the mod's own items.</summary>
+        [RimWorldFact]
+        public void The_game_still_has_the_defs_the_code_names()
+        {
+            var coreDefs = DefNames(Directory.EnumerateFiles(Path.Combine(GameInstall.Dir, "Data", "Core", "Defs"), "*.xml", SearchOption.AllDirectories));
+            var named = Regex.Matches(ModTextTests.Source, @"\.GetNamed\(([^;]+)\);").SelectMany(m => Regex.Matches(m.Groups[1].Value, @"""(\w+)""")).Select(m => m.Groups[1].Value).ToList();
+
+            Assert.NotEmpty(named);
+            Assert.All(named, name => Assert.Contains(name, coreDefs));
+        }
+
         private static HashSet<string> TextInTheGamesCode()
         {
             using var file = new PEReader(File.OpenRead(GameInstall.GameAssembly));
