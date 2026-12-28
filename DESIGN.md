@@ -468,6 +468,21 @@ A side story told over several quests, about five to start with. The growing wea
 - **It has to be worth following to the end**, with everything else that's going on in the colony. The final reward is impressive, such as a legendary weapon, or a technology that's still far out of reach. A colony that already has everything needs a different one.
 - **It needs its own spacing.** With 10 days between my quests, five steps would take at least 40 days, and keep my other quests away.
 
+## Supporting other mods' quests
+
+Other modders could build on this mod. I'm not sure that it's worth doing.
+
+| Idea | What other mods could add | What it would take |
+|---|---|---|
+| Story packs | More stories for my quests, such as another gambler's tale | Little. Stories are defs, so XML alone should be enough. It needs a guide, and an example to prove it |
+| Shared spacing and settings | Their own quests, which follow my spacing and appear in my mod settings | Some. Both only recognize my own quests |
+| A quest framework | Their own quests, built from my visitors, conversations, and stories told in parts | A lot. RimWorld already has a quest system that modders know, so mine would have to be clearly better at something |
+
+- **More quests make each one rarer.** That's my main doubt. They'd share the same random pool, and if they shared my spacing too, only one of all of them could run at a time. The more that people added, the less often anyone would see a particular quest, including mine.
+- **Story packs don't have that problem.** They make the same quests more replayable, though each story comes up less often.
+- **Anything that other mods use is a promise.** Changing it later could break them. Even a fourth night in the sleep study would break every dream that has three.
+- **A framework needs more quests behind it first.** The ones I've built are too few, and too alike, to show what others would need. Code that my own quests share is worth having either way.
+
 ## What RimWorld already does
 
 Rough shares of RimWorld 1.7's random quest pool, worked out from the selection weights in the quest defs (Core, Royalty, Ideology, Biotech, and Odyssey). Real odds vary with the expansions and the colony. Special triggers and most of Odyssey's discovered sites aren't counted.
