@@ -44,24 +44,24 @@
     <defName>FQ_LoanVentureTreasure</defName>
     <label>treasure map</label>
     <purpose>dig up a buried treasure</purpose>
-    <pitch>I've got half of an old treasure map, torn right down the middle, and I tracked down the prospector holding the other half. He's willing to part with it, but not for a handshake.</pitch>
-    <trouble>The fellow with the other half figured out why I was so eager to buy it. Suddenly the price of old parchment went up.</trouble>
+    <pitch>I've got half of an old treasure map. Don't ask which half. The prospector with the other half is willing to sell, but won't take a handshake. And before you offer to come along, no.</pitch>
+    <trouble>The prospector figured out why I was so eager to buy. Somebody must have talked, and you're the only one I told. Never mind that now. The price of old parchment has gone up.</trouble>
     <rivals>the {0} crew</rivals>
     <stages>
       <li>
-        <returned>We lined up the torn edges, marched out to the ridge, and sank our shovels right where the ink met. There really was a chest down there, and it was packed to the lid.</returned>
-        <lost>The two halves of the map matched up to the inch, and led straight to a freshly dug, empty hole. Worse, two hired crews hadn't been paid for the digging, and {PAWN_nameDef} promised both of them the sealed case.</lost>
+        <returned>There really was a chest down there, and it was packed to the lid. I burned the map afterward, both halves, so there's no use asking to see it.</returned>
+        <lost>The two halves of the map matched up to the inch, and led straight to a freshly dug, empty hole. {PAWN_nameDef} accused both of the hired crews of getting there first, and then had to promise each of them the sealed case to get away.</lost>
         <afterLost>Feud</afterLost>
-        <ride>Tucked under the gold at the bottom of the chest was another map. A whole one, this time, but it's days past the foothills, and I'll need to hire a proper crew.</ride>
+        <ride>At the bottom of the chest was another map. A whole one, this time, so I don't need anybody's other half. I do need a crew, and they won't hear what they're digging for until we're there.</ride>
       </li>
       <li>
-        <returned>The second map was good, too. It took nine days of hacking through frozen dirt, and the crew only tried to mutiny once, so I'm counting it as a smooth trip.</returned>
-        <lost>The second map led straight to a neat, empty hole in the mud. Pinned to the bottom with a rusty nail was a note that just said, "Too slow."</lost>
-        <ride>There was a third map folded into the lining of that chest. I hear how that sounds, believe me. But whoever buried all this clearly saved the real haul for last.</ride>
+        <returned>The second map was good, too. It took nine days of digging, and the crew only tried to rob me once. I'd told them the map was in my hat, so all they got was the hat.</returned>
+        <lost>The second map led straight to a neat, empty hole in the mud. Pinned to the bottom with a rusty nail was a note that just said, "Too slow." {PAWN_nameDef} is making a list of suspects, and you're on it.</lost>
+        <ride>There was a third map folded into the lining of that chest. I haven't told a soul. Well, now I've told you, so you'd better be in on it. Whoever buried all this clearly saved the real haul for last.</ride>
       </li>
       <li>
-        <returned>The third chest was the biggest one yet, and heavy enough to break a pack mule's back. No map inside it this time. I made sure of it.</returned>
-        <lost>The third map dragged {PAWN_nameDef} across two mountain passes and a miserable swamp, only to bring {PAWN_objective} right back to the empty hole where the first treasure had been.</lost>
+        <returned>The third chest was the biggest one yet, and there was no map in it. I checked the lining, the lid, and the crew. I told them all that you'd have run off with the case by now, so I owe you an apology.</returned>
+        <lost>The third map dragged {PAWN_nameDef} across two mountain passes and a miserable swamp, the long way around, to shake off anybody following. It ended at the empty hole where the first treasure had been. Nobody had been following.</lost>
       </li>
     </stages>
     <buyerRemark>And for half of a map.</buyerRemark>
@@ -75,22 +75,22 @@
     <defName>FQ_LoanVentureRacer</defName>
     <label>racing muffalo</label>
     <purpose>buy a racing muffalo</purpose>
-    <pitch>I've found the fastest muffalo alive, and his current owner thinks he's just bad-tempered. I need to buy him before anybody else watches him clear a fence at a dead sprint.</pitch>
-    <trouble>He got loose in the tack room and ate something he shouldn't have. A leather saddle, mostly. He'll run again, but patching up a muffalo's stomach costs more than you'd think.</trouble>
+    <pitch>I've found the fastest muffalo alive, and his owner calls him bad-tempered. He isn't. He's sensitive, and nobody has ever believed in him. I need to buy him before anybody else watches him clear a fence.</pitch>
+    <trouble>He got into the tack room and ate a leather saddle. It wasn't his fault. Somebody left it right where he could reach it. He'll run again, but patching up a muffalo's stomach costs more than you'd think.</trouble>
     <stages>
       <li>
-        <returned>He beat the field by so many lengths that the track judges actually lifted his wool to check him for wheels.</returned>
-        <lost>The muffalo was every bit as fast as promised. Unfortunately, when the starting horn blew, he bolted the wrong way down the track at top speed and hasn't been seen since.</lost>
-        <ride>The regional championship is next week, and the entry fee is highway robbery. Still, with how fast he runs, taking their prize pot feels like robbery too.</ride>
+        <returned>He won by so many lengths that the judges lifted his wool to check him for wheels. He was very good about it. He only bit one of them.</returned>
+        <lost>The muffalo was every bit as fast as promised. Unfortunately, when the starting horn blew, he bolted the wrong way down the track, and he hasn't been seen since. {PAWN_nameDef} is telling everybody that the course was badly marked.</lost>
+        <ride>The regional championship is next week, and the entry fee is highway robbery. I wouldn't ask, but he's been watching the older muffalo train, and I think he knows that he's ready.</ride>
       </li>
       <li>
-        <returned>He took the championship by a nose! He also ate the silver-plated trophy before I could grab it, so you'll just have to take my word for how shiny it was.</returned>
-        <lost>The muffalo was leading the championship by twenty paces. Then he spotted the crowd waving flags, panicked, spun around, and ran all the way home.</lost>
-        <ride>There's one last exhibition race, against an actual thrumbo. Everybody swears it can't be done, which means the payout odds are glorious.</ride>
+        <returned>He took the championship by a nose! He also ate the trophy, so you'll have to take my word for it. He'd been too nervous for breakfast.</returned>
+        <lost>The muffalo was leading the championship by twenty paces. Then he spotted the crowd waving flags, panicked, spun around, and ran all the way home. {PAWN_nameDef} says that he isn't ready to talk about it, and that nobody should bring up flags.</lost>
+        <ride>There's one last exhibition race, against an actual thrumbo. Everybody swears it can't be done, so the odds are glorious. I told him that he didn't have to. He ate the entry form, and I'm taking that as a yes.</ride>
       </li>
       <li>
-        <returned>He actually beat the thrumbo! Granted, the thrumbo stopped halfway down the stretch to eat an oak tree, but a win's a win. I'm retiring him on grass and apples.</returned>
-        <lost>The muffalo was comfortably ahead until the thrumbo finally realized it was in a race, at which point the contest lasted about four seconds.</lost>
+        <returned>He beat the thrumbo! It did stop halfway to eat a tree, but he doesn't need to hear that. I'm retiring him on grass and apples. He's earned it.</returned>
+        <lost>The muffalo was comfortably ahead until the thrumbo realized that it was in a race. After that, it lasted about four seconds. {PAWN_nameDef} says that there's no shame in second place.</lost>
       </li>
     </stages>
     <buyerRemark>And for a muffalo!</buyerRemark>
@@ -104,22 +104,22 @@
     <defName>FQ_LoanVentureBrewery</defName>
     <label>brewery</label>
     <purpose>open a brewery</purpose>
-    <pitch>My grandmother brewed a dark beer so good it had grown men weeping into their mugs. I know every step of her recipe by heart. All I'm missing is a kettle and a roof to put it under.</pitch>
-    <trouble>The very first batch blew the bungs out and exploded. That's actually a good sign, since it means the yeast has spirit, but it took half my barrels with it.</trouble>
+    <pitch>My grandmother's dark beer had grown men weeping into their mugs. She never wrote the recipe down, because she said that anybody worth telling would remember it. I remember nearly all of it. All I'm missing is a brewery.</pitch>
+    <trouble>The first batch exploded. Grandmother's never did that until the third week, so I'm ahead of her. But it took half my barrels with it, and I'm told that the next batch will need barrels, too.</trouble>
     <stages>
       <li>
-        <returned>First sip, people wept just like they used to for my grandmother. Second sip, they started ordering casks for the trip home.</returned>
-        <lost>The first batch of beer had exploded. The second batch had even more spirit, and took the whole brewery roof off with it. Folks miles downwind said it smelled like hops.</lost>
-        <ride>There's a whole market town down the river that wants thirty barrels of it for their harvest festival.</ride>
+        <returned>People wept! One of them had to lie down. Grandmother always said that if they're still standing, you've sold them water. They ordered casks for the trip home.</returned>
+        <lost>The beer had even more spirit than the recipe called for, and it took the roof off the brewery. Folks miles downwind said that it smelled like hops. {PAWN_nameDef} wanted to know if they'd liked it.</lost>
+        <ride>There's a market town down the river that wants thirty barrels for their harvest festival. They asked if it was safe. I said that it was my grandmother's recipe, and they seemed happy with that.</ride>
       </li>
       <li>
-        <returned>That festival ran three days past schedule, and they drank every single drop down to the dregs.</returned>
-        <lost>Half the town was sick for a week after the festival. The mayor confiscated the brewery, the remaining barrels, and every bit of {PAWN_nameDef}'s silver as damages.</lost>
-        <ride>Now three neighboring towns want festivals of their own, and my little kettle can't keep up. I'd need to build a second brewery.</ride>
+        <returned>The festival ran three days past schedule, because nobody could find the way home. They drank it down to the dregs, and then they asked if the dregs were for sale.</returned>
+        <lost>Half the town was sick for a week after the festival. The mayor confiscated the brewery, the remaining barrels, and every bit of {PAWN_nameDef}'s silver as damages. {PAWN_nameDef} maintains that they drank it too fast.</lost>
+        <ride>Now three neighboring towns want festivals of their own, so I'd need a second brewery. Grandmother only ever had the one. But she only had the one eyebrow, too, and it never slowed her down.</ride>
       </li>
       <li>
-        <returned>Both breweries are steaming day and night, the silver's pouring in, and not a single barrel has exploded in weeks.</returned>
-        <lost>The second brewery was built wall-to-wall beside the first to save on timber. When one boiler finally blew, it took the other one with it.</lost>
+        <returned>Both breweries are steaming day and night, and not a single barrel has exploded in weeks. I've been over the recipe twice, and I can't work out what I'm doing wrong.</returned>
+        <lost>The second brewery was built right up against the first, to save on timber. When one boiler finally blew, it took the other one with it. {PAWN_nameDef} is calling it the best batch yet.</lost>
       </li>
     </stages>
     <buyerRemark>And for beer that nobody has tasted yet.</buyerRemark>

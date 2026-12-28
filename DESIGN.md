@@ -95,7 +95,7 @@ A guard with a trader caravan offers to bet on a coin flip: something the colony
 | The debt | They owe dangerous people, and one good day would clear it | They had enough once, and tried to double it | They'll stop after this one | It has to turn around, and please don't tell the trader | They forget about the debt, and look for another game |
 | The land | They want to settle down and start a family | They've picked a place that's easy to defend | Somebody else might take it first | Ten more years of work | They can afford the first room, and somebody at home will be glad |
 | The stake | They were a slave, and their owner bet them on a flip | Nobody told them there was a game | They earned their freedom, and were given the coin | This time, they agreed to it | They remember how quick it is |
-| The shell | A mortar shell landed by their bed, and didn't go off | They wonder if that used up their luck | Small bets can't tell them | There's a limit, so they'll be careful | There's some left, which worries them |
+| The shell | A mortar shell landed by their bed, and didn't go off, so they've counted their lucky breaks ever since | They're up to eleven, and think they're running up a debt | Small bets don't count | There's a limit, which is a relief | Another one for the list, like a bill |
 | The professional | Guarding is only how they travel | The coin is fair, but most people don't know when to stop | They only bet what they can afford to lose | They planned for it | They won't tell you not to try to win it back |
 
 **Ideas for later:** the gambler returns a year later, rich or broke depending on who won.
@@ -177,9 +177,9 @@ Each loan has at most one complication: the buyer, a claimant, the second loan, 
 | Venture | Technology | Why a second loan | Why ride once | Why ride twice | Fails first | Fails after one ride | Fails after two rides | Battle |
 |---|---|---|---|---|---|---|---|---|
 | Cryptocurrency | Industrial and up | The computer caught fire | Everyone wants some, even mother | A second one, named after a pet boomrat | Everyone sells on the same afternoon | The same, and mother sells first | Someone asks what it's for | None |
-| Treasure map | Any | The other half costs more now | The chest held another map | And that one held a third | Someone had already dug there | An empty hole, and a note: "Too slow." | It leads back to the first hole | Feud, if it fails first |
-| Racing muffalo | Any | He ate a saddle | The championship | A race against a thrumbo | He ran the wrong way, very fast | He saw the crowd, and ran home | The thrumbo noticed that it was a race | None |
-| Brewery | Any | The first batch exploded | A town wants it for a festival | Three more towns, and a second brewery | The brewery explodes | The whole festival is ill, and the town takes everything | Both breweries explode | None |
+| Treasure map | Any | The other half costs more now, and somebody must have talked | The chest held another map | And that one held a third | Someone had already dug there, and they blame both crews | An empty hole, and a note: "Too slow." | It leads back to the first hole | Feud, if it fails first |
+| Racing muffalo | Any | He ate a saddle, and it wasn't his fault | The championship | A race against a thrumbo | He ran the wrong way, very fast | He saw the crowd, and ran home | The thrumbo noticed that it was a race | None |
+| Brewery | Any | The first batch exploded, ahead of schedule | A town wants it for a festival | Three more towns, and a second brewery | The brewery explodes | The whole festival is ill, and the town takes everything | Both breweries explode | None |
 | Wedding | Any | So many cousins | The guests want weddings too | One huge wedding, to end a feud | A cousin insults another's hat | The two brides run off together | The feud is back on | Feud, whenever it fails |
 | Ransom | Any | The raiders raised the price | To rob the raiders | To free their other prisoners | They keep the brother | They were waiting | They stay behind to hold off the raiders, and aren't seen again | Raid, if it fails, or once repaid after riding |
 
