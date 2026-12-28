@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Above the list of quests in the mod settings. Their names and descriptions are in Defs/QuestScriptDefs. -->
+  <FQ_SharedSettingsIntro>Choose which quests can come up. Turning one off doesn't affect a quest that you already have.</FQ_SharedSettingsIntro>
+
+</LanguageData>

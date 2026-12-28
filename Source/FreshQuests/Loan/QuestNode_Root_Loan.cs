@@ -18,7 +18,7 @@ namespace FreshQuests.Loan
 
         protected override bool TestRunInt(Slate slate)
         {
-            return !QuestPart_Loan.Ongoing().Any() && QuestSpacing.HasRoomInPool(slate) && SuitableMaps().Any();
+            return !QuestPart_Loan.Ongoing().Any() && QuestSpacing.CanStartFromPool(FreshQuestsDefOf.FQ_Loan, slate) && SuitableMaps().Any();
         }
 
         /// <summary>The colonies with silver to lend, someone to ask for it, and a way in.</summary>

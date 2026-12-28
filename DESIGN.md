@@ -54,8 +54,9 @@ A mod full of quests shouldn't overwhelm players, on top of the game's own quest
 4. **My quests can weigh at most 4 in the pool, all together.** The game's own quests weigh about 7 without expansions, so mine would soon crowd them out if each weighed 1. When I reach the limit, each one has to weigh less.
 
 - **I don't change the storyteller or other mods' quests.** Players chose those. It means that another quest can still arrive just after one of mine.
+- **Players can turn off any quest in the mod settings**, and they all start on. The game draws another quest instead, as in rule 2. A quest that's already been offered or started isn't affected.
 - **There's no setting for how often quests come**, because I'm not going to get into the business of modding mods.
-- **The tests check rules 2 to 4**, including that every quest asks for room before it starts. Debug actions ignore the spacing.
+- **The tests check rules 2 to 4**, including that every quest asks for room before it starts. Debug actions ignore the spacing, and whether a quest is turned off.
 
 ## Built quests
 

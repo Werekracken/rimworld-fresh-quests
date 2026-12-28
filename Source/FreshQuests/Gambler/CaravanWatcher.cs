@@ -38,7 +38,7 @@ namespace FreshQuests.Gambler
                 {
                     seenLords.RemoveAll(id => !lords.Any(l => l.loadID == id));
                     seenLords.Add(lords[i].loadID);
-                    if (map.IsPlayerHome && !HadGamblerRecently() && QuestSpacing.HasRoomOutsidePool() && Rand.Chance(ChancePerCaravan))
+                    if (map.IsPlayerHome && !HadGamblerRecently() && QuestSpacing.CanStartOutsidePool(FreshQuestsDefOf.FQ_Gambler) && Rand.Chance(ChancePerCaravan))
                     {
                         TryStartQuest(lords[i], checkCanRun: true);
                     }

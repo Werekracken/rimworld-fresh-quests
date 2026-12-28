@@ -4,6 +4,8 @@ A RimWorld 1.7 mod that adds new kinds of quests, made for players who know the 
 
 [DESIGN.md](DESIGN.md) covers each quest and why it works the way it does, plus ideas for more. It has spoilers.
 
+You can turn each quest on or off in the mod settings.
+
 ## Building and testing
 
 You need the .NET 10 SDK or newer. Run every automated check from the repo folder:

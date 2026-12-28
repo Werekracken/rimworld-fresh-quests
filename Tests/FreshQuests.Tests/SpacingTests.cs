@@ -62,15 +62,16 @@ namespace FreshQuests.Tests
             Assert.InRange(PoolQuests.Sum(Weight), 0f, SpacingRules.MostPoolWeight);
         }
 
+        /// <summary>This also makes sure that the player can turn it off in the mod settings.</summary>
         [Fact]
-        public void Every_quest_asks_for_room_before_it_starts()
+        public void Every_quest_asks_if_it_can_start()
         {
             var pool = PoolQuests.Select(d => d.Element("defName").Value).ToHashSet();
             Assert.All(ModTextTests.Defs().Where(d => d.Name.LocalName == "QuestScriptDef").Select(d => d.Element("defName").Value), name =>
             {
                 string folder = Path.Combine(ModContentTests.Root, "Source", "FreshQuests", Regex.Replace(name, "^FQ_", ""));
                 string source = string.Join("\n", Directory.EnumerateFiles(folder, "*.cs").Select(File.ReadAllText));
-                Assert.Contains(pool.Contains(name) ? "QuestSpacing.HasRoomInPool(" : "QuestSpacing.HasRoomOutsidePool(", source);
+                Assert.Contains($"QuestSpacing.{(pool.Contains(name) ? "CanStartFromPool" : "CanStartOutsidePool")}(FreshQuestsDefOf.{name}", source);
             });
         }
 

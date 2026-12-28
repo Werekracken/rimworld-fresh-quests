@@ -17,7 +17,7 @@ namespace FreshQuests.Sculpture
         protected override bool TestRunInt(Slate slate)
         {
             return !Find.QuestManager.QuestsListForReading.Any(q => q.root == FreshQuestsDefOf.FQ_Sculpture && !q.Historical)
-                && QuestSpacing.HasRoomInPool(slate) && SuitableMaps().Any();
+                && QuestSpacing.CanStartFromPool(FreshQuestsDefOf.FQ_Sculpture, slate) && SuitableMaps().Any();
         }
 
         /// <summary>The colonies with someone who can sculpt, a way to get a bench, a faction to visit from, and a material to ask for.</summary>

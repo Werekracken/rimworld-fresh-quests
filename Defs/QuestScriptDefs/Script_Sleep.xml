@@ -3,6 +3,9 @@
 
   <QuestScriptDef>
     <defName>FQ_Sleep</defName>
+    <!-- For the mod settings and the Workshop page. -->
+    <label>The Sleep Study</label>
+    <description>A researcher stays for a few nights, and pays to write down your colonists' dreams. This could reveal hidden traits, for better or worse. Your colonists also share a strange dream, which carries on from night to night.</description>
     <rootSelectionWeight>1</rootSelectionWeight>
     <rootEarliestDay>30</rootEarliestDay>
     <minRefireDays>60</minRefireDays>

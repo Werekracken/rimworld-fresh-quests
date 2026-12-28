@@ -48,6 +48,7 @@ After changing code or XML, build, and then restart RimWorld, which only loads m
 - [ ] **Save and load** partway through, during a visit if there is one. It carries on as before.
 - [ ] **No red errors** in the log, with other mods, and with every expansion turned off.
 - [ ] **Spacing:** over a year at high speed, without debug actions, no two of my quests are active together.
+- [ ] **Turn quests off** in the mod settings, and restart RimWorld. They're still off, and don't come up in a year at high speed, but one that had already started carries on. Debug actions still work.
 
 ### The gambler
 

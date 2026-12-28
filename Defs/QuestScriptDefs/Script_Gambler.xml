@@ -4,6 +4,9 @@
   <!-- Started by CaravanWatcher when a trader caravan arrives, not by the random quest pool. -->
   <QuestScriptDef>
     <defName>FQ_Gambler</defName>
+    <!-- For the mod settings and the Workshop page. -->
+    <label>The Gambler</label>
+    <description>A guard with a trader caravan offers to bet on a coin flip: something your colony could sell, against something of similar value from the caravan's stock. Keep playing, and they'll tell you why they do.</description>
     <isRootSpecial>true</isRootSpecial>
     <autoAccept>true</autoAccept>
     <affectedByPoints>false</affectedByPoints>

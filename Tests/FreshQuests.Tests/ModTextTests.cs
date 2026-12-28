@@ -76,7 +76,19 @@ namespace FreshQuests.Tests
             });
         }
 
-        /// <summary>Each quest has a folder in the source named after it. See the README.</summary>
+        /// <summary>The mod settings list every quest by its label, with its description as a tooltip.</summary>
+        [Fact]
+        public void Every_quest_has_a_label_and_description_for_the_settings()
+        {
+            var quests = Defs().Where(d => d.Name.LocalName == "QuestScriptDef").ToList();
+
+            Assert.NotEmpty(quests);
+            Assert.All(quests, q => Assert.False(string.IsNullOrWhiteSpace(q.Element("label")?.Value)));
+            Assert.All(quests, q => Assert.False(string.IsNullOrWhiteSpace(q.Element("description")?.Value)));
+            Assert.Distinct(quests.Select(q => q.Element("label").Value));
+        }
+
+        /// <summary>Each quest has a folder in the source named after it, and "Shared" is for the rest. See the README.</summary>
         [Fact]
         public void Everything_a_quest_adds_is_named_after_its_folder()
         {
@@ -85,7 +97,7 @@ namespace FreshQuests.Tests
                 .Concat(Regex.Matches(Source, "\"(FQ_\\w+)\"").Select(m => m.Groups[1].Value));
             var debugActions = Regex.Matches(Source, @"\[DebugAction\(\w+, ""([^""]+)""").Select(m => m.Groups[1].Value).ToList();
 
-            Assert.All(names, name => Assert.Contains(quests, q => name.StartsWith($"FQ_{q}", StringComparison.Ordinal)));
+            Assert.All(names, name => Assert.Contains(quests.Append("Shared"), q => name.StartsWith($"FQ_{q}", StringComparison.Ordinal)));
             Assert.NotEmpty(debugActions);
             Assert.All(debugActions, name => Assert.Contains(quests, q => name.StartsWith($"{q.ToLowerInvariant()}: ", StringComparison.Ordinal)));
         }
@@ -94,7 +106,7 @@ namespace FreshQuests.Tests
         [Fact]
         public void Everything_a_quest_keeps_track_of_is_saved()
         {
-            var savedKinds = new Regex(@"class \w+ : (?:QuestPart|QuestPartActivable|MapComponent|GameComponent|LordJob|IExposable)\b|void (?:Post)?ExposeData\(\)");
+            var savedKinds = new Regex(@"class \w+ : (?:QuestPart|QuestPartActivable|ModSettings|MapComponent|GameComponent|LordJob|IExposable)\b|void (?:Post)?ExposeData\(\)");
             var files = Files("Source", "*.cs").Select(File.ReadAllText).Where(code => savedKinds.IsMatch(code)).ToList();
 
             Assert.NotEmpty(files);
