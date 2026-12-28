@@ -40,9 +40,9 @@
     <defName>FQ_SleepDreamShip</defName>
     <label>the ship</label>
     <nights>
-      <li>A white ship landed just outside the perimeter without a sound, not even bending the grass. Its hatch stood open, spilling warm yellow light across the dirt. Inside were rows of cushioned seats, each with a brass nameplate, and nobody in the colony was missing one.</li>
+      <li>A white ship came down from the sky just outside the perimeter without a sound, not even bending the grass. Its door stood open, spilling warm yellow light across the dirt. Inside were rows of cushioned seats, each with a brass nameplate, and nobody in the colony was missing one.</li>
       <li>They went up the ramp together to have a look. Every seat was already taken by people they'd lost or left behind over the years, sitting quietly to keep the cushions warm. Nobody looked angry or surprised to see them. Someone's grandmother tucked her knitting away and asked what had taken them so long.</li>
-      <li>The engines began to hum, low enough to feel in their teeth. They looked at each other, then back out the viewport at the colony, where somebody had left a single lamp burning by the door. One by one, they turned around and walked back down the ramp. Nobody aboard seemed surprised, and the grandmother had already packed them a lunch for the walk.</li>
+      <li>The floor began to hum, low enough to feel in their teeth. They looked at each other, then back out the window at the colony, where somebody had left a single lamp burning by the door. One by one, they turned around and walked back down the ramp. Nobody aboard seemed surprised, and the grandmother had already packed them a lunch for the walk.</li>
     </nights>
     <finished>{PAWN_nameDef} is unusually quiet this morning. Most colonies stay on the ship, apparently.</finished>
     <unfinished>But they haven't made up their minds yet! And there's a lunch packed, and everything.</unfinished>
@@ -112,7 +112,7 @@
     <defName>FQ_SleepDreamPlay</defName>
     <label>the play</label>
     <nights>
-      <li>They woke up standing under hot lights on a wooden stage, facing a packed theater. Nobody had been given a script, nobody knew which play it was, and the curtain was already up. Out in the dark, hundreds of people leaned forward in their seats.</li>
+      <li>They woke up standing under bright lights on a wooden stage, facing a packed theater. Nobody had been given a script, nobody knew which play it was, and the curtain was already up. Out in the dark, hundreds of people leaned forward in their seats.</li>
       <li>For lack of a better idea, they just started doing their usual chores. The audience gasped softly when someone washed a pot. When somebody fetched a broom and swept the floorboards, a man in the front row had to be helped outside for air.</li>
       <li>At last the heavy velvet curtain came down. Behind it sat their own colony, with warm dinner already laid out on the table. They pulled up chairs and tried to eat like nothing had happened, while somewhere beyond the dark walls, people were still clapping.</li>
     </nights>

@@ -33,6 +33,7 @@ Nothing in a quest should pull an engrossed player out of the world they're play
 - **Fresh, but still RimWorld.** Quests can be funny, strange, or warm, but they belong in a harsh world, and the player can always handle them badly. Danger works best as the backdrop, not the whole point.
 - **Respect the technology of the game being played.** An ultratech colony shouldn't get a quest made for a neolithic one, or the other way around. Both the colony and the visitor's faction matter. A colony's level comes from its research, not only how it started, so a tribe that learns about electricity starts to hear industrial stories. Mods that advance the colony's level, such as Tech Advancing, don't count, because they can move up long after it's learned something new. Visitors can come from a different background, as they do in the game, but what they ask for and talk about has to make sense on both sides.
   - **Prefer quests and stories that suit any level.** They need no checks, and everyone gets to see them.
+  - **If a story suits any tech level, avoid modern words in it.** For example, a ship can have a window, but not a viewport.
   - **If only some of a quest's stories don't fit, leave those out.** A story can set the lowest level it suits. Enough have to be left at every level to keep the quest replayable.
   - **If the idea itself doesn't fit, don't offer the quest.**
 - **Stories have to make sense however the quest goes**, whatever the player did and whoever is telling them.

@@ -92,7 +92,7 @@
         <li>likeness(quality&lt;=1)->The ears are at different heights, and neither is where [SITTER_nameDef] keeps them.</li>
         <li>likeness(quality&lt;=1)->Anyone who has met [SITTER_nameDef] will want to apologize to [SITTER_objective].</li>
         <li>likeness(quality&lt;=1)->There's a crack where the sculptor had second thoughts about the [feature].</li>
-        <li>likeness(quality&lt;=1)->It looks as if [SITTER_nameDef] was described to the sculptor over a bad radio.</li>
+        <li>likeness(quality&lt;=1)->It looks as if [SITTER_nameDef] was described to the sculptor through a closed door.</li>
         <li>likeness(quality&lt;=1)->The sculptor had [SITTER_nameDef] sitting right there, which makes it harder to explain.</li>
         <li>likeness(quality&lt;=1)->It has the right number of eyes, and that's the best that can be said for it.</li>
         <li>mistaken_for->a potato with opinions</li>
