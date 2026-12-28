@@ -20,7 +20,7 @@
     <stages>
       <li>
         <returned>I named the new coin after my pet porcupine, scribbled a logo on a napkin, and people couldn't throw their silver at me fast enough.</returned>
-        <lost>Everyone who had bought the new money decided to sell it on the exact same afternoon. By evening, the busted computer it was stored on was worth more for scrap.</lost>
+        <lost>Everyone who had bought the new money decided to sell it on the exact same afternoon. By evening, the computer it was stored on was worth more as scrap.</lost>
         <ride>Word's out now, and everybody wants a piece of it. Even my mother wrote to ask how to buy in, and she can't stand that porcupine.</ride>
       </li>
       <li>
@@ -184,7 +184,7 @@
         <ride>There were still other prisoners locked in those cages, with families back home who'd pay everything they own to see them again. Someone has to go back for them, even with the whole camp on edge.</ride>
       </li>
       <li>
-        <returned>Eleven people walked back to their families tonight. The youngest was six years old. The raiders aren't far behind us, so bar your gates.</returned>
+        <returned>Eleven people are back with their families. The youngest is six years old. The raiders aren't far behind us, so bar your gates.</returned>
         <afterRepaid>Raid</afterRepaid>
         <lost>All eleven prisoners made it out through the woods. {PAWN_nameDef} and {PAWN_possessive} brother stayed behind at the gate to hold off the raiders, and nobody has heard from either of them since.</lost>
         <afterLost>Raid</afterLost>

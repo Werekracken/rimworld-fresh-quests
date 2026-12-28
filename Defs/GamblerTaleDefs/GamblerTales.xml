@@ -37,7 +37,7 @@
     <middle>I had the whole sum together once, last year. I was halfway down the road to pay them off when I stopped at a campfire game just to double it, so there'd be something left over for me at the end.</middle>
     <last>I promised everyone at home that I'd quit for good, and I mean it. I will quit, right after this. There's just no sense in walking away while you're still behind.</last>
     <cleanedOut>{PAWN_nameDef} stares at the coin in {PAWN_possessive} palm, jaw tight. "It has to turn around eventually. I'm due." Then {PAWN_nameDef} glances nervously toward the caravan trader. "You don't need to mention this to anyone."</cleanedOut>
-    <won>"There! I knew it was due!" {PAWN_nameDef} doesn't say a word about the debt, though {PAWN_pronoun} looks quite excited as {PAWN_pronoun} counts it. "Be a waste to stop on a streak like this," {PAWN_pronoun} adds, already looking around for somebody else to play.</won>
+    <won>"There! I knew it was due!" {PAWN_nameDef} doesn't say a word about the debt, though {PAWN_pronoun} looks quite excited. "Be a waste to stop on a streak like this," {PAWN_pronoun} adds, already looking around for somebody else to play.</won>
     <stopped>"One more? Just a small one, to even things out." Nobody answers, and after a moment {PAWN_nameDef} clears {PAWN_possessive} throat and asks again.</stopped>
     <refused>"No, you're right. Smarter not to, honestly." {PAWN_nameDef} slips the coin into {PAWN_possessive} pocket, stands there for three seconds, and takes it right back out again.</refused>
   </FreshQuests.Gambler.GamblerTaleDef>
@@ -49,7 +49,7 @@
     <opening>I've spent eight years walking beside other people's pack animals. All I want is a patch of dirt with walls around it and a family inside. On a guard's wages, that's another ten years of dust.</opening>
     <middle>I've picked out the ground, two valleys over from the trade road. There's a bend of river on one side and a sheer cliff on the other, so anyone coming at you only has one narrow approach to try.</middle>
     <last>If I wait too long, somebody else is going to stake that bend before I get there. Oh, they might still try to take it after I've built on it, too, but that's true of anywhere on this world.</last>
-    <cleanedOut>"Ten more years on the road, then." {PAWN_nameDef} looks around at what you've building here. "Look after it."</cleanedOut>
+    <cleanedOut>"Ten more years on the road, then." {PAWN_nameDef} looks around at what you're building here. "Look after it."</cleanedOut>
     <won>{PAWN_nameDef} works out what a guard's share of the take comes to, and a slow, genuine smile breaks through. "That's the first room paid for, timber and all. There's someone waiting back home who'll be glad to hear it. We'd like children, once there's a solid door to shut behind them."</won>
     <stopped>"Good. Take it and put it straight into your defenses." {PAWN_nameDef} pockets the coin with a nod. "That's what I'd do."</stopped>
     <refused>{PAWN_nameDef} looks around at your settlement and nods slowly. "No, I can't blame you. I wouldn't risk it either, if it were mine."</refused>
@@ -79,14 +79,14 @@
     <cleanedOut>{PAWN_nameDef} takes out a small, worn notebook, writes one line, and underlines it. "So it does run out. Good to know. I'll keep my head down for a while."</cleanedOut>
     <won>{PAWN_nameDef} takes out a small, worn notebook, and adds a line to the list. "Another one," {PAWN_pronoun} says, like somebody reading out a bill.</won>
     <stopped>{PAWN_nameDef} says, "Losing a little doesn't prove much. I'd have needed the big one to be sure."</stopped>
-    <refused>"Sensible. You can't tell how much luck you've got left until it runs out", {PAWN_nameDef} says.</refused>
+    <refused>"Sensible. You can't tell how much luck you've got left until it runs out," {PAWN_nameDef} says.</refused>
   </FreshQuests.Gambler.GamblerTaleDef>
 
   <FreshQuests.Gambler.GamblerTaleDef>
     <defName>FQ_GamblerTaleProfessional</defName>
     <label>the professional</label>
     <rumor>{PAWN_nameDef} draws a guard's pay from the caravan, but makes a much better living off the settlements it visits.</rumor>
-    <opening>Guarding the wagons is just how I get from one town to the next; this coin is how I eat. Once you've cleaned out everyone with an itch to play in one settlement, it's time to pack up and find another.</opening>
+    <opening>Guarding a caravan is just how I get from one town to the next; this coin is how I eat. Once you've cleaned out everyone with an itch to play in one settlement, it's time to pack up and find another.</opening>
     <middle>People always ask if the coin is weighted or shaved. It isn't. I don't need it to be. Most people simply don't know when to walk away from a bet, and I do.</middle>
     <last>The trader gets a cut of the pot for letting me use caravan stock, and I never put up more than I can afford to lose. That's not much of a secret, honestly, but hardly anyone ever sticks to that rule.</last>
     <cleanedOut>"It happens. I budget for it." {PAWN_nameDef} shakes your hand briskly, not a trace of hard feelings in it. "Just don't let one good night convince you that you're good at this."</cleanedOut>

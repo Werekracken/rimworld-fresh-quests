@@ -19,11 +19,11 @@
     <reason>has a rival at home who got a sculpture for holding the gate against raiders, and means to have a better one</reason>
     <arrival>{PAWN_nameDef} has asked twice how tall the finished sculpture will be, and whether your artists know how to carve a proper jawline.</arrival>
     <confessions>
-      <li>There were two of us holding the gate the night the raiders came through the fog. We stood shoulder to shoulder for three hours until the rest of the town woke up. One of us got a sculpture in the middle of the square. The other one got a pat on the back.</li>
+      <li>There were two of us holding the gate the night the raiders came through the fog. We stood shoulder to shoulder for three hours, until they gave up and ran. One of us got a sculpture in the middle of the square. The other one got a pat on the back.</li>
       <li>My rival took two glancing hits at that gate, and people still bring it up in the mess hall like it won the fight. I wasn't touched once, because I actually knew how to use cover. You'd think coming home in one piece would count for more than bleeding on the cobblestones.</li>
     </confessions>
     <topic>who really held the gate</topic>
-    <refused>"If I set that down next to the other one, I'll have lost twice. Leave it here, or melt it down, or whatever you do with mistakes."</refused>
+    <refused>"If I set that down next to the other one, I'll have lost twice. Leave it here, or break it up, or whatever you do with mistakes."</refused>
     <disappointed>"I'll have it put up somewhere high, in bad light. That way people will know I have one, and won't be able to look at it too closely."</disappointed>
     <pleased>"Now that is better than the other one. Better posture, better finish, everything. You haven't seen the other one, of course, but you can take my word for it."</pleased>
     <delighted>{PAWN_nameDef} walks right up to it, and slowly stands up a little straighter. "I was going to bolt it down right across from the other one, just to watch people compare them. Looking at this, that seems petty now. Maybe I'll put it in my own quarters instead."</delighted>
@@ -43,8 +43,8 @@
     <refused>"They'd have pulled that one down sooner, and I wouldn't have blamed them."</refused>
     <disappointed>"Well, at least nobody will go to the trouble of hitching muffalo to it."</disappointed>
     <pleased>"Yes, there it is. That's how I looked when people still listened to me."</pleased>
-    <delighted>{PAWN_nameDef} looks at it for a long time without speaking. "I look so sure of myself," {PAWN_pronoun} says at last, almost to {PAWN_objective}self. It's a while before {PAWN_pronoun} adds, quieter, "I wasn't always right, you know. About the rations. I just couldn't let them see me hesitate."</delighted>
-    <emptyHanded>Back in the settlement square, there is still nothing left of the sculpture but a cracked stone base.</emptyHanded>
+    <delighted>{PAWN_nameDef} looks at it for a long time without speaking. "I look so sure of myself," {PAWN_pronoun} says at last, almost to {PAWN_objective}self. It's a while before {PAWN_pronoun} adds, quieter, "I wasn't always right, you know. I just couldn't let them see me hesitate."</delighted>
+    <emptyHanded>Back in the settlement square, there is still nothing left of the old sculpture but a cracked stone base.</emptyHanded>
   </FreshQuests.Sculpture.SculptureStoryDef>
 
   <FreshQuests.Sculpture.SculptureStoryDef>
@@ -106,7 +106,7 @@
     <arrival>{PAWN_nameDef} kept glancing up at the eaves and fence posts on the way in, as if checking who was watching.</arrival>
     <confessions>
       <li>I threw one rock at a crow last spring to chase it off the rice seedlings. Just one, and I didn't even hit it. Turns out crows remember faces, and they tell their friends. They leave everybody else in the settlement completely alone, and they wait on the roof for me to step outside.</li>
-      <li>All the neighbors think it's hilarious. Easy for them to laugh when they can walk to the fields in daylight. I've been doing all my planting at midnight for a solid year now, and last week I realized I'd sown half a row of healroot upside down because I couldn't see my own hands.</li>
+      <li>All the neighbors think it's hilarious. Easy for them to laugh when they can walk to the fields in daylight. I've been doing all my planting at midnight for a solid year now, and last week I realized I'd planted half a row of healroot upside down because I couldn't see my own hands.</li>
     </confessions>
     <topic>some crows with long memories</topic>
     <refused>"They're crows, not moles. They're not going to fall for that."</refused>

@@ -42,7 +42,7 @@
     <nights>
       <li>A white ship landed just outside the perimeter without a sound, not even bending the grass. Its hatch stood open, spilling warm yellow light across the dirt. Inside were rows of cushioned seats, each with a brass nameplate, and nobody in the colony was missing one.</li>
       <li>They went up the ramp together to have a look. Every seat was already taken by people they'd lost or left behind over the years, sitting quietly to keep the cushions warm. Nobody looked angry or surprised to see them. Someone's grandmother tucked her knitting away and asked what had taken them so long.</li>
-      <li>The engines began to hum, low enough to feel in their teeth. They looked at each other, then back out the viewport at the colony, where somebody had left a single lamp burning by the door. One by one, they stood up and walked back down the ramp. Nobody aboard seemed surprised, and the grandmother had already packed them a lunch for the walk.</li>
+      <li>The engines began to hum, low enough to feel in their teeth. They looked at each other, then back out the viewport at the colony, where somebody had left a single lamp burning by the door. One by one, they turned around and walked back down the ramp. Nobody aboard seemed surprised, and the grandmother had already packed them a lunch for the walk.</li>
     </nights>
     <finished>{PAWN_nameDef} is unusually quiet this morning. Most colonies stay on the ship, apparently.</finished>
     <unfinished>But they haven't made up their minds yet! And there's a lunch packed, and everything.</unfinished>
@@ -136,7 +136,7 @@
     <defName>FQ_SleepDreamQuiet</defName>
     <label>quiet days</label>
     <nights>
-      <li>It was an ordinary day, and nothing happened. The weather stayed mild, nobody caught a chill, and no raiders appeared on the edge of the map. They sat up late by the fire, just to be sure.</li>
+      <li>It was an ordinary day, and nothing happened. The weather stayed mild, nobody caught a chill, and no raiders appeared on the horizon. They sat up late by the fire, just to be sure.</li>
       <li>It was another day, and nothing happened again. They washed the clothes, oiled a hinge, and fixed a door that had been sticking since spring. Somebody walked the perimeter, and everything was fine. After dinner, somebody went out and walked the perimeter again.</li>
       <li>It was the quietest day yet. The stew was good, the roofs didn't leak, and everybody got along without a single sharp word. By evening, nobody could stand it anymore. So someone quietly set fire to a wall. It reached the rafters before they could stop it, so they formed a bucket line, put it out together, and slept better than they had in weeks.</li>
     </nights>
