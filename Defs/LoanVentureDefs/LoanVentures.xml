@@ -85,7 +85,7 @@
       </li>
       <li>
         <returned>He took the championship by a nose! He also ate the trophy, so you'll have to take my word for it. He'd been too nervous for breakfast.</returned>
-        <lost>The muffalo was leading the championship by twenty paces. Then he spotted the crowd waving flags, panicked, spun around, and ran all the way home. {PAWN_nameDef} blames the flags, and says that he'd have won without them.</lost>
+        <lost>The muffalo was leading the championship by twenty paces. Then he spotted the crowd waving flags, panicked, spun around, and ran all the way home. {PAWN_nameDef} says that he was only homesick.</lost>
         <ride>There's one last exhibition race, against an actual thrumbo. Everybody swears it can't be done, so the odds are glorious. I told him that he didn't have to. He ate the entry form, and I'm taking that as a yes.</ride>
       </li>
       <li>
@@ -104,12 +104,12 @@
     <defName>FQ_LoanVentureBrewery</defName>
     <label>brewery</label>
     <purpose>open a brewery</purpose>
-    <pitch>My grandmother's dark beer had grown men weeping into their mugs. She never wrote the recipe down, because she said that anybody worth telling would remember it. I remember nearly all of it. All I'm missing is a brewery.</pitch>
-    <trouble>The first batch exploded. Grandmother's never did that until the third week, so I'm ahead of her. But it took half my barrels with it, and I can't make the next batch without them.</trouble>
+    <pitch>My grandmother brewed a dark beer so good it had grown men weeping into their mugs. She never wrote the recipe down, because she said that anybody worth telling would remember it. I remember nearly all of it. All I'm missing is a brewery.</pitch>
+    <trouble>The very first batch blew the bungs out and exploded. That's actually a good sign, since it means the yeast has spirit, but it took half my barrels with it.</trouble>
     <stages>
       <li>
         <returned>People wept! One of them had to lie down. Grandmother always said that if they're still standing, you've sold them water. They ordered casks for the trip home.</returned>
-        <lost>The beer had even more spirit than the recipe called for, and it took the roof off the brewery. Folks miles downwind said that it smelled like hops. {PAWN_nameDef} wanted to know if they'd liked it.</lost>
+        <lost>The beer had even more spirit than the recipe called for, and it took the roof off the brewery. Folks miles downwind said that it smelled like hops.</lost>
         <ride>There's a market town down the river that wants thirty barrels for their harvest festival. They asked if it was safe. I said that it was my grandmother's recipe, and they seemed happy with that.</ride>
       </li>
       <li>
@@ -118,7 +118,7 @@
         <ride>Now three neighboring towns want festivals of their own, so I'd need a second brewery. Grandmother always said that one was plenty to keep an eye on, but she never had orders like these.</ride>
       </li>
       <li>
-        <returned>Both breweries are steaming day and night, and not a single barrel has exploded in weeks. Grandmother's used to go off all the time, so I've been over the recipe twice to see what I'm missing.</returned>
+        <returned>Both breweries are steaming day and night, the silver's pouring in, and not a single barrel has exploded in weeks.</returned>
         <lost>The second brewery was built right up against the first, to save on timber. When one boiler finally blew, it took the other one with it. {PAWN_nameDef} is calling it the best batch yet.</lost>
       </li>
     </stages>
