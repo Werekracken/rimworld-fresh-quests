@@ -26,7 +26,7 @@
     <refused>"If I set that down next to the other one, I'll have lost twice. Leave it here, or melt it down, or whatever you do with mistakes."</refused>
     <disappointed>"I'll have it put up somewhere high, in bad light. That way people will know I have one, and won't be able to look at it too closely."</disappointed>
     <pleased>"Now that is better than the other one. Better posture, better finish, everything. You haven't seen the other one, of course, but you can take my word for it."</pleased>
-    <delighted>{PAWN_nameDef} looks at it for a long time, and slowly stands up a little straighter. "I was going to bolt it down right across from the other one, just to watch people compare them. Looking at this, that seems petty now. Maybe I'll put it in my own quarters instead."</delighted>
+    <delighted>{PAWN_nameDef} walks right up to it, and slowly stands up a little straighter. "I was going to bolt it down right across from the other one, just to watch people compare them. Looking at this, that seems petty now. Maybe I'll put it in my own quarters instead."</delighted>
     <emptyHanded>There will still be only one sculpture in the middle of the settlement, and {PAWN_nameDef} will have to walk past it every morning.</emptyHanded>
   </FreshQuests.Sculpture.SculptureStoryDef>
 
@@ -77,7 +77,7 @@
     <refused>"They left me in a cell for two months and divided up my things, and they still treated me better than that."</refused>
     <disappointed>"It doesn't have to be flattering. It just has to be heavy enough that nobody can move it, and right in everybody's way."</disappointed>
     <pleased>"Good. That's going straight beside the grave, right along the path to the well where nobody can pretend they haven't seen it."</pleased>
-    <delighted>{PAWN_nameDef} looks at it for a long time, and something in {PAWN_possessive} shoulders finally eases. "I was going to set this right beside the grave to spite them. Looking at it now, I think I'll have the grave filled in instead, and put this by my own front door."</delighted>
+    <delighted>{PAWN_nameDef} rests a hand on it, and something in {PAWN_possessive} shoulders finally eases. "I was going to set this right beside the grave to spite them. Looking at it now, I think I'll have the grave filled in instead, and put this by my own front door."</delighted>
     <emptyHanded>The empty grave will still be the only thing at home with {PAWN_possessive} name on it.</emptyHanded>
   </FreshQuests.Sculpture.SculptureStoryDef>
 
@@ -94,7 +94,7 @@
     <refused>"I already have one that looks like a boomrat's backside. I didn't come here for a second."</refused>
     <disappointed>"It's better than the one back home, I'll give you that. Though I want you to know how very little that means."</disappointed>
     <pleased>"Everything is actually where it's supposed to be. Both ears, proper nose, no strange lumps. You have no idea how much that means to me."</pleased>
-    <delighted>{PAWN_nameDef} looks at it for a long time, and lets out a quiet laugh. "You know, I'd walked past that other thing so many times I was starting to wonder if it had my face right after all."</delighted>
+    <delighted>{PAWN_nameDef} touches the sculpture's nose, and then {PAWN_possessive} own, and lets out a quiet laugh. "You know, I'd walked past that other thing so many times I was starting to wonder if it had my face right after all."</delighted>
     <emptyHanded>The other sculpture will be waiting in the yard to welcome {PAWN_objective} back.</emptyHanded>
   </FreshQuests.Sculpture.SculptureStoryDef>
 
@@ -112,7 +112,7 @@
     <refused>"They're crows, not moles. They're not going to fall for that."</refused>
     <disappointed>"From twenty paces up on a fence post, maybe, if there's also a sandstorm. It'll have to do."</disappointed>
     <pleased>"That should do the trick. Honestly, from across a field, that would fool me."</pleased>
-    <delighted>{PAWN_nameDef} looks at it for a long time, clearly impressed. "Seems a real shame to leave work this good out in the rain for birds to peck at. Maybe I'll just buy a wide-brimmed hat for the fields, and keep this indoors."</delighted>
+    <delighted>{PAWN_nameDef} waves a hand in front of its face, and seems surprised when it doesn't blink. "Seems a real shame to leave work this good out in the rain for birds to peck at. Maybe I'll just buy a wide-brimmed hat for the fields, and keep this indoors."</delighted>
     <emptyHanded>It looks like it will be another year of planting by moonlight.</emptyHanded>
   </FreshQuests.Sculpture.SculptureStoryDef>
 
