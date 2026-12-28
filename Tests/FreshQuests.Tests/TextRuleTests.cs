@@ -14,10 +14,10 @@ namespace FreshQuests.Tests
     /// </summary>
     public class TextRuleTests
     {
-        /// <summary>Rules we use from the game's own art descriptions.</summary>
+        /// <summary>Rules I use from the game's own art descriptions.</summary>
         internal static readonly string[] FromTheGame = { "style_clause" };
 
-        /// <summary>Where the game starts, for the kinds of text that our code doesn't ask for by name.</summary>
+        /// <summary>Where the game starts, for the kinds of text that my code doesn't ask for by name.</summary>
         private static readonly string[] GameRoots = { "questName", "questDescription", "r_logentry" };
 
         /// <summary>The people in a log entry, whose names and so on the game fills in.</summary>

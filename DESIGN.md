@@ -39,7 +39,7 @@ Nothing in a quest should pull an engrossed player out of the world they're play
 
 ### Compatibility
 
-- **Work with RimWorld's own design.** Reuse its systems, rules, and look wherever possible. For example, attacking a quest giver has the game's normal consequences, with no special rules of ours.
+- **Work with RimWorld's own design.** Reuse its systems, rules, and look wherever possible. For example, attacking a quest giver has the game's normal consequences, with no special rules of mine.
 - **Expansions are optional where possible.** A quest can require an expansion or another mod if the idea needs it.
 - **Support other popular mods where applicable.** Players use a lot of mods together, so quests should work alongside them, and make use of what they add where it fits. Using the game's own systems helps, because other mods' changes then carry over.
 
@@ -48,12 +48,12 @@ Nothing in a quest should pull an engrossed player out of the world they're play
 A mod full of quests shouldn't overwhelm players, on top of the game's own quests and those from other mods. These rules apply to every quest, and `SpacingRules.cs` has the numbers.
 
 1. **Use the game's random quest pool by default.** The storyteller decides when a quest comes, and then draws one from the pool, which other mods share. So more quests in the pool means more variety, not more quests. A quest only starts another way if its story needs it, such as the gambler, who comes with a caravan.
-2. **One of ours at a time, and at least 10 days after the last one ended.** An offer that's waiting for an answer counts. If one from the pool can't run, the game draws another quest instead, so the player doesn't miss out.
+2. **One of my quests at a time, and at least 10 days after the last one ended.** An offer that's waiting for an answer counts. If one from the pool can't run, the game draws another quest instead, so the player doesn't miss out.
 3. **A quest from outside the pool waits until 3 days after any new quest**, including the game's and other mods'. That's the usual gap that most storytellers leave between random quests.
-4. **Ours can weigh at most 4 in the pool, all together.** The game's own quests weigh about 7 without expansions, so ours would soon crowd them out if each weighed 1. When we reach the limit, each one has to weigh less.
+4. **My quests can weigh at most 4 in the pool, all together.** The game's own quests weigh about 7 without expansions, so mine would soon crowd them out if each weighed 1. When I reach the limit, each one has to weigh less.
 
-- **We don't change the storyteller or other mods' quests.** Players chose those. It means that another quest can still arrive just after one of ours.
-- **There's no setting for how often quests come.** We are not going to get into the business of modding mods.
+- **I don't change the storyteller or other mods' quests.** Players chose those. It means that another quest can still arrive just after one of mine.
+- **There's no setting for how often quests come.** I'm not going to get into the business of modding mods.
 - **The tests check rules 2 to 4**, including that every quest asks for room before it starts. Debug actions ignore the spacing.
 
 ## Built quests
@@ -96,6 +96,8 @@ A guard with a trader caravan offers to bet on a coin flip: something the colony
 | The stake | They were a slave, and their owner bet them on a flip | Nobody told them there was a game | They earned their freedom, and were given the coin | This time, they agreed to it | They remember how quick it is |
 | The shell | A mortar shell landed by their bed, and didn't go off | They wonder if that used up their luck | Small bets can't tell them | There's a limit, so they'll be careful | There's some left, which worries them |
 | The professional | Guarding is only how they travel | The coin is fair, but most people don't know when to stop | They only bet what they can afford to lose | They planned for it | They won't tell you not to try to win it back |
+
+**Ideas for later:** the gambler returns a year later, rich or broke depending on who won. It's a second chapter of their tale, not a quest of its own.
 
 ### The sculpture
 
@@ -197,7 +199,7 @@ Each loan has at most one complication: the buyer, a claimant, the second loan, 
 
 ### The sleep study
 
-A researcher stays for three nights to write down what the colonists mumble in their sleep, and pays for each one studied. The dreams can also reveal hidden traits, which are permanent, and can be good or bad. The question is whether the silver is worth finding out, and when to stop.
+A researcher stays for three nights to write down what the colonists mumble in their sleep, and pays for each one studied. The dreams can also reveal hidden traits, which are permanent, and can be good or bad. The question is whether to risk bad traits in the hope of good ones, and when to stop.
 
 Everyone they study also shares one dream, which goes on from night to night.
 
@@ -243,44 +245,109 @@ Everyone they study also shares one dream, which goes on from night to night.
 
 None of these need the player to travel. Quest givers come to the colony, or something on the colony's map starts the quest. Later quests don't have to share that.
 
-### Gambles
+### What to look for in a new idea
 
-- **The blind auction.** A broker sells three covered crates, one at a time. The player gets a vague clue for each, and only enough time to bid or pass.
-- **The investment.** An inventor asks for materials, and returns exactly a year later with a great device, a flawed one, or an apology.
-- **The hungry artifact.** An odd artifact (a building, in RimWorld terms) asks for offerings. Each one brings a bigger blessing, but the requests get costlier, and stopping has a price. The player decides when to walk away.
+Building the first four quests showed what the next ones need, on top of the principles:
 
-### Race the clock
+- **A question of its own.** The first four all turn on when to stop, or whether to wait. More of that would feel the same, however different the story is.
+- **A different shape.** The sculpture and the sleep study both have a guest who stays for a few days and pays. A third shouldn't come soon.
+- **Feedback.** The player should be able to see how their choices are turning out, and why.
+- **No long waits.** Only one of my quests runs at a time, so a long one keeps the others away.
+- **Little or no new art.** The game's own has been enough so far.
 
-These two are close to each other. Merge them, or make them clearly different. Both are built around hacking, so they may not suit a low-tech colony.
+| Quest | The question it asks |
+|---|---|
+| The gambler | Do I bet again? |
+| The sculpture | Is this one good enough? |
+| The loan | Can I leave it alone? |
+| The sleep study | Do I risk bad traits in the hope of good ones? |
+| The foster beast | What do I want to come out of there? |
+| Neutral ground | How do I keep both sides happy? |
 
-- **Firewalled mystery box.** There's a small chance to find one for sale from a trader. Starting to hack it begins a countdown of a couple of days. Finish in time and the colony gets the loot. Fail, and the box catches fire with the loot in it. The hacking needed should be challenging for the colony, and is calculated when the countdown starts. The loot is always randomized, but worth much more than the player paid, so the pawns' time and the drama are worth it.
-- **Sealed cargo pod.** Can be placed during map generation. Hacking it open starts a timer. Several things might be in the pod. Each has a bad effect if the timer runs out first, and a good effect or reward if the hacking finishes in time.
+### The foster beast
 
-### Careful nurturing
+Someone leaves an ancient cryptosleep casket that's slowly failing. There's a large animal inside, but nobody knows what kind. In a few days it will come out fully grown, and tame, wild, or maddened. The player can care for it, prepare to fight it, or do some of each.
 
-These overlap as well, so consider releasing them apart.
-
-- **Foster beast.** Someone leaves a strange egg, with care instructions that are partly wrong. The player watches how it reacts to temperature and care. Cared for well, it hatches tame. Cared for poorly, it hatches maddened. Otherwise, it hatches wild.
-- **The seed vault.** A botanist leaves one unknown seed that needs careful growing. It could yield a rare crop, a medicine, or something that bites. It probably needs a custom plant that hides what it is until it matures.
-
-### Graded work
-
-- **Neutral ground.** Two groups with bad blood between them need somewhere neutral for an event, such as a wedding, a funeral, or signing a truce. The player runs it: the room, the food, the seating, and whether weapons stay at the door. Some choices please one side more than the other, and how well it goes decides the reward. Biotech already has sanguophages who meet at the colony, but the player only provides the place, and might have to defend it. Here, hosting has to be the challenge. If it goes badly, that should come from how it was hosted, not from a raid.
-
-### Styles worth adding
-
-Suggestions to balance the mix. None are decided yet.
-
-| Style | Example | Likely effort |
+| What the player wants | What they do | What they hope for |
 |---|---|---|
-| Restraint | A monk pays if nobody in the colony kills anything for 10 days | Low |
-| More graded work | A noble commissions a coat or a feast | Low |
-| Dilemma | Two visitors claim the same child, animal, or heirloom, and the player decides | Low to medium |
-| Contest | A traveling champion challenges the colony's best shooter, cook, or drinker | Medium |
-| Deduction | One of four guests is a thief, and the player has clues and one accusation | High |
-| Callback | The gambler returns a year later, rich or broke depending on who won | Low to medium |
+| A rare animal | Care for it, and keep someone it knows beside it when it opens | It comes out tame, and might bond with its caretaker |
+| A challenging hunt | Leave it alone, and prepare a place to fight it | It comes out maddened, but on the colony's terms. They get the meat, the leather, and perhaps tusks |
+| To see what happens | Some of each | Anything. A wild one can be hunted, tamed, or left to wander off |
 
-A suggested first release is about eight quests: three gambles, two graded work, and one each of restraint, dilemma, and nurturing.
+**Care and safety pull against each other**, so the player can't have all of both:
+
+| What makes it tamer | What it costs in safety |
+|---|---|
+| Someone it knows is beside it when it opens | They're the first one it reaches if it's maddened |
+| It's sheltered, and at the right temperature | It's probably inside the base |
+| It's quiet, with nobody armed nearby | The shooters are too far away to help at first |
+
+**Why it's like this:**
+
+- **It began as a strange egg.** The game's eggs hatch babies, and a maddened baby isn't frightening. A casket explains why nobody knows what's inside, and why it's fully grown.
+- **A casket suits any technology.** Tribes already find ancient ones in the game. Nobody has to understand it, including whoever leaves it, so looking after it can't need electricity, hacking, or research.
+- **The player knows which day it opens, and can't open it early in safety.** Otherwise it would be one more quest about when to stop. Breaking it open brings the beast out maddened. The time to say no is at the offer.
+- **It has to react to the player**, or it would be the loan's case again. Clues build up about how heavy it is, what it eats, what it sounds like, and what calms it.
+- **Learning the signs doesn't spoil it.** The animal and what it needs are different each time, and knowing what it needs isn't the same as being able to provide it.
+- **The player has a rough idea of the odds, but is never certain.** Even the best care leaves a small chance that it's maddened.
+- **Neglect almost guarantees a maddened beast**, so that hunters get what they came for. There's no bounty, because the fight and the carcass are the reward.
+- **The caretaker's Animals skill matters, but less than the care does.** The game uses it for taming, so players will expect it to help. Skilled caretakers do more good, and learn more from the clues, which helps hunters too. A patient novice should still beat an expert who rarely visits, or colonies without a handler would be shut out.
+- **The best person to stand beside it is the one the colony can least afford to lose.**
+- **Keeping it tame is up to the player**, by the game's own rules. The offer should hint that it's a big responsibility.
+
+**Still to decide:**
+
+- Who leaves a casket like this, why with this colony, and the other stories it can tell.
+- How to choose a beast that's dangerous enough for a colony that's had days to prepare, but doesn't wipe out a small one. It could come out groggy, as people do from cryptosleep.
+- How to stop one plan from always being the best, such as walling it in with one brave colonist. Different needs might be enough: one beast wants open sky, and another can't stand to be shut in.
+- Whether the game's caskets can hold an animal, and how their art looks when it's big enough for an elephant.
+
+### Neutral ground
+
+Two groups with bad blood between them need somewhere neutral to meet for an evening, such as for a truce or a funeral. The player hosts it, and has to keep both sides happy.
+
+It turns the game's peace talks around. There, the player sends their best talker away, and one roll settles it. Here, both sides come to the colony, and the player's preparation settles it. Biotech's sanguophages also meet at the colony, but the player only provides the place, and might have to defend it.
+
+1. **The requests.** Each side sends someone ahead. Some of what they ask for is easy, and some of it conflicts. For example, one side wants weapons left outside, and the other won't come unarmed.
+2. **The preparation.** The player has a few days to get the room, the food, and the seating ready.
+3. **The evening.** Problems come up that depend on what was prepared, and the player sends colonists to smooth them over.
+4. **The result.** How well it went, for both sides, decides the reward.
+
+**Why it's like this:**
+
+- **The conflicting requests are the heart of it.** Without them, it's a checklist. About three is enough.
+- **Hosting is the challenge.** If it goes badly, that should come from how it was hosted, not from a raid.
+- **The player can see how both sides feel all evening**, and why.
+- **The game already measures rooms and meals**, so the quest can use its rules for what's impressive.
+- **It isn't a wedding**, because the loan already has one that ends a feud.
+
+**Still to decide:**
+
+- Who the two sides are. Two families from the same real faction would let the evening affect goodwill, without turning factions against each other.
+- What the conflicting requests are, and enough of them to keep it replayable.
+- What each side's story is.
+
+### Ideas that need more thought
+
+- **The contest.** A traveling champion challenges the colony's best shooter or drinker. As it is, the player only has to send their best colonist. It needs a real choice, such as whether to beat a champion who has a lot to lose.
+- **The thief.** One of several guests is a thief, and the player has clues and one accusation. Nothing else plays like it, but it's a lot of work. The clues have to be different each time, and reloading would let the player accuse someone else.
+
+A suggested first release is six quests: the four that are built, the foster beast, and neutral ground.
+
+## Quests I don't plan to build
+
+These are here so that I remember why. An idea can come back if something solves its problem.
+
+| Idea | What it was | Why not |
+|---|---|---|
+| The dilemma | Two visitors claim the same thing, and the player decides who gets it | There's no right answer, and no way to know if you chose well, so it's hard to make it fun. It would also depend on studying the stories |
+| Restraint | A monk pays if nobody in the colony kills anything for 10 days | The game is built around killing, so a raid or an unlucky shot could decide it instead of the player |
+| The blind auction | A broker sells three covered crates, with a vague clue for each | It's the loan's sealed case three times, with less of a story |
+| The investment | An inventor takes materials, and returns a year later with a great device, a flawed one, or an apology | It's a slower loan with no choices along the way, and it would keep my other quests away for a year |
+| The hungry artifact | An artifact asks for costlier and costlier offerings, for bigger blessings | It's one more quest about when to stop, with no person in it, and it probably needs its own art |
+| The firewalled mystery box, and the sealed cargo pod | Hack something open before the time runs out, or lose what's inside | They don't suit a low-tech colony. The player mostly waits once it starts, and matching the difficulty to the colony makes a good hacker pointless. Ideology and Odyssey already have hacking |
+| The seed vault | A botanist leaves an unknown seed that needs careful growing | It's a slower foster beast, and needs a custom plant |
+| A noble's commission | A noble orders a coat or a feast, and pays by its quality | The coat is the sculpture again, and the feast is part of neutral ground |
 
 ## Story chains
 
@@ -291,6 +358,7 @@ A side story told over several quests, about five to start with. None are planne
 - **Each step says what to do next**, and plays differently from the ones before it.
 - **Each step is worth doing by itself**, so stopping early doesn't feel like a loss.
 - **The final reward is impressive.** For example, a masterwork, legendary, or unique weapon, or a technology that's still far out of the colony's reach. A colony that already has everything needs a different one.
+- **It needs its own spacing.** With 10 days between my quests, five steps would take at least 40 days, and keep my other quests away.
 
 ## What RimWorld already does
 

@@ -21,7 +21,7 @@ namespace FreshQuests.Tests
     [Trait("Category", "Integration")]
     public class GameIntegrationTests
     {
-        /// <summary>The parts of our defs that name the game's defs, by themselves or in a list.</summary>
+        /// <summary>The parts of my defs that name the game's defs, by themselves or in a list.</summary>
         private static readonly HashSet<string> NamesADef = new HashSet<string>
         {
             "categories", "disallowedThingDefs", "effectWorking", "initiatorXpGainSkill", "minifiedDef", "recipeUsers", "soundWorking",

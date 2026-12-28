@@ -47,7 +47,7 @@ After changing code or XML, build, and then restart RimWorld, which only loads m
 
 - [ ] **Save and load** partway through, during a visit if there is one. It carries on as before.
 - [ ] **No red errors** in the log, with other mods, and with every expansion turned off.
-- [ ] **Spacing:** over a year at high speed, without debug actions, no two of our quests are active together.
+- [ ] **Spacing:** over a year at high speed, without debug actions, no two of my quests are active together.
 
 ### The gambler
 
