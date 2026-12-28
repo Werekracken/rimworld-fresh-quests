@@ -112,7 +112,7 @@
     <refused>"They're crows, not moles. They're not going to fall for that."</refused>
     <disappointed>"From twenty paces up on a fence post, maybe, if there's also a sandstorm. It'll have to do."</disappointed>
     <pleased>"That should do the trick. Honestly, from across a field, that would fool me."</pleased>
-    <delighted>{PAWN_nameDef} waves a hand in front of its face, and seems surprised when it doesn't blink. "Seems a real shame to leave work this good out in the rain for birds to peck at. Maybe I'll just buy a wide-brimmed hat for the fields, and keep this indoors."</delighted>
+    <delighted>{PAWN_nameDef} backs away to see it from a distance, and then comes back for a closer look. "Seems a real shame to leave work this good out in the rain for birds to peck at. Maybe I'll just buy a wide-brimmed hat for the fields, and keep this indoors."</delighted>
     <emptyHanded>It looks like it will be another year of planting by moonlight.</emptyHanded>
   </FreshQuests.Sculpture.SculptureStoryDef>
 

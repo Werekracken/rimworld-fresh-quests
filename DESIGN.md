@@ -95,7 +95,7 @@ A guard with a trader caravan offers to bet on a coin flip: something the colony
 | The debt | They owe dangerous people, and one good day would clear it | They had enough once, and tried to double it | They'll stop after this one | It has to turn around, and please don't tell the trader | They forget about the debt, and look for another game |
 | The land | They want to settle down and start a family | They've picked a place that's easy to defend | Somebody else might take it first | Ten more years of work | They can afford the first room, and somebody at home will be glad |
 | The stake | They were a slave, and their owner bet them on a flip | Nobody told them there was a game | They earned their freedom, and were given the coin | This time, they agreed to it | They remember how quick it is |
-| The shell | A mortar shell landed by their bed, and didn't go off, so they've counted their lucky breaks ever since | They're up to eleven, and think they're running up a debt | Small bets don't count | There's a limit, which is a relief | Another one for the list, like a bill |
+| The shell | A mortar shell landed by their bed, and didn't go off, so they've counted their lucky breaks ever since | They're up to eleven, and think they're running up a debt | Small bets don't count | There's a limit, so they'll be careful | Another one for the list, like a bill |
 | The professional | Guarding is only how they travel | The coin is fair, but most people don't know when to stop | They only bet what they can afford to lose | They planned for it | They won't tell you not to try to win it back |
 
 **Ideas for later:** the gambler returns a year later, rich or broke depending on who won.

@@ -74,12 +74,12 @@
     <minTechLevel>Industrial</minTechLevel>
     <rumor>{PAWN_nameDef} walked away from something that should have been fatal, and has kept count of every lucky break since.</rumor>
     <opening>A mortar shell came through my roof, landed by my bed, and didn't go off. That's one. I climbed over it in the dark and didn't kick it. That's two. I've been writing them down ever since.</opening>
-    <middle>I'm up to eleven, if you count the infection, and I do. Everybody tells me how lucky I am, as if that were good news. Nobody gets eleven for free. I think I'm running up a debt.</middle>
+    <middle>I'm up to eleven, if you count getting over an infection, and I do. Everybody tells me how lucky I am, as if that were good news. Nobody gets eleven for free. I think I'm running up a debt.</middle>
     <last>I've tried playing for a sack of rice, but luck that small isn't worth writing down. It has to be a bet that I'd be sorry to lose. Then I'd know if there's any left.</last>
-    <cleanedOut>{PAWN_nameDef} takes out a small, worn notebook, writes one line, and underlines it. "So there is a bottom to it. Good. I was starting to worry. I'll keep my head down for a while."</cleanedOut>
+    <cleanedOut>{PAWN_nameDef} takes out a small, worn notebook, writes one line, and underlines it. "So it does run out. Good to know. I'll keep my head down for a while."</cleanedOut>
     <won>{PAWN_nameDef} takes out a small, worn notebook, and adds a line to the list. "Another one," {PAWN_pronoun} says, like somebody reading out a bill.</won>
-    <stopped>{PAWN_nameDef} takes out a small, worn notebook, and frowns at it. "That's only half a test. I'll have to put you down as a maybe."</stopped>
-    <refused>"Sensible. You can't tell how much you've got left until it's gone." {PAWN_nameDef} writes something in a small, worn notebook. "I'm not counting this one."</refused>
+    <stopped>{PAWN_nameDef} takes out a small, worn notebook, and then puts it away again. "Losing a little doesn't prove much. I'd have needed the big one to be sure."</stopped>
+    <refused>"Sensible. You can't tell how much luck you've got left until it runs out." {PAWN_nameDef} puts a small, worn notebook away without writing anything in it.</refused>
   </FreshQuests.Gambler.GamblerTaleDef>
 
   <FreshQuests.Gambler.GamblerTaleDef>

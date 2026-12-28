@@ -44,23 +44,23 @@
     <defName>FQ_LoanVentureTreasure</defName>
     <label>treasure map</label>
     <purpose>dig up a buried treasure</purpose>
-    <pitch>I've got half of an old treasure map. Don't ask which half. The prospector with the other half is willing to sell, but won't take a handshake. And before you offer to come along, no.</pitch>
-    <trouble>The prospector figured out why I was so eager to buy. Somebody must have talked, and you're the only one I told. Never mind that now. The price of old parchment has gone up.</trouble>
+    <pitch>I've got half of an old treasure map. The prospector with the other half is willing to sell, but won't take a handshake. I'd tell you more, but then you'd know as much as I do.</pitch>
+    <trouble>The prospector found out what the map is worth, and wants a lot more for the other half. Somebody must have talked. You're the only one I told, but I'm not accusing anybody.</trouble>
     <rivals>the {0} crew</rivals>
     <stages>
       <li>
-        <returned>There really was a chest down there, and it was packed to the lid. I burned the map afterward, both halves, so there's no use asking to see it.</returned>
-        <lost>The two halves of the map matched up to the inch, and led straight to a freshly dug, empty hole. {PAWN_nameDef} accused both of the hired crews of getting there first, and then had to promise each of them the sealed case to get away.</lost>
+        <returned>There really was a chest down there, and it was packed to the lid. I took the long way back, in case anybody was following me. Nobody was, this time.</returned>
+        <lost>The two halves of the map matched up to the inch, and led straight to a freshly dug, empty hole. {PAWN_nameDef} accused both of the hired crews, who hadn't been paid yet, and had to promise each of them the sealed case to get away.</lost>
         <afterLost>Feud</afterLost>
         <ride>At the bottom of the chest was another map. A whole one, this time, so I don't need anybody's other half. I do need a crew, and they won't hear what they're digging for until we're there.</ride>
       </li>
       <li>
-        <returned>The second map was good, too. It took nine days of digging, and the crew only tried to rob me once. I'd told them the map was in my hat, so all they got was the hat.</returned>
+        <returned>The second map was good, too. It took nine days of digging, and then the crew tried to run off with the chest in the night. They didn't get far, because I was asleep on top of it.</returned>
         <lost>The second map led straight to a neat, empty hole in the mud. Pinned to the bottom with a rusty nail was a note that just said, "Too slow." {PAWN_nameDef} is making a list of suspects, and you're on it.</lost>
         <ride>There was a third map folded into the lining of that chest. I haven't told a soul. Well, now I've told you, so you'd better be in on it. Whoever buried all this clearly saved the real haul for last.</ride>
       </li>
       <li>
-        <returned>The third chest was the biggest one yet, and there was no map in it. I checked the lining, the lid, and the crew. I told them all that you'd have run off with the case by now, so I owe you an apology.</returned>
+        <returned>The third chest was the biggest one yet, and there was no map in it. I checked the lining, the lid, and the crew. I was sure that you'd have run off with the case by now, so I owe you an apology.</returned>
         <lost>The third map dragged {PAWN_nameDef} across two mountain passes and a miserable swamp, the long way around, to shake off anybody following. It ended at the empty hole where the first treasure had been. Nobody had been following.</lost>
       </li>
     </stages>
@@ -85,7 +85,7 @@
       </li>
       <li>
         <returned>He took the championship by a nose! He also ate the trophy, so you'll have to take my word for it. He'd been too nervous for breakfast.</returned>
-        <lost>The muffalo was leading the championship by twenty paces. Then he spotted the crowd waving flags, panicked, spun around, and ran all the way home. {PAWN_nameDef} says that he isn't ready to talk about it, and that nobody should bring up flags.</lost>
+        <lost>The muffalo was leading the championship by twenty paces. Then he spotted the crowd waving flags, panicked, spun around, and ran all the way home. {PAWN_nameDef} blames the flags, and says that he'd have won without them.</lost>
         <ride>There's one last exhibition race, against an actual thrumbo. Everybody swears it can't be done, so the odds are glorious. I told him that he didn't have to. He ate the entry form, and I'm taking that as a yes.</ride>
       </li>
       <li>
@@ -105,7 +105,7 @@
     <label>brewery</label>
     <purpose>open a brewery</purpose>
     <pitch>My grandmother's dark beer had grown men weeping into their mugs. She never wrote the recipe down, because she said that anybody worth telling would remember it. I remember nearly all of it. All I'm missing is a brewery.</pitch>
-    <trouble>The first batch exploded. Grandmother's never did that until the third week, so I'm ahead of her. But it took half my barrels with it, and I'm told that the next batch will need barrels, too.</trouble>
+    <trouble>The first batch exploded. Grandmother's never did that until the third week, so I'm ahead of her. But it took half my barrels with it, and I can't make the next batch without them.</trouble>
     <stages>
       <li>
         <returned>People wept! One of them had to lie down. Grandmother always said that if they're still standing, you've sold them water. They ordered casks for the trip home.</returned>
@@ -113,12 +113,12 @@
         <ride>There's a market town down the river that wants thirty barrels for their harvest festival. They asked if it was safe. I said that it was my grandmother's recipe, and they seemed happy with that.</ride>
       </li>
       <li>
-        <returned>The festival ran three days past schedule, because nobody could find the way home. They drank it down to the dregs, and then they asked if the dregs were for sale.</returned>
+        <returned>The festival ran three days past schedule, because nobody was fit to clear up after it. They drank it down to the dregs, and then they asked if the dregs were for sale.</returned>
         <lost>Half the town was sick for a week after the festival. The mayor confiscated the brewery, the remaining barrels, and every bit of {PAWN_nameDef}'s silver as damages. {PAWN_nameDef} maintains that they drank it too fast.</lost>
-        <ride>Now three neighboring towns want festivals of their own, so I'd need a second brewery. Grandmother only ever had the one. But she only had the one eyebrow, too, and it never slowed her down.</ride>
+        <ride>Now three neighboring towns want festivals of their own, so I'd need a second brewery. Grandmother always said that one was plenty to keep an eye on, but she never had orders like these.</ride>
       </li>
       <li>
-        <returned>Both breweries are steaming day and night, and not a single barrel has exploded in weeks. I've been over the recipe twice, and I can't work out what I'm doing wrong.</returned>
+        <returned>Both breweries are steaming day and night, and not a single barrel has exploded in weeks. Grandmother's used to go off all the time, so I've been over the recipe twice to see what I'm missing.</returned>
         <lost>The second brewery was built right up against the first, to save on timber. When one boiler finally blew, it took the other one with it. {PAWN_nameDef} is calling it the best batch yet.</lost>
       </li>
     </stages>
