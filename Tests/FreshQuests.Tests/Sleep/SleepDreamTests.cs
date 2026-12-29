@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using FreshQuests.Sleep;
 using Xunit;
@@ -31,16 +30,18 @@ namespace FreshQuests.Tests
             });
         }
 
-        /// <summary>The game only fills in the researcher, and only in the remarks. It doesn't capitalize a pronoun at the very start.</summary>
+        /// <summary>The game only fills in the researcher, and only in the remarks.</summary>
         [Fact]
         public void The_dreams_only_use_what_the_game_can_fill_in()
         {
             Assert.All(Dreams.Descendants("li"), night => Assert.DoesNotContain("{", night.Value));
-            Assert.All(Dreams.SelectMany(d => new[] { d.Element("finished"), d.Element("unfinished") }), remark =>
-            {
-                Assert.All(Regex.Matches(remark.Value, @"\{([^}]*)\}"), m => Assert.Matches("^PAWN_(nameDef|pronoun|objective|possessive)$", m.Groups[1].Value));
-                Assert.DoesNotMatch(@"(^|[.!?""] )\{PAWN_(pronoun|objective|possessive)\}", remark.Value.Replace(",\" {", ", {", StringComparison.Ordinal));
-            });
+            Assert.All(Dreams.SelectMany(d => new[] { d.Element("finished"), d.Element("unfinished") }), remark => StoryText.AssertCanBeFilledIn(remark.Value));
+        }
+
+        [Fact]
+        public void What_the_researcher_says_has_no_quotation_marks_of_its_own()
+        {
+            Assert.All(Dreams, dream => Assert.DoesNotContain("\"", dream.Element("unfinished").Value));
         }
     }
 }

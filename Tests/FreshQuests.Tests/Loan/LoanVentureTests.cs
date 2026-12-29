@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using FreshQuests.Loan;
 using Xunit;
@@ -12,6 +11,7 @@ namespace FreshQuests.Tests
     public class LoanVentureTests
     {
         private static readonly string[] Parts = { "label", "purpose", "pitch", "trouble", "buyerRemark", "claimantRemark", "note", "filler", "keepsake" };
+        private static readonly string[] SpokenParts = { "pitch", "trouble", "returned", "ride", "buyerRemark", "claimantRemark", "note" };
 
         private static readonly List<XElement> Ventures = ModTextTests.Defs().Where(d => d.Name.LocalName.EndsWith("LoanVentureDef", StringComparison.Ordinal)).ToList();
 
@@ -31,16 +31,21 @@ namespace FreshQuests.Tests
             });
         }
 
-        /// <summary>The game only fills in the borrower here, and doesn't capitalize a pronoun at the very start.</summary>
         [Fact]
         public void The_stories_only_use_what_the_game_can_fill_in()
         {
             Assert.All(Ventures.SelectMany(v => v.Descendants()).Where(e => !e.HasElements && e.Name.LocalName != "rivals"), part =>
-            {
-                string person = part.Name.LocalName.EndsWith("Remark", StringComparison.Ordinal) ? "BORROWER" : "PAWN";
-                Assert.All(Regex.Matches(part.Value, @"\{([^}]*)\}"), m => Assert.Matches($"^{person}_(nameDef|pronoun|objective|possessive)$", m.Groups[1].Value));
-                Assert.DoesNotMatch(@"^\{\w+_(pronoun|objective|possessive)\}", part.Value);
-            });
+                StoryText.AssertCanBeFilledIn(part.Value, part.Name.LocalName.EndsWith("Remark", StringComparison.Ordinal) ? "BORROWER" : "PAWN"));
+        }
+
+        /// <summary>These already go inside quotation marks.</summary>
+        [Fact]
+        public void What_people_say_has_no_quotation_marks_of_its_own()
+        {
+            var spoken = Ventures.SelectMany(v => v.Descendants()).Where(e => SpokenParts.Contains(e.Name.LocalName)).ToList();
+
+            Assert.NotEmpty(spoken);
+            Assert.All(spoken, part => Assert.DoesNotContain("\"", part.Value));
         }
 
         [Fact]

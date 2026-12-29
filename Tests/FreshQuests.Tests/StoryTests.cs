@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using FreshQuests.Sculpture;
 using Xunit;
@@ -41,18 +40,11 @@ namespace FreshQuests.Tests
             });
         }
 
-        /// <summary>The game only fills in the person telling it, and doesn't capitalize a pronoun at the start of a sentence.</summary>
         [Fact]
         public void The_stories_only_use_what_the_game_can_fill_in()
         {
             Assert.All(Tales.Concat(Stories).SelectMany(s => s.Descendants()).Where(e => !e.HasElements), part =>
-            {
-                Assert.All(Regex.Matches(part.Value, @"\{([^}]*)\}"), m => Assert.Matches("^PAWN_(nameDef|pronoun|objective|possessive)$", m.Groups[1].Value));
-                if (part.Name.LocalName != "topic")
-                {
-                    Assert.DoesNotMatch(@"(^|[.!?""] )\{PAWN_(pronoun|objective|possessive)\}", part.Value.Replace(",\" {", ", {", StringComparison.Ordinal));
-                }
-            });
+                StoryText.AssertCanBeFilledIn(part.Value, isWholeSentence: part.Name.LocalName != "topic"));
         }
 
         /// <summary>These already go inside quotation marks.</summary>

@@ -97,6 +97,24 @@ namespace FreshQuests.Tests
                 q => Assert.Contains($"[*][b]{q.Element("label")?.Value}.[/b] {q.Element("description")?.Value}", page));
         }
 
+        [Fact]
+        public void The_Workshop_page_has_the_right_number_of_stories()
+        {
+            string page = File.ReadAllText(Path.Combine(ModContentTests.Root, "Workshop", "Description.bbcode"));
+
+            Assert.Contains($"There are {StoryTechTests.Stories.Count} stories", page);
+        }
+
+        /// <summary>Otherwise, the player would see the name in braces.</summary>
+        [Fact]
+        public void The_code_fills_in_everyone_and_everything_the_English_text_names()
+        {
+            var names = Files("Languages", "*.xml").SelectMany(f => Regex.Matches(File.ReadAllText(f), @"\{([A-Z]+)[_}]")).Select(m => m.Groups[1].Value).Distinct().ToList();
+
+            Assert.NotEmpty(names);
+            Assert.All(names, name => Assert.Contains($"\"{name}\"", Source));
+        }
+
         /// <summary>Each quest has a folder in the source named after it, and "Shared" is for the rest. See the README.</summary>
         [Fact]
         public void Everything_a_quest_adds_is_named_after_its_folder()

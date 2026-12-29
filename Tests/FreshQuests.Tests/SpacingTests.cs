@@ -28,7 +28,7 @@ namespace FreshQuests.Tests
         [Theory]
         [InlineData(true)]
         [InlineData(false)]
-        public void Only_one_of_ours_happens_at_a_time(bool fromPool)
+        public void Only_one_of_mine_happens_at_a_time(bool fromPool)
         {
             Assert.False(SpacingRules.HasRoom(new[] { new Past(IsOurs: true, AppearedTick: 0, EndedTick: null) }, Now, fromPool));
         }
@@ -36,7 +36,7 @@ namespace FreshQuests.Tests
         [Theory]
         [InlineData(1, false)]
         [InlineData(0, true)]
-        public void Ours_leave_a_gap_after_the_last_one_ends(int ticksShort, bool hasRoom)
+        public void Mine_leave_a_gap_after_the_last_one_ends(int ticksShort, bool hasRoom)
         {
             var last = new Past(IsOurs: true, AppearedTick: 0, EndedTick: Now - SpacingRules.TicksBetweenOurs + ticksShort);
 
@@ -56,7 +56,7 @@ namespace FreshQuests.Tests
         }
 
         [Fact]
-        public void Our_quests_dont_take_over_the_random_pool()
+        public void My_quests_dont_take_over_the_random_pool()
         {
             Assert.NotEmpty(PoolQuests);
             Assert.InRange(PoolQuests.Sum(Weight), 0f, SpacingRules.MostPoolWeight);

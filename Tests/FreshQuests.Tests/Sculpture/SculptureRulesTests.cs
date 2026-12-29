@@ -1,4 +1,7 @@
+using System;
+using System.IO;
 using System.Linq;
+using System.Xml.Linq;
 using FreshQuests.Sculpture;
 using Xunit;
 using Material = FreshQuests.Sculpture.SculptureRules.Material;
@@ -83,6 +86,20 @@ namespace FreshQuests.Tests
             Assert.Equal(new SculptureRules.Payment(true, 560, 15, false), SculptureRules.PaymentFor(3, 200f, isFavorite: true, Stay.Happy));
             Assert.Equal(new SculptureRules.Payment(true, 500, 10, false), SculptureRules.PaymentFor(3, 200f, isFavorite: true, Stay.Fine));
             Assert.Equal(new SculptureRules.Payment(true, 440, 5, false), SculptureRules.PaymentFor(3, 200f, isFavorite: true, Stay.Unhappy));
+        }
+
+        /// <summary>The text has the numbers written out.</summary>
+        [Theory]
+        [InlineData("FQ_SculptureHappy", Stay.Happy)]
+        [InlineData("FQ_SculptureUnhappy", Stay.Unhappy)]
+        public void The_visitor_says_how_much_the_stay_changes(string key, Stay stay)
+        {
+            var usual = SculptureRules.PaymentFor(3, 0f, isFavorite: true, Stay.Fine);
+            var changed = SculptureRules.PaymentFor(3, 0f, isFavorite: true, stay);
+            string text = XDocument.Load(Path.Combine(ModContentTests.Root, "Languages", "English", "Keyed", "Sculpture.xml")).Root.Element(key).Value;
+
+            Assert.Contains($" {Math.Abs(changed.Silver - usual.Silver) * 100 / usual.Silver}% ", text);
+            Assert.Contains($" {Math.Abs(changed.Goodwill - usual.Goodwill)} ", text);
         }
 
         [Theory]

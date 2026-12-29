@@ -24,8 +24,8 @@ namespace FreshQuests.Tests
         /// <summary>The parts of my defs that name the game's defs, by themselves or in a list.</summary>
         private static readonly HashSet<string> NamesADef = new HashSet<string>
         {
-            "categories", "disallowedThingDefs", "effectWorking", "initiatorXpGainSkill", "minifiedDef", "recipeUsers", "soundWorking",
-            "stuffCategories", "stuffCategoriesToAllow", "thingCategories", "unfinishedThingDef", "workSkill", "workSpeedStat", "workType",
+            "categories", "disallowedThingDefs", "effectWorking", "initiatorXpGainSkill", "minifiedDef", "recipeUsers", "requiredCapacities", "soundWorking",
+            "stuffCategories", "stuffCategoriesToAllow", "thingCategories", "unfinishedThingDef", "useJob", "workSkill", "workSpeedStat", "workType",
         };
 
         [RimWorldFact]
@@ -39,7 +39,7 @@ namespace FreshQuests.Tests
         }
 
         [RimWorldFact]
-        public void The_game_still_has_the_defs_ours_refer_to()
+        public void The_game_still_has_the_defs_mine_refer_to()
         {
             var everyDef = DefNames(GameDefFiles());
             string coreFolder = Path.Combine(GameInstall.Dir, "Data", "Core");
@@ -62,7 +62,7 @@ namespace FreshQuests.Tests
         }
 
         [RimWorldFact]
-        public void The_game_still_has_the_text_rules_ours_use()
+        public void The_game_still_has_the_text_rules_mine_use()
         {
             var gameRules = GameDefFiles().Where(f => Path.GetFileName(f).StartsWith("RulePacks_Art_", StringComparison.Ordinal)).Select(File.ReadAllText).ToList();
 
@@ -70,7 +70,7 @@ namespace FreshQuests.Tests
         }
 
         [RimWorldFact]
-        public void The_game_still_has_the_places_we_add_behavior_to()
+        public void The_game_still_has_the_places_I_add_behavior_to()
         {
             var places = ModTextTests.Defs().SelectMany(d => d.Elements("insertTag")).Select(e => e.Value).ToList();
             var gameTrees = GameDefFiles().Where(f => f.Contains("ThinkTreeDefs", StringComparison.Ordinal)).Select(File.ReadAllText).ToList();
@@ -109,15 +109,40 @@ namespace FreshQuests.Tests
             return packageId == null || Directory.Exists(Path.Combine(GameInstall.Dir, "Data", packageId.Split('.')[^1]));
         }
 
-        /// <summary>Preparing a game for the mod's removal puts these in place of the mod's own items.</summary>
         [RimWorldFact]
         public void The_game_still_has_the_defs_the_code_names()
         {
             var coreDefs = DefNames(Directory.EnumerateFiles(Path.Combine(GameInstall.Dir, "Data", "Core", "Defs"), "*.xml", SearchOption.AllDirectories));
-            var named = Regex.Matches(ModTextTests.Source, @"\.GetNamed\(([^;]+)\);").SelectMany(m => Regex.Matches(m.Groups[1].Value, @"""(\w+)""")).Select(m => m.Groups[1].Value).ToList();
+            var named = Regex.Matches(ModTextTests.Source, @"(?:\.GetNamed|TraitDef\.Named)\(([^;]+);").SelectMany(m => Regex.Matches(m.Groups[1].Value, @"""(\w+)""")).Select(m => m.Groups[1].Value).ToList();
 
             Assert.NotEmpty(named);
             Assert.All(named, name => Assert.Contains(name, coreDefs));
+        }
+
+        [RimWorldFact]
+        public void The_game_still_has_the_text_the_code_uses()
+        {
+            var keyed = Directory.EnumerateFiles(Path.Combine(GameInstall.Dir, "Data", "Core", "Languages", "English", "Keyed"), "*.xml").SelectMany(f => XDocument.Load(f).Root.Elements()).Select(e => e.Name.LocalName).ToHashSet();
+            var used = Regex.Matches(ModTextTests.Source, @"""(?!FQ_)(\w+)""\.Translate\(").Select(m => m.Groups[1].Value).ToList();
+
+            Assert.NotEmpty(used);
+            Assert.All(used, key => Assert.Contains(key, keyed));
+        }
+
+        /// <summary>Without these, a feud's fighters would never stop to wait, a raid's letter would be incomplete, and visitors would have no heirloom.</summary>
+        [RimWorldFact]
+        public void The_game_still_uses_the_names_the_code_relies_on()
+        {
+            var gameText = TextInTheGamesCode();
+            Assert.All(new[] { "TravelArrived", "BASETEXT" }, name =>
+            {
+                Assert.Contains(name, ModTextTests.Source);
+                Assert.Contains(name, gameText);
+            });
+
+            const string HeirloomTag = "RewardStandardQualitySuper";
+            Assert.Contains($"\"{HeirloomTag}\"", ModTextTests.Source);
+            Assert.Contains(GameDefFiles(), f => File.ReadAllText(f).Contains($"<li>{HeirloomTag}</li>", StringComparison.Ordinal));
         }
 
         private static HashSet<string> TextInTheGamesCode()
