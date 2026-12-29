@@ -3,7 +3,7 @@ using Verse;
 
 namespace FreshQuests
 {
-    /// <summary>The mod's own defs. RimWorld fills these in by name.</summary>
+    /// <summary>The mod's own defs, and any of the game's that its own lists leave out. RimWorld fills these in by name.</summary>
     [DefOf]
     public static class FreshQuestsDefOf
     {
@@ -17,6 +17,7 @@ namespace FreshQuests
         public static ThingDef FQ_SculptureItem;
         public static RecipeDef FQ_SculptureMake;
         public static RulePackDef FQ_SculptureArt;
+        public static WorkTypeDef Art;
 
         public static QuestScriptDef FQ_Loan;
         public static JobDef FQ_LoanTalk;
