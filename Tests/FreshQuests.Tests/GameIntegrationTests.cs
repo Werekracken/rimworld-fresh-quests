@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
@@ -143,6 +144,27 @@ namespace FreshQuests.Tests
             const string HeirloomTag = "RewardStandardQualitySuper";
             Assert.Contains($"\"{HeirloomTag}\"", ModTextTests.Source);
             Assert.Contains(GameDefFiles(), f => File.ReadAllText(f).Contains($"<li>{HeirloomTag}</li>", StringComparison.Ordinal));
+        }
+
+        [RimWorldFact]
+        public void The_game_still_has_the_pictures_the_mod_borrows()
+        {
+            var inDefs = Directory.EnumerateFiles(Path.Combine(ModContentTests.Root, "Defs"), "*.xml", SearchOption.AllDirectories)
+                .SelectMany(f => XDocument.Load(f).Descendants())
+                .Where(e => e.Name.LocalName is "texPath" or "symbol")
+                .Select(e => e.Value);
+            var inCode = Regex.Matches(ModTextTests.Source, @"MaterialPool\.MatFrom\(""([^""]+)""").Select(m => m.Groups[1].Value).ToList();
+            Assert.NotEmpty(inCode);
+
+            // Only the base game's, because the mod doesn't need an expansion.
+            using var zip = ZipFile.OpenRead(Path.Combine(GameInstall.Dir, "Assets.zip"));
+            var pictures = zip.Entries.Select(e => e.FullName).ToList();
+            var gameText = TextInTheGamesCode();
+
+            // Some are a folder of pictures, and the game picks one. Identical pictures are only stored under one of their
+            // names, so a picture also counts if the game's own code uses it.
+            Assert.All(inDefs.Concat(inCode), path => Assert.True(
+                gameText.Contains(path) || pictures.Exists(name => Regex.IsMatch(name, $"^Resources/Textures/{Regex.Escape(path)}[./]")), path));
         }
 
         private static HashSet<string> TextInTheGamesCode()

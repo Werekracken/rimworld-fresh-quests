@@ -20,7 +20,9 @@ namespace FreshQuests.Gambler
         /// <summary>Whether they're back to the same wager.</summary>
         private readonly bool isSame;
 
-        private bool thinking;
+        /// <summary>Whether the conversation got to an ending. Until then, there's an offer on the table.</summary>
+        private bool isOver;
+
         private bool lost;
 
         private GamblerTable(QuestPart_Gambler part, Pawn colonist)
@@ -45,7 +47,7 @@ namespace FreshQuests.Gambler
 
         private bool IsLastRound => stakes.Count == 1;
 
-        /// <summary>Opens the window, which pauses RimWorld. Closing it ends the quest, unless the player wants to think about it.</summary>
+        /// <summary>Opens the window, which pauses RimWorld. Closing it ends the quest, unless there's still an offer to think about.</summary>
         public static void Open(QuestPart_Gambler part, Pawn colonist)
         {
             var table = new GamblerTable(part, colonist);
@@ -84,7 +86,7 @@ namespace FreshQuests.Gambler
             {
                 node.options.Add(new DiaOption("FQ_GamblerSkip".Translate()) { linkLateBind = Skip });
             }
-            node.options.Add(new DiaOption("FQ_GamblerLater".Translate()) { action = ThinkAboutIt, resolveTree = true });
+            node.options.Add(new DiaOption("FQ_GamblerLater".Translate()) { resolveTree = true });
             node.options.Add(new DiaOption((part.wins > 0 ? "FQ_GamblerStop" : "FQ_GamblerRefuse").Translate()) { linkLateBind = Leave });
             return node;
         }
@@ -92,7 +94,6 @@ namespace FreshQuests.Gambler
         /// <summary>Keeps the wager open until the player comes back, or the caravan leaves.</summary>
         private void ThinkAboutIt()
         {
-            thinking = true;
             part.waiting = stakes.ConvertAll(s => s.Save());
             if (part.wins > 0)
             {
@@ -151,16 +152,22 @@ namespace FreshQuests.Gambler
             return OfferNode(result + "\n\n" + next.Translate(Gambler.Named("PAWN"), NextTalePart()));
         }
 
-        private static DiaNode EndNode(TaggedString text)
+        private DiaNode EndNode(TaggedString text)
         {
+            isOver = true;
             var node = new DiaNode(text);
             node.options.Add(new DiaOption("Close".Translate()) { resolveTree = true });
             return node;
         }
 
+        /// <summary>Runs when the window closes. RimWorld does that before it runs the action of the option that closed it.</summary>
         private void Finish()
         {
-            if (!thinking && part.quest.State == QuestState.Ongoing)
+            if (!isOver)
+            {
+                ThinkAboutIt();
+            }
+            else if (part.quest.State == QuestState.Ongoing)
             {
                 QuestEndOutcome outcome = lost ? QuestEndOutcome.Fail : part.wins > 0 ? QuestEndOutcome.Success : QuestEndOutcome.Unknown;
                 part.quest.End(outcome, sendLetter: false, playSound: false);
