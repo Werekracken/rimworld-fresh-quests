@@ -5,7 +5,7 @@
     <defName>FQ_Sculpture</defName>
     <!-- For the mod settings and the Workshop page. -->
     <label>The Sculpture</label>
-    <description>A visitor stays with your colony for a few days while you sculpt their likeness, and pays by the quality of the result. Your artists might find out why they want it.</description>
+    <description>A visitor asks you to sculpt their likeness and offers to pay by its quality. If you agree and let them stay with you for a short time, it's up to you when a sculpture is good enough to hand over. And your artists might find out why they want it.</description>
     <rootSelectionWeight>1</rootSelectionWeight>
     <rootEarliestDay>30</rootEarliestDay>
     <minRefireDays>60</minRefireDays>

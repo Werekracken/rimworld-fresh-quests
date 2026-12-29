@@ -45,6 +45,15 @@ namespace FreshQuests.Tests
             Assert.Contains($"## {version}", File.ReadAllLines(Path.Combine(Root, "CHANGELOG.md")));
         }
 
+        [Fact]
+        public void The_mod_list_and_the_Workshop_page_open_with_the_same_words()
+        {
+            string modList = About().Element("description").Value.Split('\n')[0].Trim();
+            string page = File.ReadAllLines(Path.Combine(Root, "Workshop", "Description.bbcode"))[1];
+
+            Assert.StartsWith(modList, page);
+        }
+
         private static XElement About() => XDocument.Load(Path.Combine(Root, "About", "About.xml")).Root;
 
         private static string FindRoot()

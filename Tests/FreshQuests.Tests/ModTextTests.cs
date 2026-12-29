@@ -98,11 +98,12 @@ namespace FreshQuests.Tests
         }
 
         [Fact]
-        public void The_Workshop_page_has_the_right_number_of_stories()
+        public void The_Workshop_page_counts_the_stories_and_quests_correctly()
         {
             string page = File.ReadAllText(Path.Combine(ModContentTests.Root, "Workshop", "Description.bbcode"));
 
-            Assert.Contains($"There are {StoryTechTests.Stories.Count} stories", page);
+            int quests = Defs().Count(d => d.Name.LocalName == "QuestScriptDef");
+            Assert.Contains($"There are {StoryTechTests.Stories.Count} new stories across the {quests} new quest types", page);
         }
 
         /// <summary>Otherwise, the player would see the name in braces.</summary>

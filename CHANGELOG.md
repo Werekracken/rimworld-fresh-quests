@@ -4,8 +4,9 @@ Each release of Fresh Quests, newest first. The version matches `<modVersion>` i
 
 ## 0.1.0
 
-- Added a quest: the gambler. Sometimes, a guard with a trader caravan offers to bet on a coin flip: something your colony could sell, against something of similar value from the caravan's stock. They'll tell you why they play, if you keep playing.
-- Added a quest: the sculpture. A visitor stays with your colony for a few days while you sculpt their likeness, and pays by the quality of the result. Your artists might find out why they want it.
-- Added a quest: the loan. A stranger with big plans borrows silver and leaves a sealed case as collateral. Wait for them to pay you back, however long that takes, or open the case and settle for what's inside.
-- Added a quest: the sleep study. A researcher stays for a few nights and pays to write down your colonists' dreams. They might all share a strange one, and could reveal hidden traits, for better or worse.
-- Added mod settings, where you can turn each quest on or off, and prepare a game for removing the mod.
+- Added a quest: the gambler. A guard with a trader caravan offers you a bet on a coin flip: something your colony could sell, against something of similar value from the caravan's stock. You can turn it down, stop while you're ahead, or keep playing to win more and hear why they gamble.
+- Added a quest: the sculpture. A visitor asks you to sculpt their likeness and offers to pay by its quality. If you agree and let them stay with you for a short time, it's up to you when a sculpture is good enough to hand over. And your artists might find out why they want it.
+- Added a quest: the loan. A stranger with big plans asks you for a loan, and offers a sealed case as collateral. If you agree, you can wait for them to come back, and hear how those plans turned out, or open the case and settle for what's inside.
+- Added a quest: the sleep study. A researcher offers to pay you to let them write down your colonists' dreams for a few nights. If you agree, it could reveal hidden traits, for better or worse, and your colonists will share a strange dream that carries on from night to night. You can end the study at any time if you don't want to continue.
+- Added mod settings, where you can turn each quest on or off.
+- Added an uninstall tool in the mod settings, which prepares a game for removing the mod.
