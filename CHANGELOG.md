@@ -10,3 +10,4 @@ Each release of Fresh Quests, newest first. The version matches `<modVersion>` i
 - Added a quest: the sleep study. A researcher offers to pay you to let them write down your colonists' dreams for a few nights. If you agree, it could reveal hidden traits, for better or worse, and your colonists will share a strange dream that carries on from night to night. You can end the study at any time if you don't want to continue.
 - Added mod settings, where you can turn each quest on or off.
 - Added an uninstall tool in the mod settings, which prepares a game for removing the mod.
+- All player-facing text can be translated.
