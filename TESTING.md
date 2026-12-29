@@ -61,7 +61,7 @@ Use a colony with several kinds of valuables, some livestock, and a prisoner or 
 
 ### The sculpture
 
-Use a colony with an art bench and an artist.
+Use a colony with an art bench and a colonist assigned to art.
 
 - [ ] **Play it through:** the visitor lives with you, artists study them now and then without chasing them around and hear their story in two parts, and the sculptures and their descriptions suit them. They pay what the window says, and leave.
 - [ ] **Do badly:** hand over awful work, run out of time, and harm the visitor.

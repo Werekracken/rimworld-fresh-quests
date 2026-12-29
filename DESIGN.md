@@ -117,6 +117,7 @@ A happy visitor pays a bigger bonus on top of market value and gives more goodwi
 
 **Why it's like this:**
 
+- **It only comes to a colony with somebody assigned to art.** Being able to do it isn't enough, because almost anyone can.
 - **The player sees what each sculpture would earn**, and can inspect the heirloom before accepting. The gamble is whether to try again, not a guess at the price.
 - **The favorite material can be hard to get, but never ruinous.** It's only needed for the best reward. Ore still hidden in a mountain counts, because the request is a hint that it's there.
 - **Pay is based on market value**, so normal work or better always covers the material.

@@ -2,6 +2,10 @@
 
 Each release of Fresh Quests, newest first. The version matches `<modVersion>` in `About/About.xml`, which RimWorld shows in its mod list.
 
+## 1.0.1
+
+- The sculpture quest now only comes if you have a colonist who is assigned to do art. Before, it only needed one who was capable of it.
+
 ## 1.0.0
 
 - Added a quest: the gambler. A guard with a trader caravan offers you a bet on a coin flip: something your colony could sell, against something of similar value from the caravan's stock. You can turn it down, stop while you're ahead, or keep playing to win more and hear why they gamble.

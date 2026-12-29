@@ -20,15 +20,18 @@ namespace FreshQuests.Sculpture
                 && QuestSpacing.CanStartFromPool(FreshQuestsDefOf.FQ_Sculpture, slate) && SuitableMaps().Any();
         }
 
-        /// <summary>The colonies with someone who can sculpt, a way to get a bench, a faction to visit from, and a material to ask for.</summary>
+        /// <summary>The colonies with someone assigned to art, a way to get a bench, a faction to visit from, and a material to ask for.</summary>
         private static IEnumerable<Map> SuitableMaps()
         {
             return Find.Maps.Where(map => map.IsPlayerHome && !map.Tile.LayerDef.isSpace
-                && map.mapPawns.FreeColonistsSpawned.Any(p => !p.IsQuestLodger() && !p.skills.GetSkill(SkillDefOf.Artistic).TotallyDisabled)
+                && map.mapPawns.FreeColonistsSpawned.Any(p => !p.IsQuestLodger() && IsAssignedToArt(p))
                 && CanHaveBench(map)
                 && VisitingFactions.For(map).Any()
                 && FavoriteMaterial.OptionsFor(map).Any());
         }
+
+        /// <summary>Whether art is turned on for them in the Work tab, at any priority. Babies have no work settings to ask about.</summary>
+        private static bool IsAssignedToArt(Pawn colonist) => colonist.workSettings is { EverWork: true } settings && settings.WorkIsActive(FreshQuestsDefOf.Art);
 
         /// <summary>The art bench needs no research in the game itself, but mods can change that.</summary>
         private static bool CanHaveBench(Map map)

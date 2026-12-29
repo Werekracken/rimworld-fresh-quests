@@ -17,7 +17,7 @@ namespace FreshQuests.Sculpture
             Slate slate = QuestSpacing.SlateForTesting();
             if (!FreshQuestsDefOf.FQ_Sculpture.CanRun(slate, Find.CurrentMap))
             {
-                Reject("The sculpture can't be offered now. It needs a colonist who can do artistic work, the research for an art bench, a faction that isn't hostile, a suitable favorite material, and no other sculpture quest.");
+                Reject("The sculpture can't be offered now. It needs a colonist assigned to art, the research for an art bench, a faction that isn't hostile, a suitable favorite material, and no other sculpture quest.");
                 return;
             }
             QuestUtility.SendLetterQuestAvailable(QuestUtility.GenerateQuestAndMakeAvailable(FreshQuestsDefOf.FQ_Sculpture, slate));
