@@ -6,6 +6,10 @@ A RimWorld 1.7 mod that adds new kinds of quests, for new players and for those 
 
 You can turn each quest on or off in the mod settings.
 
+## Translations
+
+All player-facing text can be translated, and translations are welcome. The [TRANSLATING.md](TRANSLATING.md) guide explains how. It has spoilers, because the stories are most of the text.
+
 ## Building and testing
 
 You need the .NET 10 SDK or newer. Run every automated check from the repo folder:
