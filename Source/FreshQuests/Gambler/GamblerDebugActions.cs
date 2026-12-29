@@ -26,7 +26,7 @@ namespace FreshQuests.Gambler
             Lord caravan = map.lordManager.lords.FirstOrDefault(l => l.LordJob is LordJob_TradeWithColony && !before.Contains(l));
             if (caravan == null || CaravanWatcher.TryStartQuest(caravan, checkCanRun: false) == null)
             {
-                Reject("The caravan came without a gambler. Either no guard can be one, or there's nothing to bet on: the colony needs something it can sell worth at least 300 silver, and the caravan must be able to match it.");
+                Reject($"The caravan came without a gambler. Either no guard can be one, or there's nothing to bet on: the colony needs something it can sell worth at least {StakeLadder.MinTopStake} silver, and the caravan must be able to match it.");
             }
         }
 

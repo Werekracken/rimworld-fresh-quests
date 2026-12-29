@@ -17,7 +17,7 @@ namespace FreshQuests.Sleep
             Slate slate = QuestSpacing.SlateForTesting();
             if (!FreshQuestsDefOf.FQ_Sleep.CanRun(slate, Find.CurrentMap))
             {
-                Reject("The sleep study can't be offered now. It needs three adult colonists who haven't had a trait revealed by one, a faction that isn't hostile, and no other sleep study.");
+                Reject($"The sleep study can't be offered now. It needs {SleepRules.MinSubjects} adult colonists who haven't had a trait revealed by one, a faction that isn't hostile, and no other sleep study.");
                 return;
             }
             QuestUtility.SendLetterQuestAvailable(QuestUtility.GenerateQuestAndMakeAvailable(FreshQuestsDefOf.FQ_Sleep, slate));

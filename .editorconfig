@@ -84,8 +84,8 @@ dotnet_diagnostic.IDE1006.severity = warning
 # RimWorld's own conventions that the mod has to follow:
 # - Def fields and DefOf fields are named after XML tags (camelCase, or the
 #   defName itself), so public fields aren't forced to PascalCase.
-# - Translation keys and save keys are strings, not identifiers.
-# - CA1707 (underscores in names): helper classes use the mod's prefix, like FQ_Textures.
+# - CA1707 (underscores in names): DefOf fields have the mod's prefix, like FQ_Gambler, and tests
+#   read as sentences.
 dotnet_diagnostic.CA1707.severity = none
 # - CA1051, CA2211: RimWorld's own classes expose public fields, and [DefOf] needs public static ones.
 dotnet_diagnostic.CA1051.severity = none
@@ -93,7 +93,6 @@ dotnet_diagnostic.CA2211.severity = none
 # - CA1305: numbers shown in the UI should follow the game's culture, so the default is right.
 dotnet_diagnostic.CA1305.severity = none
 
-# Tests: names use underscores to read as sentences (CA1707 is already off above), and
-# small inline arrays of test cases are clearer than static fields.
+# Tests: small inline arrays of test cases are clearer than static fields.
 [Tests/**/*.cs]
 dotnet_diagnostic.CA1861.severity = none

@@ -26,7 +26,7 @@ namespace FreshQuests.Sculpture
         public Thing heirloom;
 
         /// <summary>When each artist last studied the visitor, by the artist's thing ID.</summary>
-        private Dictionary<int, int> lastStudied = new Dictionary<int, int>();
+        private Dictionary<int, int> lastStudied = new();
 
         /// <summary>How many parts of their story they've told, and when they told the last one.</summary>
         private int confessed;

@@ -74,7 +74,7 @@ namespace FreshQuests.Loan
             };
         }
 
-        public void Drop(IntVec3 position, Map map) => ColonySilver.Place(def, count, position, map);
+        public void Drop(IntVec3 position, Map map) => Goods.Place(def, count, position, map);
 
         public void ExposeData()
         {

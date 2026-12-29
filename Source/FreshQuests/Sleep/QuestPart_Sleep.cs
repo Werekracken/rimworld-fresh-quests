@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using FreshQuests.Loan;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -35,10 +34,10 @@ namespace FreshQuests.Sleep
         private int paid;
 
         /// <summary>The thing IDs of the colonists who were studied since the last morning.</summary>
-        private List<int> studied = new List<int>();
+        private List<int> studied = new();
 
         /// <summary>The thing IDs of the colonists this study revealed a trait of.</summary>
-        private List<int> revealed = new List<int>();
+        private List<int> revealed = new();
 
         private static int Now => Find.TickManager.TicksGame;
 
@@ -211,7 +210,7 @@ namespace FreshQuests.Sleep
             }
             int studiedCount = studied.Count;
             int pay = SleepRules.PayFor(studiedCount);
-            ColonySilver.Place(ThingDefOf.Silver, pay, researcher.PositionHeld, map);
+            Goods.Place(ThingDefOf.Silver, pay, researcher.PositionHeld, map);
             paid += pay;
             nightsDone++;
             studied.Clear();

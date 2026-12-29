@@ -244,7 +244,7 @@ namespace FreshQuests.Loan
 
         public void SellCase(Pawn colonist)
         {
-            ColonySilver.Place(ThingDefOf.Silver, BuyerOffer, colonist.Position, colonist.Map);
+            Goods.Place(ThingDefOf.Silver, BuyerOffer, colonist.Position, colonist.Map);
             loanCase.Destroy();
             EndEarly(QuestEndOutcome.Success);
         }
@@ -260,7 +260,7 @@ namespace FreshQuests.Loan
             loanCase.Destroy();
             if (honest)
             {
-                ColonySilver.Place(ThingDefOf.Silver, lent, colonist.Position, colonist.Map);
+                Goods.Place(ThingDefOf.Silver, lent, colonist.Position, colonist.Map);
             }
             EndEarly(honest ? QuestEndOutcome.Success : QuestEndOutcome.Fail);
             if (honest)
@@ -314,7 +314,7 @@ namespace FreshQuests.Loan
         /// <summary>Pays the player and takes the case back.</summary>
         public void Repay(IntVec3 position)
         {
-            ColonySilver.Place(ThingDefOf.Silver, Repayment, position, Map);
+            Goods.Place(ThingDefOf.Silver, Repayment, position, Map);
             if (Stage.afterRepaid == Aftermath.Raid)
             {
                 LoanBattles.TryPlanRaid(Map, borrower);

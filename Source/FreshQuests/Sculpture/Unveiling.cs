@@ -159,13 +159,7 @@ namespace FreshQuests.Sculpture
 
         private void Pay(SculptureRules.Payment payment)
         {
-            for (int left = payment.Silver; left > 0;)
-            {
-                Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
-                silver.stackCount = System.Math.Min(left, silver.def.stackLimit);
-                left -= silver.stackCount;
-                GenPlace.TryPlaceThing(silver, colonist.Position, colonist.Map, ThingPlaceMode.Near);
-            }
+            Goods.Place(ThingDefOf.Silver, payment.Silver, colonist.Position, colonist.Map);
             if (payment.Heirloom)
             {
                 Visitor.inventory.innerContainer.TryDrop(part.heirloom, colonist.Position, colonist.Map, ThingPlaceMode.Near, out _);
