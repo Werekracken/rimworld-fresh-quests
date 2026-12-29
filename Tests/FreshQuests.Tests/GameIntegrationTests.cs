@@ -150,9 +150,8 @@ namespace FreshQuests.Tests
         public void The_game_still_has_the_pictures_the_mod_borrows()
         {
             var inDefs = Directory.EnumerateFiles(Path.Combine(ModContentTests.Root, "Defs"), "*.xml", SearchOption.AllDirectories)
-                .Append(Path.Combine(ModContentTests.Root, "About", "About.xml"))
                 .SelectMany(f => XDocument.Load(f).Descendants())
-                .Where(e => e.Name.LocalName is "texPath" or "symbol" or "modIconPath")
+                .Where(e => e.Name.LocalName is "texPath" or "symbol")
                 .Select(e => e.Value);
             var inCode = Regex.Matches(ModTextTests.Source, @"MaterialPool\.MatFrom\(""([^""]+)""").Select(m => m.Groups[1].Value).ToList();
             Assert.NotEmpty(inCode);

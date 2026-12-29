@@ -7,8 +7,7 @@
   <!-- Shown in RimWorld's mod list. Bump it with each release, and add its notes to CHANGELOG.md. -->
   <modVersion>1.0.0</modVersion>
   <url>https://github.com/Werekracken/rimworld-fresh-quests</url>
-  <!-- The question mark from RimWorld's "view quest" button, loaded from the game, so no art is copied into the mod. -->
-  <modIconPath>UI/Commands/ViewQuest</modIconPath>
+  <!-- The icon is ModIcon.png. RimWorld ignores that file if there's a modIconPath here. -->
   <description>Do you already know RimWorld's quests by heart? Or maybe you just crave variety? This mod adds new kinds of quests, each with decisions to make, and many new stories to follow.
 
 - The Gambler: a caravan guard offers you a bet on a coin flip. How far will you push your luck?

@@ -42,6 +42,8 @@ The published mod is `About/`, `1.7/`, `Defs/`, `Languages/`, and `LICENSE`. Rim
 
 `About/Preview.png` is the preview image for the Workshop and the mod list. It's made from a screenshot of a trader caravan with a gambler, and must stay under 1 MB.
 
+`About/ModIcon.png` is the icon in the mod options. It's RimWorld's own question mark in the blue that `QuestMark.cs` gives it above people's heads, because RimWorld can't color an icon that it loads from the game.
+
 The first upload writes `About/PublishedFileId.txt`. Commit it: it ties future uploads to the same Workshop page.
 
 RimWorld doesn't upload the page text. On the Workshop page, paste `Workshop/Description.bbcode` into the description. It describes each quest in the same words as the mod settings, which come from the quest's def. Update it whenever the README changes, so they stay in step.
