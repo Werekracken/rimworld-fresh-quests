@@ -7,10 +7,9 @@ permissions:
 
 jobs:
   check:
-    # The mod itself isn't built here: Tools/Check.ps1 does that before each release.
+    # The mod itself isn't built here: Tools/Check.ps1 does that before each commit.
     # This checks everything else: formatting of all C#, the unit tests, and
     # through them the mod's XML and text.
-    # Run Tools/Check.ps1 locally for the full set.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
