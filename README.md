@@ -20,6 +20,8 @@ Everything a quest adds is named after its folder in `Source/FreshQuests`, such 
 
 `Workshop/Description.bbcode` is the text for the Steam Workshop page. It describes each quest in the same words as the mod settings, which come from the quest's def.
 
+`About/Preview.png` is the preview image for the Workshop and the mod list. It's made from a screenshot of a trader caravan with a gambler, and must stay under 1 MB.
+
 ## AI disclosure
 
 Sometimes AI assistance is used for code and documentation, but not for art or audio.
