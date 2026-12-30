@@ -9,6 +9,8 @@ A RimWorld 1.7 mod that adds new kinds of quests, for new players and for those 
 
 Each one has decisions to make and stories to follow, and you can turn it on or off in the mod settings, or make them all more or less likely. [DESIGN.md](DESIGN.md) covers how each quest works and why, plus ideas for more. It has spoilers.
 
+**[Get it on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865572430)**
+
 ## Requirements
 
 RimWorld 1.7. No expansions or Harmony needed.
