@@ -7,11 +7,23 @@ A RimWorld 1.7 mod that adds new kinds of quests, for new players and for those 
 - **The Sculpture.** A visitor asks you to sculpt their likeness, and offers to pay by its quality.
 - **The Sleep Study.** A researcher offers to pay you to let them write down your colonists' dreams.
 
-Each one has decisions to make and stories to follow, and you can turn it on or off in the mod settings. [DESIGN.md](DESIGN.md) covers how each quest works and why, plus ideas for more. It has spoilers.
+Each one has decisions to make and stories to follow, and you can turn it on or off in the mod settings, or make them all more or less likely. [DESIGN.md](DESIGN.md) covers how each quest works and why, plus ideas for more. It has spoilers.
 
 ## Requirements
 
 RimWorld 1.7. No expansions or Harmony needed.
+
+## How likely the quests are
+
+When it's time for a random quest, the storyteller picks one of those that could come at that moment, and some are likelier than others. Each of my quests that could come has the same chance as the likeliest quest that isn't mine, whatever expansions and quest mods are in the game. A slider in the mod settings multiplies that, from 0.5x to 10x.
+
+- **Only my quests are adjusted**, never the game's or another mod's.
+- **There aren't more random quests in total.** A higher setting means that more of them are likely to be mine, but it's still random.
+- **Quests that add colonists aren't compared**, because the storyteller picks those separately.
+- **The gambler comes with a trader caravan instead.** The slider changes the chance of that, from 50% at 1x to 100% at 2x and above.
+- **The spacing never changes:** one of my quests at a time, then a break of at least 10 days, and at least a year before the same one comes again.
+
+[DESIGN.md](DESIGN.md#spacing) explains why.
 
 ## Compatibility
 

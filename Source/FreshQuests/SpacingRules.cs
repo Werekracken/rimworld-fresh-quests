@@ -15,13 +15,10 @@ namespace FreshQuests
         public const int TicksBetweenOurs = 10 * TicksPerDay;
 
         /// <summary>
-        /// How long after any new quest before one that isn't from RimWorld's random pool. It's the usual gap between
-        /// quests that are.
+        /// How long after any new quest before one that isn't from RimWorld's random pool. It's short, because
+        /// some storytellers send a quest every two or three days, and a longer wait would hardly ever be over.
         /// </summary>
-        public const int TicksAfterAny = 3 * TicksPerDay;
-
-        /// <summary>The most that all of this mod's quests in the random pool can weigh together. A unit test checks it.</summary>
-        public const float MostPoolWeight = 4f;
+        public const int TicksAfterAny = TicksPerDay;
 
         /// <summary>A quest that the player has been told about.</summary>
         /// <param name="IsOurs">Whether it's from this mod.</param>

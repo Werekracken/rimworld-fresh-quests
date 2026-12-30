@@ -2,6 +2,13 @@
 
 Each release of Fresh Quests, newest first. The version matches `<modVersion>` in `About/About.xml`, which RimWorld shows in its mod list.
 
+## 1.2.0
+
+- Added a slider to the mod settings for how likely these quests are, from 0.5x to 10x. A higher number makes the storyteller more likely to pick them over other quests, but it's still random. It also changes the chance that a trader caravan brings a gambler.
+- Added automatic balancing, so these quests get a fair chance whichever expansions and quest mods you have. At 1x, each one now has the same chance as the likeliest random quest from RimWorld, its expansions, or your other mods that could come at the time. Quests that add colonists aren't compared, because the storyteller picks those separately. Only the chances of Fresh Quests are changed, never the others. Before, these quests could be very rare, especially with Royalty.
+- The gambler now only waits for a day after any other new quest, instead of 3 days, so frequent quests no longer keep them away. There's still at least a year between gamblers.
+- For modders: added a debug action, **shared: show the balance**, under **Fresh Quests** in development mode's **Debug actions** menu. It lists the random quests that could come now, from any mod, with each one's chance and weight. It also shows which quests are slowest to check, which can cause a pause just before a new quest arrives. A button copies the report.
+
 ## 1.1.0
 
 - Rewrote several stories so that they belong more clearly in RimWorld, with more of its creatures, dangers, and places.

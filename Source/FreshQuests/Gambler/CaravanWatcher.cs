@@ -15,7 +15,6 @@ namespace FreshQuests.Gambler
     public class CaravanWatcher : MapComponent
     {
         private const int CheckInterval = 60;
-        private const float ChancePerCaravan = 0.5f;
         private const int MinTicksBetweenGamblers = GenDate.TicksPerYear;
 
         /// <summary>The caravans on the map that already had their chance.</summary>
@@ -38,7 +37,7 @@ namespace FreshQuests.Gambler
                 {
                     seenLords.RemoveAll(id => !lords.Any(l => l.loadID == id));
                     seenLords.Add(lords[i].loadID);
-                    if (map.IsPlayerHome && !HadGamblerRecently() && QuestSpacing.CanStartOutsidePool(FreshQuestsDefOf.FQ_Gambler) && Rand.Chance(ChancePerCaravan))
+                    if (map.IsPlayerHome && !HadGamblerRecently() && QuestSpacing.CanStartOutsidePool(FreshQuestsDefOf.FQ_Gambler) && Rand.Chance(BalanceRules.GamblerChance(FreshQuestsMod.Settings.HowOften)))
                     {
                         TryStartQuest(lords[i], checkCanRun: true);
                     }
