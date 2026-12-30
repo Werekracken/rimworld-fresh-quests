@@ -16,11 +16,11 @@
   <FreshQuests.Sculpture.SculptureStoryDef>
     <defName>FQ_SculptureStoryRival</defName>
     <label>the rival</label>
-    <reason>has a rival at home who got a sculpture for holding the gate against raiders, and means to have a better one</reason>
+    <reason>has a rival at home who got a sculpture for holding the gate against maddened wargs, and means to have a better one</reason>
     <arrival>{PAWN_nameDef} has asked twice how tall the finished sculpture will be, and whether your artists know how to carve a proper jawline.</arrival>
     <confessions>
-      <li>There were two of us holding the gate the night the raiders came through the fog. We stood shoulder to shoulder for three hours, until they gave up and ran. One of us got a sculpture in the middle of the square. The other one got a pat on the back.</li>
-      <li>My rival took two glancing hits at that gate, and people still bring it up in the mess hall like it won the fight. I wasn't touched once, because I actually knew how to use cover. You'd think coming home in one piece would count for more than bleeding on the cobblestones.</li>
+      <li>There were two of us at the gate the night the wargs went mad. We held it for three hours, until the last warg was down. I got a pat on the back, but the other one got a sculpture in the middle of the square.</li>
+      <li>My rival got bitten twice, and people still bring it up in the mess hall like it won the fight. I wasn't touched once, because I stayed behind the traps like we'd planned. You'd think coming home in one piece would count for more than bleeding on the cobblestones.</li>
     </confessions>
     <topic>who really held the gate</topic>
     <refused>"If I set that down next to the other one, I'll have lost twice. Leave it here, or break it up, or whatever you do with mistakes."</refused>
@@ -70,7 +70,7 @@
     <reason>was taken by raiders and given up for dead, and wants a sculpture to put beside the empty grave at home</reason>
     <arrival>{PAWN_nameDef} asked no one in particular to make sure the records show {PAWN_pronoun} arrived on {PAWN_possessive} own two feet.</arrival>
     <confessions>
-      <li>The raiders kept me in a cramped windowless cell for two months, waiting for someone to pay my ransom. Nobody paid, and nobody came looking. I finally broke out during a thunderstorm and walked three weeks home on sore feet. The first thing I saw outside the fence was a fresh mound of dirt with nobody buried there and my name carved on a plank.</li>
+      <li>The raiders kept me in a cramped windowless cell for two months, waiting for someone to pay my ransom. Nobody paid, and nobody came looking. I finally broke out during a thunderstorm and walked three weeks home across the tundra. The first thing I saw outside the fence was a fresh mound of dirt with nobody buried there and my name carved on a plank.</li>
       <li>Everyone at home had already divided up my tools and my clothes. I can't even fault them for it, I'd have done the same. Still, my neighbor walked right up to me wearing my best wool coat and told me I looked well. I want a likeness of myself bolted right beside that grave, so they have to walk past me every day.</li>
     </confessions>
     <topic>the long walk home from a raider camp</topic>
@@ -96,6 +96,24 @@
     <pleased>"Everything is actually where it's supposed to be. Both ears, proper nose, no strange lumps. You have no idea how much that means to me."</pleased>
     <delighted>{PAWN_nameDef} touches the sculpture's nose, and then {PAWN_possessive} own, and lets out a quiet laugh. "You know, I'd walked past that other thing so many times I was starting to wonder if it had my face right after all."</delighted>
     <emptyHanded>The other sculpture will be waiting in the yard to welcome {PAWN_objective} back.</emptyHanded>
+  </FreshQuests.Sculpture.SculptureStoryDef>
+
+  <!-- The boast grows each time it's told, and the truth slips out. Nobody should ever say outright that it's a lie. -->
+  <FreshQuests.Sculpture.SculptureStoryDef>
+    <defName>FQ_SculptureStorySurvivor</defName>
+    <label>the survivor</label>
+    <reason>is the only survivor of a tribe destroyed by mechanoids, and wants a sculpture as the hero who fought them</reason>
+    <arrival>{PAWN_nameDef} told your colonists about killing three of the mechanoids. By the time the bags were unpacked, it was five.</arrival>
+    <confessions>
+      <li>The blood machines came at night, with blades for arms. I put my spear through the first one, and then through six more. Ask anybody who was there. Well, you can't, but that's what they'd tell you.</li>
+      <li>I could hear them all night, going from hut to hut. You'd be surprised how much you can hear from the bottom of a grain pit. I was keeping watch from there, I mean. Between fights.</li>
+    </confessions>
+    <topic>how many mechanoids there were</topic>
+    <refused>"Is that supposed to be me, or one of the mechanoids?"</refused>
+    <disappointed>"It'll do. I'll tell people that I was wounded at the time."</disappointed>
+    <pleased>"That's it exactly. That's the face of somebody who killed nine of them."</pleased>
+    <delighted>{PAWN_nameDef} looks at it for a long time. "That's somebody who would have stayed and fought," {PAWN_pronoun} says at last, and doesn't mention a number.</delighted>
+    <emptyHanded>For now, people will just have to take {PAWN_possessive} word for it.</emptyHanded>
   </FreshQuests.Sculpture.SculptureStoryDef>
 
   <!-- The funny one. It works because the visitor is serious about it, and has a point. -->
