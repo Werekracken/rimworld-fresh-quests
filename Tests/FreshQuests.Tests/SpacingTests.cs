@@ -55,13 +55,6 @@ namespace FreshQuests.Tests
             Assert.True(SpacingRules.HasRoom(new[] { other }, Now, fromPool: true));
         }
 
-        [Fact]
-        public void My_quests_dont_take_over_the_random_pool()
-        {
-            Assert.NotEmpty(PoolQuests);
-            Assert.InRange(PoolQuests.Sum(Weight), 0f, SpacingRules.MostPoolWeight);
-        }
-
         /// <summary>This also makes sure that the player can turn it off in the mod settings.</summary>
         [Fact]
         public void Every_quest_asks_if_it_can_start()

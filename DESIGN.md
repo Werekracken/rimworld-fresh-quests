@@ -48,17 +48,20 @@ Nothing in a quest should pull an engrossed player out of the world they're play
 
 ## Spacing
 
-A mod full of quests shouldn't overwhelm players, on top of the game's own quests and those from other mods. These rules apply to every quest, and `SpacingRules.cs` has the numbers.
+A mod full of quests shouldn't overwhelm players, on top of the game's own quests and those from other mods. These rules apply to every quest, and `SpacingRules.cs` and `BalanceRules.cs` have the numbers.
 
 1. **Use the game's random quest pool by default.** The storyteller decides when a quest comes, and then draws one from the pool, which other mods share. So more quests in the pool means more variety, not more quests. A quest only starts another way if its story needs it, as the gambler's does.
 2. **One of my quests at a time, and at least 10 days after the last one ended.** An offer that's waiting for an answer counts. If one from the pool can't run, the game draws another quest instead, so the player doesn't miss out.
-3. **A quest from outside the pool waits until 3 days after any new quest**, including the game's and other mods'. That's the usual gap that most storytellers leave between random quests.
-4. **My quests can weigh at most 4 in the pool, all together.** The game's own quests weigh about 7 without expansions, so mine would soon crowd them out if each weighed 1. When I reach the limit, each one has to weigh less.
+3. **A quest from outside the pool waits until a day after any new quest**, including the game's and other mods'. Some storytellers send a quest every two or three days, so a longer wait would hardly ever be over.
+4. **Each of my quests is as likely as the likeliest quest that isn't mine**, out of the ones that could come at the time, and no likelier. For example, if that's a trade request, then the loan is exactly as likely as a trade request. When the likeliest one changes, mine change with it. That's about what they'd get without expansions if each weighed 1, but a fixed weight would mean something different in every game: with several expansions, the other quests can weigh six times as much, and mine would hardly ever come. A share of the pool wouldn't be fair either, because if only one of mine could come, it would get the whole share. A quest that should be rarer can weigh less than 1 in its def.
 
+- **The balance is worked out as the game goes on**, because it changes as quests unlock, come up, or can't run. Only the weights of my own quests change. Checking which quests can run is slow, so it happens during loading. After that, only the quick ones are checked again, one or two at a time, away from when the storyteller picks a quest.
+- **Quests that add colonists don't count toward the balance**, because the game draws those separately.
+- **Royalty's rule about favor doesn't hold my quests back.** When no quest has offered royal favor for a while, the game takes up to 99% off the ones that can't. That would keep mine away for long stretches, so the balance removes that factor from my quests, giving them a fair shot.
 - **I don't change the storyteller or other mods' quests.** Players chose those. It means that another quest can still arrive just after one of mine.
 - **Players can turn off any quest in the mod settings**, and they all start on. The game draws another quest instead, as in rule 2. A quest that's already been offered or started isn't affected.
-- **There's no setting for how often quests come**, because I'm not going to get into the business of modding mods.
-- **The tests check rules 2 to 4**, including that every quest asks for room before it starts. Debug actions ignore the spacing, and whether a quest is turned off.
+- **Players can make my quests more or less likely**, with one slider in the mod settings. It changes the odds that one of mine is drawn instead of another quest, and the chance that a caravan brings a gambler. What comes, and when, is still up to the storyteller and luck, and the spacing stays the same. There's no setting for anyone else's quests, because I'm not going to get into the business of modding mods.
+- **The tests check the numbers in rules 2 to 4**, and that every quest asks for room before it starts. Debug actions ignore the spacing, and whether a quest is turned off.
 
 ## Built quests
 

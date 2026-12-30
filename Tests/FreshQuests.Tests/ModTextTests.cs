@@ -127,7 +127,7 @@ namespace FreshQuests.Tests
 
             Assert.All(names, name => Assert.Contains(quests.Append("Shared"), q => name.StartsWith($"FQ_{q}", StringComparison.Ordinal)));
             Assert.NotEmpty(debugActions);
-            Assert.All(debugActions, name => Assert.Contains(quests, q => name.StartsWith($"{q.ToLowerInvariant()}: ", StringComparison.Ordinal)));
+            Assert.All(debugActions, name => Assert.Contains(quests.Append("Shared"), q => name.StartsWith($"{q.ToLowerInvariant()}: ", StringComparison.Ordinal)));
         }
 
         /// <summary>Anything that isn't saved is lost when the player loads a game.</summary>

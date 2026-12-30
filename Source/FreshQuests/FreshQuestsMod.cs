@@ -29,9 +29,22 @@ namespace FreshQuests
                 listing.CheckboxLabeled(quest.LabelCap, ref on, quest.description);
                 Settings.Set(quest, on);
             }
+            listing.Gap();
+            Settings.HowOften = listing.SliderLabeled(
+                "FQ_SharedHowOften".Translate(Settings.HowOften.ToString("0.#")), Settings.HowOften, BalanceRules.LeastOften, BalanceRules.MostOften, tooltip: "FQ_SharedHowOftenTip".Translate());
             listing.Gap(36f);
             DoRemoval(listing);
             listing.End();
+        }
+
+        /// <summary>The game calls this when the player closes the settings, so a change counts right away.</summary>
+        public override void WriteSettings()
+        {
+            base.WriteSettings();
+            if (Current.ProgramState == ProgramState.Playing)
+            {
+                Current.Game.GetComponent<QuestBalance>()?.CheckOurs();
+            }
         }
 
         /// <summary>The button that clears the mod out of the current game, for a player who wants to stop using it.</summary>

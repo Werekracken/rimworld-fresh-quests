@@ -4,6 +4,10 @@
   <!-- Above the list of quests in the mod settings. Their names and descriptions are in Defs/QuestScriptDefs. -->
   <FQ_SharedSettingsIntro>Choose which quests can come up. Turning one off doesn't affect a quest that you already have.</FQ_SharedSettingsIntro>
 
+  <!-- The label of a slider in the mod settings, such as "How likely they are: 1.5x", and its tooltip. {0} is the number. -->
+  <FQ_SharedHowOften>How likely they are: {0}x</FQ_SharedHowOften>
+  <FQ_SharedHowOftenTip>When it's time for a random quest, the storyteller picks one of those that could come at that moment. Some are likelier than others.\n\nAt 1x, each Fresh Quest has the same chance as the likeliest quest from RimWorld, its expansions, or your other mods. At 2x, it has twice that chance, and so on. This adjusts by itself to your expansions and other mods, and never changes their quests. Quests that add colonists aren't compared, because the storyteller picks those separately.\n\nThe Gambler comes with a trader caravan instead. The chance of that is 50% at 1x, and 100% from 2x.\n\nAt any setting, there's only one Fresh Quest at a time, then a break of at least 10 days, and the same one won't come again for at least a year.</FQ_SharedHowOftenTip>
+
   <!-- For taking the mod out of a game. The first is a button, and the second is shown in its place if no game is loaded. -->
   <FQ_SharedRemoval>Prepare to remove this mod</FQ_SharedRemoval>
   <FQ_SharedRemovalNoGame>To remove this mod from a game, load that game and come back here first. There will be a button that prepares it.</FQ_SharedRemovalNoGame>
