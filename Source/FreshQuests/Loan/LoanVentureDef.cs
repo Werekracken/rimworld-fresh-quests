@@ -37,18 +37,6 @@ namespace FreshQuests.Loan
         [MustTranslate]
         public string claimantRemark;
 
-        /// <summary>A note left with valuables, which says why they weren't spent on the venture.</summary>
-        [MustTranslate]
-        public string note;
-
-        /// <summary>What's in a case that was only made to feel full.</summary>
-        [MustTranslate]
-        public string filler;
-
-        /// <summary>Something that only matters to the borrower, and that the venture doesn't need.</summary>
-        [MustTranslate]
-        public string keepsake;
-
         public class Stage
         {
             /// <summary>How it went, if the borrower comes back.</summary>

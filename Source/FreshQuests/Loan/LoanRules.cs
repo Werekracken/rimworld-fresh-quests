@@ -53,9 +53,6 @@ namespace FreshQuests.Loan
         {
             Valuables,
             Junk,
-
-            /// <summary>Something that only matters to the borrower.</summary>
-            Keepsake,
         }
 
         /// <summary>What someone says about the case when they claim it's theirs. Only an honest claim gets its mark right.</summary>
@@ -121,15 +118,14 @@ namespace FreshQuests.Loan
             return lent * contents switch
             {
                 Contents.Valuables => 0.6f + (0.4f * roll),
-                Contents.Junk => 0.05f + (0.15f * roll),
-                _ => 0.05f,
+                _ => 0.05f + (0.15f * roll),
             };
         }
 
         /// <summary>A case that's really stolen always holds valuables, or nobody would come after it.</summary>
         public static Contents ContentsFor(bool stolen, float roll)
         {
-            return stolen || roll < 0.5f ? Contents.Valuables : roll < 0.75f ? Contents.Junk : Contents.Keepsake;
+            return stolen || roll < 0.5f ? Contents.Valuables : Contents.Junk;
         }
 
         /// <summary>Half of the claims are honest.</summary>

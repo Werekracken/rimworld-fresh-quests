@@ -18,12 +18,12 @@
   <FreshQuests.Gambler.GamblerTaleDef>
     <defName>FQ_GamblerTaleWatch</defName>
     <label>the night watch</label>
-    <rumor>The other guards won't play against {PAWN_nameDef} anymore, and none of them will say why.</rumor>
-    <opening>There used to be two of us on the night watch at my old settlement. When the perimeter was quiet and it only really needed one pair of eyes, we'd flip this coin to see who got to turn in early.</opening>
-    <middle>The last time, I called it right and got to crawl back into a warm bunk while he took the frost. I remember lying there, listening to the wind, pleased to have won four extra hours of sleep.</middle>
-    <last>The last night I won that flip, raiders came through the brush before dawn, and there was only one guard out in the dark to meet them. I've been trying to lose a flip that actually matters ever since.</last>
+    <rumor>The other guards won't play against {PAWN_nameDef}, and none of them will say why.</rumor>
+    <opening>There were two of us on the night watch at my old settlement. One night was so quiet that it only really needed one pair of eyes, so we flipped this coin to see who got to go back to bed.</opening>
+    <middle>I called it right and got to crawl back into a warm bunk while he took the watch. I remember lying there, pleased to have won four extra hours of sleep.</middle>
+    <last>Raiders came through the brush before dawn, and there was only one guard out in the dark to meet them. I've been trying to lose a flip that matters ever since.</last>
     <cleanedOut>{PAWN_nameDef} looks down at the coin for a long moment, then lets out a slow breath. "There," {PAWN_pronoun} says quietly, not really talking to you. "That's how it should have gone."</cleanedOut>
-    <won>"I won," says {PAWN_nameDef}, in the flat tone someone else might use to mention that it's started raining. The coin goes back into {PAWN_possessive} pocket very carefully, like something borrowed from a dead man.</won>
+    <won>"I won," says {PAWN_nameDef}, and doesn't sound pleased about it. The coin goes back into {PAWN_possessive} pocket very carefully.</won>
     <stopped>"No, you're right to leave it there. You take what you have, and you go back inside." {PAWN_nameDef} holds on to the coin for a beat longer before pocketing it.</stopped>
     <refused>{PAWN_nameDef} nods once and closes {PAWN_possessive} hand around the coin. "I won't push you on it. I ought to get some rest anyway, I have to work tonight."</refused>
   </FreshQuests.Gambler.GamblerTaleDef>
@@ -33,11 +33,11 @@
     <defName>FQ_GamblerTaleDebt</defName>
     <label>the debt</label>
     <rumor>Word is that {PAWN_nameDef} owes silver to some dangerous people, and has sworn off gambling at least half a dozen times.</rumor>
-    <opening>I owe some people back east a great deal of silver, and they've stopped sending polite reminders. All it takes is one good afternoon to clear the slate, and I've had good afternoons before.</opening>
+    <opening>I owe some people back east a great deal of silver, and they've stopped sending polite reminders. I really shouldn't be playing at all, but I've had good afternoons before.</opening>
     <middle>I had the whole sum together once, last year. I was halfway down the road to pay them off when I stopped at a campfire game just to double it, so there'd be something left over for me at the end.</middle>
     <last>I promised everyone at home that I'd quit for good, and I mean it. I will quit, right after this. There's just no sense in walking away while you're still behind.</last>
     <cleanedOut>{PAWN_nameDef} stares at the coin in {PAWN_possessive} palm, jaw tight. "It has to turn around eventually. I'm due." Then {PAWN_nameDef} glances nervously toward the caravan trader. "You don't need to mention this to anyone."</cleanedOut>
-    <won>"There! I knew it was due!" {PAWN_nameDef} doesn't say a word about the debt, though {PAWN_pronoun} looks quite excited. "Be a waste to stop on a streak like this," {PAWN_pronoun} adds, already looking around for somebody else to play.</won>
+    <won>"There! I knew it was due!" {PAWN_nameDef} doesn't say a word about the debt. "Be a waste to stop on a streak like this," {PAWN_pronoun} adds, already looking around for somebody else to play.</won>
     <stopped>"One more? Just a small one, to even things out." Nobody answers, and after a moment {PAWN_nameDef} clears {PAWN_possessive} throat and asks again.</stopped>
     <refused>"No, you're right. Smarter not to, honestly." {PAWN_nameDef} slips the coin into {PAWN_possessive} pocket, stands there for three seconds, and takes it right back out again.</refused>
   </FreshQuests.Gambler.GamblerTaleDef>
@@ -46,25 +46,25 @@
     <defName>FQ_GamblerTaleLand</defName>
     <label>the land</label>
     <rumor>{PAWN_nameDef} has been saving every scrap of pay to leave the caravan and settle down, and is running out of patience.</rumor>
-    <opening>I've spent eight years walking beside other people's pack animals. All I want is a patch of dirt with walls around it and a family inside. On a guard's wages, that's another ten years of dust.</opening>
+    <opening>I've spent eight years walking beside other people's pack animals. All I want is a patch of dirt with walls around it and a family inside. That's ten more years on a guard's pay, or a few good flips.</opening>
     <middle>People say to dig into a mountain, where nobody can get at you. The last ones who tried broke into an insect hive. I've picked a bend of river instead, with a cliff behind it and only one way in.</middle>
-    <last>If I wait too long, somebody else is going to stake that bend before I get there. Oh, they might still try to take it after I've built on it, too, but that's true of anywhere on this world.</last>
+    <last>There's someone waiting back home. I said I'd be gone two years, and that was eight years ago. The letters used to ask when I'm coming back. Now they only ask if I'm eating.</last>
     <cleanedOut>"Ten more years on the road, then." {PAWN_nameDef} looks around at what you're building here. "Look after it."</cleanedOut>
-    <won>{PAWN_nameDef} works out what a guard's share of the take comes to, and a slow, genuine smile breaks through. "That's the first room paid for, timber and all. There's someone waiting back home who'll be glad to hear it. We'd like children, once there's a solid door to shut behind them."</won>
-    <stopped>"Good. Take it and put it straight into your defenses." {PAWN_nameDef} pockets the coin with a nod. "That's what I'd do."</stopped>
+    <won>{PAWN_nameDef} works out what a guard's share of the take comes to, and smiles. "That's the first room paid for, timber and all. I can write home with good news, for once. We'd like children, once there's a solid door to shut behind them."</won>
+    <stopped>"Good. Quit while you're ahead, and build another wall." {PAWN_nameDef} pockets the coin with a nod. "That's what I'd do."</stopped>
     <refused>{PAWN_nameDef} looks around at your settlement and nods slowly. "No, I can't blame you. I wouldn't risk it either, if it were mine."</refused>
   </FreshQuests.Gambler.GamblerTaleDef>
 
   <FreshQuests.Gambler.GamblerTaleDef>
     <defName>FQ_GamblerTaleStake</defName>
     <label>the stake</label>
-    <rumor>{PAWN_nameDef} used to be a slave, and is said to have changed hands on the flip of a coin.</rumor>
-    <opening>I've seen this game from the other side of the table. I was a slave once, and my owner put me up against a crate of herbal medicine because he didn't want to part with his silver.</opening>
+    <rumor>People say that {PAWN_nameDef} used to be a slave, and changed hands on the flip of a coin.</rumor>
+    <opening>I was the stake in a game like this once. My owner put me up against a crate of herbal medicine because he didn't want to part with his silver.</opening>
     <middle>Nobody even told me there was a game going on. I was out by the troughs hauling water, and then a man walked over, wiped his hands, and told me to pack my bowl because I belonged to the caravan now.</middle>
-    <last>The caravan won me, and the trader let me work off the debt. It took four years of hauling and guarding. When the ledger was clear, I was handed the coin they'd flipped for me. It's this one.</last>
+    <last>The caravan won me, put me on guard duty, and gave me the coin they'd flipped for me. It's this one.</last>
     <cleanedOut>{PAWN_nameDef} helps to hand everything over, and checks that nothing was missed. "Well," {PAWN_pronoun} says evenly. "At least this time, I was the one who agreed to the bet."</cleanedOut>
-    <won>{PAWN_nameDef} takes no visible pleasure in the win. "It's over so quickly, isn't it? One flip in the air, and everything moves."</won>
-    <stopped>"Good. Most people keep pushing until they've put up something they had no right to lose." {PAWN_nameDef} drops the coin back into {PAWN_possessive} pocket.</stopped>
+    <won>{PAWN_nameDef} takes no visible pleasure in the win. "It's over so quickly, isn't it? One flip, and it all belongs to somebody else."</won>
+    <stopped>"Good. My last owner never knew when to stop." {PAWN_nameDef} drops the coin back into {PAWN_possessive} pocket.</stopped>
     <refused>"Good," says {PAWN_nameDef}, and sounds like {PAWN_pronoun} means it. "I always offer, but I never mind when somebody says no."</refused>
   </FreshQuests.Gambler.GamblerTaleDef>
 
@@ -86,12 +86,12 @@
     <defName>FQ_GamblerTaleProfessional</defName>
     <label>the professional</label>
     <rumor>{PAWN_nameDef} draws a guard's pay from the caravan, but makes a much better living off the settlements it visits.</rumor>
-    <opening>Guarding a caravan is just how I get from one town to the next; this coin is how I eat. Once you've cleaned out everyone with an itch to play in one settlement, it's time to pack up and find another.</opening>
-    <middle>People always ask if the coin is weighted or shaved. It isn't. I don't need it to be. Most people simply don't know when to walk away from a bet, and I do.</middle>
-    <last>The trader gets a cut of the pot for letting me use caravan stock, and I never put up more than I can afford to lose. That's not much of a secret, honestly, but hardly anyone ever sticks to that rule.</last>
-    <cleanedOut>"It happens. I budget for it." {PAWN_nameDef} shakes your hand briskly, not a trace of hard feelings in it. "Just don't let one good night convince you that you're good at this."</cleanedOut>
+    <opening>People always ask if the coin is weighted or shaved. It isn't. I don't need it to be. Most people simply don't know when to walk away from a bet, and I do.</opening>
+    <middle>Guarding a caravan is just how I get from one town to the next; this coin is how I eat. Once you've cleaned out everyone with an itch to play in one settlement, it's time to pack up and find another.</middle>
+    <last>I don't mind losing the small ones. They're bait, and cheap at the price. The last flip is where I make it all back, because hardly anybody walks away before it. You're still here, for one.</last>
+    <cleanedOut>"It happens. I budget for it." {PAWN_nameDef} shakes your hand briskly, not a trace of hard feelings in it.</cleanedOut>
     <won>{PAWN_nameDef} checks the winnings over with a practiced eye, no fuss and no gloating. "Thank you kindly. I'd tell you not to chase it, but I do have a living to make."</won>
-    <stopped>"That was the exact right moment to stop." {PAWN_nameDef} looks at you with a flicker of genuine respect. "Hardly anyone finds it. You might actually have had a head for this."</stopped>
+    <stopped>"That was the exact right moment to stop." {PAWN_nameDef} looks at you with new interest. "Hardly anyone finds it. You might actually have a head for this."</stopped>
     <refused>"Well, that's the one guaranteed way not to lose." {PAWN_nameDef} pockets the coin smoothly, with no hard feelings. "There's always another settlement down the road."</refused>
   </FreshQuests.Gambler.GamblerTaleDef>
 

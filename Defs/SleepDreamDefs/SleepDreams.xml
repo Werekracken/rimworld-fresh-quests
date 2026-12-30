@@ -42,7 +42,7 @@
     <nights>
       <li>A white ship came down from the sky just outside the perimeter without a sound, not even bending the grass. Its door stood open, spilling warm yellow light across the dirt. Inside were rows of cushioned seats, each with a brass nameplate, and nobody in the colony was missing one.</li>
       <li>They went up the ramp together to have a look. Every seat was already taken by people they'd lost or left behind over the years, sitting quietly to keep the cushions warm. Nobody looked angry or surprised to see them. Someone's grandmother tucked her knitting away and asked what had taken them so long.</li>
-      <li>The floor began to hum, low enough to feel in their teeth. They looked at each other, then back out the window at the colony, where somebody had left a single lamp burning by the door. One by one, they turned around and walked back down the ramp. Nobody aboard seemed surprised, and the grandmother had already packed them a lunch for the walk.</li>
+      <li>The floor began to hum, low enough to feel in their teeth. They looked at each other, then back out the window at the colony, where somebody had left a single lamp burning by the door. One by one, they turned around and walked back down the ramp. The grandmother had already packed them a lunch for the walk.</li>
     </nights>
     <finished>{PAWN_nameDef} is unusually quiet this morning. Most colonies stay on the ship, apparently.</finished>
     <unfinished>But they haven't made up their minds yet! And there's a lunch packed, and everything.</unfinished>
@@ -56,7 +56,7 @@
       <li>They carved a front door into the skin, hollowed out the middle, and moved their beds inside. Before long there were round windows, a tidy staircase, and a spare room for guests. Everyone agreed it was the finest house they'd ever lived in, and by unspoken agreement nobody mentioned the earthy smell.</li>
       <li>Winter came hard, and the pantry ran dry. For three days nobody said a word about the walls, until somebody was caught in the hallway licking the banister. They ate the guest room first, then the stairs, and by spring they were sitting in an empty field, very full, with nowhere to live. They'd saved one small piece with an eye on it, and they planted it.</li>
     </nights>
-    <finished>{PAWN_nameDef} calls the study the finest work of {PAWN_possessive} career, and asks politely what's for breakfast.</finished>
+    <finished>{PAWN_nameDef} calls the study the finest work of {PAWN_possessive} career. On the way out, {PAWN_pronoun} pats the door frame fondly, and then licks {PAWN_possessive} thumb.</finished>
     <unfinished>But it isn't winter yet! They still think it's only a... never mind. It was a very good potato.</unfinished>
   </FreshQuests.Sleep.SleepDreamDef>
 
@@ -68,7 +68,7 @@
       <li>They stood in a line by the wall to be counted, and when the tally came back, there was still one too many. So they went down the line asking questions that only a real colonist could answer, about how they came to the colony and things only they would know about the others. Every single person got every answer right.</li>
       <li>They held a quiet vote and sent somebody out into the dark. When they counted again, there was still one too many, so they held another vote. By the end of the night, only one person was left sitting at the long table. They counted themselves, just to be sure, and got two.</li>
     </nights>
-    <finished>{PAWN_nameDef} counts everyone at breakfast, frowns, and counts again. The second time, {PAWN_pronoun} remembers to leave out the researcher.</finished>
+    <finished>{PAWN_nameDef} counts everyone at breakfast, frowns, and counts again. The second time, {PAWN_pronoun} remembers to leave {PAWN_objective}self out.</finished>
     <unfinished>But they haven't voted yet! It's so much better once they've started voting.</unfinished>
   </FreshQuests.Sleep.SleepDreamDef>
 

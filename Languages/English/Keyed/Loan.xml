@@ -15,15 +15,11 @@
   <!-- Opening the case. {0}: what was lent. -->
   <FQ_LoanOpenConfirm>Open the case? That settles the loan: {PAWN_nameDef} keeps your {0} silver, and won't come back to pay. You keep what's inside, whatever it turns out to be worth.</FQ_LoanOpenConfirm>
   <FQ_LoanOpenedLabel>Case opened</FQ_LoanOpenedLabel>
-  <!-- {INSIDE}: one of the three below. -->
+  <!-- {INSIDE}: one of the two below. -->
   <FQ_LoanOpened>{PAWN_nameDef} breaks the seal and forces the lock. {INSIDE}</FQ_LoanOpened>
   <FQ_LoanOpenedSettled>The loan is settled. {PAWN_nameDef} won't be back.</FQ_LoanOpenedSettled>
-  <!-- {0}: the goods. -->
-  <FQ_LoanInsideValuables>Inside, packed with care, is something worth protecting: {0}.</FQ_LoanInsideValuables>
-  <FQ_LoanInsideNote>A note tucked beside it says, "{0}"</FQ_LoanInsideNote>
-  <!-- {0}: something odd or personal. {1}: the goods. -->
-  <FQ_LoanInsideJunk>Inside is {0}. The rest is only there to make the case feel full: {1}.</FQ_LoanInsideJunk>
-  <FQ_LoanInsideKeepsake>Inside is {0}. It isn't worth anything to anyone else. Tucked underneath is a little money: {1}.</FQ_LoanInsideKeepsake>
+  <FQ_LoanInsideValuables>Inside, packed with care, is something worth protecting.</FQ_LoanInsideValuables>
+  <FQ_LoanInsideJunk>What's inside is close to worthless. It was only there to make the case feel full.</FQ_LoanInsideJunk>
 
   <!-- The right-click menu -->
   <FQ_LoanTalk>Talk to {PAWN_nameDef} about the loan</FQ_LoanTalk>
@@ -96,11 +92,10 @@
   <FQ_LoanTake>Take the {0} silver</FQ_LoanTake>
   <FQ_LoanRide>Let it ride (lend all {0} silver again)</FQ_LoanRide>
   <FQ_LoanRiding>{PAWN_nameDef} puts the silver away again. "You've got nerve. Look after that case for me."</FQ_LoanRiding>
-  <!-- {INSIDE}: what was in the case. -->
-  <FQ_LoanRepaid>{PAWN_nameDef} hands over the silver, and takes the case back. "I suppose you've earned a look." {PAWN_nameDef} breaks the seal and lifts the lid. {INSIDE}\n\nThen {PAWN_nameDef} shuts it again, and shakes your hand.</FQ_LoanRepaid>
+  <FQ_LoanRepaid>{PAWN_nameDef} hands over the silver, takes the case back, and shakes your hand.</FQ_LoanRepaid>
   <!-- If the case is gone. {0}: the payment. -->
   <FQ_LoanReturnNoCase>{PAWN_nameDef} looks around for the case, and stops smiling. "It's not here, is it? Then you'll get back what you lent me, {0} silver, and not one piece more."</FQ_LoanReturnNoCase>
-  <FQ_LoanRepaidNoCase>{PAWN_nameDef} drops the silver at your feet. "I'd have told you what was in it, you know."</FQ_LoanRepaidNoCase>
+  <FQ_LoanRepaidNoCase>{PAWN_nameDef} drops the silver at your feet. "I trusted you with that case."</FQ_LoanRepaidNoCase>
 
   <!-- If nobody talked to them. {0}: the payment. -->
   <FQ_LoanLeftLabel>Loan repaid</FQ_LoanLeftLabel>

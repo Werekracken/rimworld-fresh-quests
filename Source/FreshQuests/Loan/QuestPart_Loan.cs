@@ -216,10 +216,6 @@ namespace FreshQuests.Loan
         public void ChangeVenture(LoanVentureDef other)
         {
             venture = other;
-            if (Contents is { } contents)
-            {
-                contents.venture = other;
-            }
         }
 
         // What the player can decide
@@ -237,7 +233,7 @@ namespace FreshQuests.Loan
             }
             ColonySilver.Give(Map, amount, borrower);
             loanCase = ThingMaker.MakeThing(FreshQuestsDefOf.FQ_LoanCase);
-            loanCase.TryGetComp<CompLoanCase>().contents = CaseContents.Make(amount, venture, borrower.Faction.def.techLevel, stolen: complication == Complication.Claimant && claim == Claim.Honest);
+            loanCase.TryGetComp<CompLoanCase>().contents = CaseContents.Make(amount, borrower.Faction.def.techLevel, stolen: complication == Complication.Claimant && claim == Claim.Honest);
             GenPlace.TryPlaceThing(loanCase, colonist.Position, colonist.Map, ThingPlaceMode.Near);
             FinishVisit();
         }

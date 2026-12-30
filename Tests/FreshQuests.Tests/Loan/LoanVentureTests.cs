@@ -10,8 +10,8 @@ namespace FreshQuests.Tests
     /// <summary>Checks that each venture has a whole story, because a missing part would only show up in one ending.</summary>
     public class LoanVentureTests
     {
-        private static readonly string[] Parts = { "label", "purpose", "pitch", "trouble", "buyerRemark", "claimantRemark", "note", "filler", "keepsake" };
-        private static readonly string[] SpokenParts = { "pitch", "trouble", "returned", "ride", "buyerRemark", "claimantRemark", "note" };
+        private static readonly string[] Parts = { "label", "purpose", "pitch", "trouble", "buyerRemark", "claimantRemark" };
+        private static readonly string[] SpokenParts = { "pitch", "trouble", "returned", "ride", "buyerRemark", "claimantRemark" };
 
         private static readonly List<XElement> Ventures = ModTextTests.Defs().Where(d => d.Name.LocalName.EndsWith("LoanVentureDef", StringComparison.Ordinal)).ToList();
 

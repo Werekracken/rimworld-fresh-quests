@@ -36,14 +36,14 @@
     <reason>led a settlement until the people there pulled down {PAWN_possessive} sculpture, and wants a new one</reason>
     <arrival>{PAWN_nameDef} gave a few brisk orders to your colonists on the way in, and seemed genuinely surprised when nobody followed them.</arrival>
     <confessions>
-      <li>I kept that settlement alive through five hard winters. When the stores ran low in the fourth year, I sat at the table with the ledger and decided who got full rations and who didn't. Somebody had to make that call, and none of the ones complaining now were volunteering for the chair.</li>
-      <li>When they finally stripped me of the chair, they hitched two pack muffalo to the old sculpture and hauled it off its plinth. I could hear the cheering from my own front porch. Some of the loudest voices in that crowd belonged to people I'd kept alive that fourth winter.</li>
+      <li>I kept that settlement alive through five hard winters. When the stores ran low in the fourth year, I sat at the table with the ledger and decided who got full rations and who didn't. Somebody had to make that call, and none of the ones complaining now were volunteering to do it.</li>
+      <li>When they finally put somebody else in charge, they hitched two pack muffalo to the old sculpture and hauled it off its plinth. I could hear the cheering from my own front porch. Some of the loudest voices in that crowd belonged to people I'd kept alive that fourth winter.</li>
     </confessions>
     <topic>the winters that {PAWN_pronoun} got people through</topic>
     <refused>"They'd have pulled that one down sooner, and I wouldn't have blamed them."</refused>
-    <disappointed>"Well, at least nobody will go to the trouble of hitching muffalo to it."</disappointed>
+    <disappointed>"Well, at least nobody will waste two good muffalo on pulling it down."</disappointed>
     <pleased>"Yes, there it is. That's how I looked when people still listened to me."</pleased>
-    <delighted>{PAWN_nameDef} looks at it for a long time without speaking. "I look so sure of myself," {PAWN_pronoun} says at last, almost to {PAWN_objective}self. It's a while before {PAWN_pronoun} adds, quieter, "I wasn't always right, you know. I just couldn't let them see me hesitate."</delighted>
+    <delighted>{PAWN_nameDef} looks at it for a long time without speaking. "I look so sure of myself," {PAWN_pronoun} says at last, almost to {PAWN_objective}self. It's a while before {PAWN_pronoun} adds, quieter, "I never was, you know. I used to count the food again every night, after everybody had gone to bed."</delighted>
     <emptyHanded>Back in the settlement square, there is still nothing left of the old sculpture but a cracked stone base.</emptyHanded>
   </FreshQuests.Sculpture.SculptureStoryDef>
 
@@ -60,7 +60,7 @@
     <refused>"Did somebody hit it with a shovel? Because that doesn't look like me on my worst morning."</refused>
     <disappointed>"You must have been working from my bad side, or by candlelight. Take the silver, and let's not tell anyone where I got it."</disappointed>
     <pleased>"I'll be honest, I was worried your artists wouldn't be able to do me justice. You came remarkably close, and I don't hand out compliments lightly."</pleased>
-    <delighted>{PAWN_nameDef} can't seem to look away from it, turning it slightly to catch the light. "There. That's settled, then. Now it doesn't matter quite so much what happens to the real one."</delighted>
+    <delighted>{PAWN_nameDef} can't seem to look away from it, stepping from side to side to catch the light. "There. That's settled, then. Now it doesn't matter quite so much what happens to the real one."</delighted>
     <emptyHanded>{PAWN_nameDef} is taking the long, safe trade road home to avoid any unnecessary risks to {PAWN_possessive} face.</emptyHanded>
   </FreshQuests.Sculpture.SculptureStoryDef>
 
@@ -70,14 +70,14 @@
     <reason>was taken by raiders and given up for dead, and wants a sculpture to put beside the empty grave at home</reason>
     <arrival>{PAWN_nameDef} asked no one in particular to make sure the records show {PAWN_pronoun} arrived on {PAWN_possessive} own two feet.</arrival>
     <confessions>
-      <li>The raiders kept me in a cramped windowless cell for two months, waiting for someone to pay my ransom. Nobody paid, and nobody came looking. I finally broke out during a thunderstorm and walked three weeks home across the tundra. The first thing I saw outside the fence was a fresh mound of dirt with nobody buried there and my name carved on a plank.</li>
+      <li>The raiders kept me in a cramped windowless cell for two months, while they argued over what I was worth. Nobody came looking. I finally broke out during a thunderstorm and walked three weeks home across the tundra. The first thing I saw outside the fence was a fresh mound of dirt with nobody buried there and my name carved on a plank.</li>
       <li>Everyone at home had already divided up my tools and my clothes. I can't even fault them for it, I'd have done the same. Still, my neighbor walked right up to me wearing my best wool coat and told me I looked well. I want a likeness of myself bolted right beside that grave, so they have to walk past me every day.</li>
     </confessions>
     <topic>the long walk home from a raider camp</topic>
-    <refused>"They left me in a cell for two months and divided up my things, and they still treated me better than that."</refused>
+    <refused>"At home they've got a heap of dirt with my name on it, and that's a better likeness."</refused>
     <disappointed>"It doesn't have to be flattering. It just has to be heavy enough that nobody can move it, and right in everybody's way."</disappointed>
     <pleased>"Good. That's going straight beside the grave, right along the path to the well where nobody can pretend they haven't seen it."</pleased>
-    <delighted>{PAWN_nameDef} rests a hand on it, and something in {PAWN_possessive} shoulders finally eases. "I was going to set this right beside the grave to spite them. Looking at it now, I think I'll have the grave filled in instead, and put this by my own front door."</delighted>
+    <delighted>{PAWN_nameDef} rests a hand on it, and leaves it there. "I was going to set this right beside the grave to spite them. Looking at it now, I think I'll have the grave leveled instead, and put this by my own front door."</delighted>
     <emptyHanded>The empty grave will still be the only thing at home with {PAWN_possessive} name on it.</emptyHanded>
   </FreshQuests.Sculpture.SculptureStoryDef>
 
