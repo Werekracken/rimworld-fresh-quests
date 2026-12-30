@@ -10,58 +10,63 @@
     "afterLost" and "afterRepaid" say if that ends in a raid, or in a feud that takes the case.
   -->
 
+  <!--
+    Makes fun of NFTs, but with things that exist in the game, so that it suits any technology. It replaced a story
+    about a cryptocurrency, and keeps that defName so that saves with one of those loans still work.
+  -->
   <FreshQuests.Loan.LoanVentureDef>
     <defName>FQ_LoanVentureCurrency</defName>
-    <label>cryptocurrency</label>
-    <minTechLevel>Industrial</minTechLevel>
-    <purpose>start a cryptocurrency</purpose>
-    <pitch>I'm starting a brand-new kind of money. Nobody can hold it, or weigh it, or even explain how it works, and that's exactly why people are going to want it. All I need is a little of the old kind of money to get the servers humming.</pitch>
-    <trouble>Everybody tried to buy in at the exact same minute, and the main computer caught fire. The money itself is completely fine! It's just inaccessible until I can afford new servers.</trouble>
+    <label>certificates of ownership</label>
+    <purpose>sell certificates of ownership</purpose>
+    <pitch>There's a sculptor two towns over who carves small sculptures of monkeys. They all look bored, and no two are quite the same. I'm going to sell certificates that say you own one. You wouldn't get the sculpture, only the certificate, but people will pay a fortune for that. All I need is good paper, and a wax seal that looks expensive.</pitch>
+    <trouble>Somebody has been copying my certificates, and nobody can tell the copies from the real ones. I need a much fancier seal, so that people know which ones are worth something.</trouble>
     <stages>
       <li>
-        <returned>I named the new coin after my pet porcupine, scribbled a logo on a napkin, and people couldn't throw their silver at me fast enough.</returned>
-        <lost>Everyone who had bought the new money decided to sell it on the exact same afternoon. By evening, the computer it was stored on was worth more as scrap.</lost>
-        <ride>Word's out now, and everybody wants a piece of it. Even my mother wrote to ask how to buy in, and she can't stand that porcupine.</ride>
+        <returned>I sold the same certificate to forty people, and not one of them has asked to take the sculpture home. Most of them haven't even been to see it.</returned>
+        <lost>All forty owners of the same sculpture turned up on the same day to collect it. {PAWN_nameDef} had to give back every piece of silver, and then the sculptor, who hadn't been told about any of this, wanted to be paid too.</lost>
+        <ride>Now they're selling their certificates to each other for twice what they paid. So I'm doing a second set, for a sculpture that nobody has made yet. That way, it can't disappoint anybody.</ride>
       </li>
       <li>
-        <returned>It's trading at four times what it was last week, and I still couldn't tell you what backs it besides pure stubbornness.</returned>
-        <lost>Everyone who had bought the new money panicked and sold on the exact same afternoon. Word is the first person to dump her share was {PAWN_nameDef}'s own mother.</lost>
-        <ride>So I'm launching a second one, named after my pet boomrat. Half the folks who missed the porcupine coin are furious about it, and they're already lined up with silver.</ride>
+        <returned>The second set sold out in an afternoon. A few people did ask to see the sculpture. I showed them the certificate, and they said that it was beautiful.</returned>
+        <lost>Somebody finally asked to see the new sculpture, and there wasn't one. By evening, everybody was trying to sell their certificates, and nobody wanted them. {PAWN_nameDef} had already spent all the silver on buying some back, to show confidence.</lost>
+        <ride>Now everybody wants to sell certificates, for their hats, and their beds, and a rock that looks like somebody's aunt. They'll all need paper and a seal. If I buy up all the paper first, they'll have to come to me.</ride>
       </li>
       <li>
-        <returned>The boomrat coin somehow did even better than the porcupine. I cashed out the whole lot this morning before anybody thought to ask what it's actually for.</returned>
-        <lost>Somebody at a trading post finally stood up and asked what the new money was actually good for. Nobody in the room had an answer, and by sundown it was worthless.</lost>
+        <returned>I sold paper and seals to half the people in four towns, and the other half bought what they made with it. I don't own a single certificate myself. I'm not a fool.</returned>
+        <lost>Everybody in four towns had certificates to sell, and there was nobody left to buy them. {PAWN_nameDef} had spent everything on paper, and is trying to sell it as kindling.</lost>
       </li>
     </stages>
-    <buyerRemark>And for money that nobody can even hold.</buyerRemark>
-    <claimantRemark>And now it's paying for imaginary money.</claimantRemark>
-    <note>In case the new money doesn't work.</note>
-    <filler>a certificate that declares the case to be worth a fortune</filler>
-    <keepsake>a photo of an angry, bristling porcupine, worn soft at the corners</keepsake>
+    <buyerRemark>And all for some pieces of paper.</buyerRemark>
+    <claimantRemark>And now it's paying for pieces of paper.</claimantRemark>
+    <note>This one is real. No certificate needed.</note>
+    <filler>a certificate that says you own whatever is in the case</filler>
+    <keepsake>a small, lopsided clay figure, with a child's name scratched into the base</keepsake>
   </FreshQuests.Loan.LoanVentureDef>
 
+  <!-- The ruin is one of the game's ancient shrines. The borrower suspects everyone of being after the treasure. -->
   <FreshQuests.Loan.LoanVentureDef>
     <defName>FQ_LoanVentureTreasure</defName>
     <label>treasure map</label>
-    <purpose>dig up a buried treasure</purpose>
-    <pitch>I've got half of an old treasure map. The prospector with the other half is willing to sell, but won't take a handshake. I'd tell you more, but then you'd know as much as I do.</pitch>
+    <minTechLevel>Industrial</minTechLevel>
+    <purpose>dig up an ancient treasure</purpose>
+    <pitch>I've got half of an old treasure map. It shows which region the treasure is in, but not the exact location. The prospector with the other half is willing to sell, but won't take a handshake. I'd tell you more, but then you'd know as much as I do.</pitch>
     <trouble>The prospector found out what the map is worth, and wants a lot more for the other half. Somebody must have talked. You're the only one I told, but I'm not accusing anybody.</trouble>
     <rivals>the {0} crew</rivals>
     <stages>
       <li>
-        <returned>There really was a chest down there, and it was packed to the lid. I took the long way back, in case anybody was following me. Nobody was, this time.</returned>
-        <lost>The two halves of the map matched up to the inch, and led straight to a freshly dug, empty hole. {PAWN_nameDef} accused both of the hired crews, who hadn't been paid yet, and had to promise each of them the sealed case to get away.</lost>
+        <returned>The map led to an old ruin with no door, so we made one. There was gold inside, and there were scythers standing all around it. None of them moved. We took what was nearest the door, and nobody breathed until we were over the hill. I took the long way back, in case anybody was following me.</returned>
+        <lost>The map led to an old ruin with no door, and the wall came down easily. Then the scythers inside woke up. Five of the diggers never made it out. {PAWN_nameDef} did, badly cut, and had to promise the sealed case to the survivors of both hired crews, who each want it as payment for their own dead.</lost>
         <afterLost>Feud</afterLost>
-        <ride>At the bottom of the chest was another map. A whole one, this time, so I don't need anybody's other half. I do need a crew, and they won't hear what they're digging for until we're there.</ride>
+        <ride>There's far more at the back, and this time I'm bringing EMP grenades, which stop a scyther cold for a little while. I need a new crew, too. The old one won't go back. They say it's the scythers, but I think somebody is paying them to get to the rest of it before I do.</ride>
       </li>
       <li>
-        <returned>The second map was good, too. It took nine days of digging, and then the crew tried to run off with the chest in the night. They didn't get far, because I was asleep on top of it.</returned>
-        <lost>The second map led straight to a neat, empty hole in the mud. Pinned to the bottom with a rusty nail was a note that just said, "Too slow." {PAWN_nameDef} is making a list of suspects, and you're on it.</lost>
-        <ride>There was a third map folded into the lining of that chest. I haven't told a soul. Well, now I've told you, so you'd better be in on it. Whoever buried all this clearly saved the real haul for last.</ride>
+        <returned>The grenades worked, though we still carried two people home. Behind the scythers was a row of cryptosleep caskets, all of them humming. We took the gold and left those shut. For now.</returned>
+        <lost>The grenades stopped the scythers for a little while, but not for long enough. {PAWN_nameDef} got out with three of the crew, and left everything else behind. {PAWN_nameDef} is sure that somebody sold them bad grenades on purpose.</lost>
+        <ride>Whoever is asleep in those caskets took their valuables in with them. I only want to open one. I'll need a few more people with guns, in case whoever it is wants their things back.</ride>
       </li>
       <li>
-        <returned>The third chest was the biggest one yet, and there was no map in it. I checked the lining, the lid, and the crew. I was sure that you'd have run off with the case by now, so I owe you an apology.</returned>
-        <lost>The third map dragged {PAWN_nameDef} across two mountain passes and a miserable swamp, the long way around, to shake off anybody following. It ended at the empty hole where the first treasure had been. Nobody had been following.</lost>
+        <returned>I opened one casket, and all of them opened. Six people climbed out, were sick on the floor, and asked what year it was. They paid us in gold to walk them to the nearest town. I was sure that you'd have run off with the case by now, so I owe you an apology.</returned>
+        <lost>{PAWN_nameDef} opened one casket, and all of them opened. The soldiers inside woke up angry, and much better armed than the people robbing them. Most of the crew is dead. {PAWN_nameDef} crawled out through the hole in the wall, with a bullet in one leg and nothing else.</lost>
       </li>
     </stages>
     <buyerRemark>And for half of a map.</buyerRemark>
@@ -75,7 +80,7 @@
     <defName>FQ_LoanVentureRacer</defName>
     <label>racing muffalo</label>
     <purpose>buy a racing muffalo</purpose>
-    <pitch>I've found the fastest muffalo alive, and his owner calls him bad-tempered. He isn't. He's sensitive, and nobody has ever believed in him. I need to buy him before anybody else watches him clear a fence.</pitch>
+    <pitch>I've found the fastest muffalo alive, and his owner calls him bad-tempered. He isn't. He's sensitive, and nobody has ever believed in him. One good race would win back what he costs, and plenty more. I need to buy him before anybody else watches him clear a fence.</pitch>
     <trouble>He got into the tack room and ate a leather saddle. It wasn't his fault. Somebody left it right where he could reach it. He'll run again, but patching up a muffalo's stomach costs more than you'd think.</trouble>
     <stages>
       <li>
@@ -100,33 +105,35 @@
     <keepsake>a faded ribbon for finishing last, with a tuft of fur tied to it</keepsake>
   </FreshQuests.Loan.LoanVentureDef>
 
+  <!-- Chemshine is from Vanilla Factions Expanded - Settlers, where muffalo crave it. It's only a word here, so it has to make sense without that mod. -->
   <FreshQuests.Loan.LoanVentureDef>
     <defName>FQ_LoanVentureBrewery</defName>
-    <label>brewery</label>
-    <purpose>open a brewery</purpose>
-    <pitch>My grandmother brewed a dark beer so good it had grown men weeping into their mugs. She never wrote the recipe down, because she said that anybody worth telling would remember it. I remember nearly all of it. All I'm missing is a brewery.</pitch>
-    <trouble>The very first batch blew the bungs out and exploded. That's actually a good sign, since it means the yeast has spirit, but it took half my barrels with it.</trouble>
+    <label>chemshine</label>
+    <minTechLevel>Industrial</minTechLevel>
+    <purpose>build a chemshine still</purpose>
+    <pitch>My grandmother made a chemshine so good it had grown men weeping into their mugs. She never wrote the recipe down, because she said that anybody worth telling would remember it. I remember nearly all of it. Every settlement on the trade road would buy it by the barrel, and all I'm missing is a still.</pitch>
+    <trouble>The very first batch blew the bungs out and exploded. You make it from chemfuel, so that's actually a good sign, but it took half my barrels with it.</trouble>
     <stages>
       <li>
         <returned>People wept! One of them had to lie down. Grandmother always said that if they're still standing, you've sold them water. They ordered casks for the trip home.</returned>
-        <lost>The beer had even more spirit than the recipe called for, and it took the roof off the brewery. Folks miles downwind said that it smelled like hops.</lost>
+        <lost>{PAWN_nameDef} put in more chemfuel than the recipe called for, and the still took the roof off. Folks miles downwind said that it made their eyes water.</lost>
         <ride>There's a market town down the river that wants thirty barrels for their harvest festival. They asked if it was safe. I said that it was my grandmother's recipe, and they seemed happy with that.</ride>
       </li>
       <li>
         <returned>The festival ran three days past schedule, because nobody was fit to clear up after it. They drank it down to the dregs, and then they asked if the dregs were for sale.</returned>
-        <lost>Half the town was sick for a week after the festival. The mayor confiscated the brewery, the remaining barrels, and every bit of {PAWN_nameDef}'s silver as damages. {PAWN_nameDef} maintains that they drank it too fast.</lost>
-        <ride>Now three neighboring towns want festivals of their own, so I'd need a second brewery. Grandmother always said that one was plenty to keep an eye on, but she never had orders like these.</ride>
+        <lost>A herd of wild muffalo smelled the chemshine, and got to the festival before the guests did. They drank all thirty barrels, and then they wrecked the town. The mayor took every bit of {PAWN_nameDef}'s silver as damages. {PAWN_nameDef} maintains that the fences were weak to begin with.</lost>
+        <ride>Now three neighboring towns want festivals of their own, so I'd need a second still. Grandmother always said that one was plenty to keep an eye on, but she never had orders like these.</ride>
       </li>
       <li>
-        <returned>Both breweries are steaming day and night, the silver's pouring in, and not a single barrel has exploded in weeks.</returned>
-        <lost>The second brewery was built right up against the first, to save on timber. When one boiler finally blew, it took the other one with it. {PAWN_nameDef} is calling it the best batch yet.</lost>
+        <returned>Both stills are running day and night, the silver's pouring in, and not a single barrel has exploded in weeks.</returned>
+        <lost>The second still was built right up against the first, to save on timber. When one finally blew, it took the other one with it. {PAWN_nameDef} is calling it the best batch yet.</lost>
       </li>
     </stages>
-    <buyerRemark>And for beer that nobody has tasted yet.</buyerRemark>
-    <claimantRemark>And now it's paying for beer.</claimantRemark>
-    <note>Not for spending on beer.</note>
+    <buyerRemark>And for chemshine that nobody has tasted yet.</buyerRemark>
+    <claimantRemark>And now it's paying for chemshine.</claimantRemark>
+    <note>Not for spending on chemshine.</note>
     <filler>one empty bottle</filler>
-    <keepsake>a chipped beer mug, wrapped in a grandmother's old apron</keepsake>
+    <keepsake>a chipped mug, wrapped in a grandmother's old apron</keepsake>
   </FreshQuests.Loan.LoanVentureDef>
 
   <FreshQuests.Loan.LoanVentureDef>
@@ -139,7 +146,7 @@
     <stages>
       <li>
         <returned>It went off without a hitch! The cake was as tall as my shoulder, the music didn't quit till dawn, and you wouldn't believe the silver people pinned to our coats.</returned>
-        <lost>The reception went smoothly until one cousin insulted another cousin's hat. Now both families are demanding compensation for the broken tables, and {PAWN_nameDef} promised both of them the sealed case.</lost>
+        <lost>The reception started smoothly, but there wasn't enough seating. One cousin was already in a bad mood, and having to eat without a table was the last straw. The cousin had a mental break and proceeded to ruin the cake, most of the gifts, and the clothes of anybody who stepped in. Both families want compensation, and {PAWN_nameDef} promised both of them the sealed case.</lost>
         <afterLost>Feud</afterLost>
         <ride>Now half the guests want me to organize their weddings, too. Just keeping up with the unmarried cousins would keep me in business all year.</ride>
       </li>

@@ -2,6 +2,14 @@
 
 Each release of Fresh Quests, newest first. The version matches `<modVersion>` in `About/About.xml`, which RimWorld shows in its mod list.
 
+## 1.1.0
+
+- Rewrote several stories so that they belong more clearly in RimWorld, with more of its creatures, dangers, and places.
+- Added a story to the sculpture quest: the only survivor of a tribe that was destroyed by mechanoids.
+- Replaced the loan quest's cryptocurrency story with one about selling certificates of ownership, which suits any technology level.
+- The loan quest's brewery story is now about chemshine. That story and the treasure map now need industrial technology.
+- For translators: the text of these stories has changed, so any translation of them needs updating.
+
 ## 1.0.1
 
 - The sculpture quest now only comes if you have a colonist who is assigned to do art. Before, it only needed one who was capable of it.

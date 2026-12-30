@@ -47,7 +47,7 @@
     <label>the land</label>
     <rumor>{PAWN_nameDef} has been saving every scrap of pay to leave the caravan and settle down, and is running out of patience.</rumor>
     <opening>I've spent eight years walking beside other people's pack animals. All I want is a patch of dirt with walls around it and a family inside. On a guard's wages, that's another ten years of dust.</opening>
-    <middle>I've picked out the ground, two valleys over from the trade road. There's a bend of river on one side and a sheer cliff on the other, so anyone coming at you only has one narrow approach to try.</middle>
+    <middle>People say to dig into a mountain, where nobody can get at you. The last ones who tried broke into an insect hive. I've picked a bend of river instead, with a cliff behind it and only one way in.</middle>
     <last>If I wait too long, somebody else is going to stake that bend before I get there. Oh, they might still try to take it after I've built on it, too, but that's true of anywhere on this world.</last>
     <cleanedOut>"Ten more years on the road, then." {PAWN_nameDef} looks around at what you're building here. "Look after it."</cleanedOut>
     <won>{PAWN_nameDef} works out what a guard's share of the take comes to, and a slow, genuine smile breaks through. "That's the first room paid for, timber and all. There's someone waiting back home who'll be glad to hear it. We'd like children, once there's a solid door to shut behind them."</won>
@@ -74,7 +74,7 @@
     <minTechLevel>Industrial</minTechLevel>
     <rumor>{PAWN_nameDef} walked away from something that should have been fatal, and has kept count of every lucky break since.</rumor>
     <opening>A mortar shell came through my roof, landed by my bed, and didn't go off. That's one. I climbed over it in the dark and didn't kick it. That's two. I've been writing them down ever since.</opening>
-    <middle>I'm up to eleven, if you count getting over an infection, and I do. Everybody tells me how lucky I am, as if that were good news. Nobody gets eleven for free. I think I'm running up a debt.</middle>
+    <middle>I'm up to eleven, if you count getting over sleeping sickness, and I do. Everybody tells me how lucky I am, as if that were good news. Nobody gets eleven for free. I think I'm running up a debt.</middle>
     <last>I've tried playing for a sack of rice, but luck that small isn't worth writing down. It has to be a bet that I'd be sorry to lose. Then I'd know if there's any left.</last>
     <cleanedOut>{PAWN_nameDef} takes out a small, worn notebook, writes one line, and underlines it. "So it does run out. Good to know. I'll keep my head down for a while."</cleanedOut>
     <won>{PAWN_nameDef} takes out a small, worn notebook, and adds a line to the list. "Another one," {PAWN_pronoun} says, like somebody reading out a bill.</won>
