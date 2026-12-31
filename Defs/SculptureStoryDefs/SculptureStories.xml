@@ -54,7 +54,7 @@
     <arrival>{PAWN_nameDef} would like your artists to know right away that the left side is the better one, and prefers to pose near a window.</arrival>
     <confessions>
       <li>Out here, it only takes one bad afternoon. I knew someone back home with a genuinely fine nose, and then a raider came around a corner with a wooden club. Now people ask about the nose before they even say hello. I'm not letting that happen without proof of how I looked first.</li>
-      <li>Whenever there's fighting, I hang back behind the sandbags. People have started to notice, of course. I tell them somebody has to watch the rear and call out flankers, which is true enough, but mostly it's the face. You don't get issued a spare.</li>
+      <li>Whenever there's fighting, I hang back behind the sandbags. People have started to notice, of course. I tell them somebody has to watch the rear and call out flankers, which is true enough, but mostly it's the face.</li>
     </confessions>
     <topic>{PAWN_possessive} better side, and the light it needs</topic>
     <refused>"Did somebody hit it with a shovel? Because that doesn't look like me on my worst morning."</refused>

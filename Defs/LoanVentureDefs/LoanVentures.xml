@@ -130,7 +130,7 @@
     <defName>FQ_LoanVentureWedding</defName>
     <label>wedding</label>
     <purpose>pay for a wedding</purpose>
-    <pitch>I'm getting married. Our families have been killing each other since before either of us was born. One side's boomalope got into the other side's corn, somebody shot it, and the fire took the whole harvest. Nobody's ever settled who owes whom. They've agreed to sit down together for one day, but neither side will pay for food that the other side gets to eat. I need a feast, musicians, and a cake tall enough to need scaffolding. The wedding gifts will cover it twice over.</pitch>
+    <pitch>I'm getting married. Our families have been killing each other since before either of us was born. One side's boomalope got into the other side's corn, somebody shot it, and the fire took the whole harvest. Nobody's ever settled who owes whom. They've agreed to sit down together for one day, but neither side will pay for food that the other side gets to eat. I need a feast, musicians, and a cake big enough for both families. The wedding gifts will cover it twice over.</pitch>
     <trouble>Word got out that both families are really coming, and the guest list doubled overnight. I can't turn anybody away, because their whole side would take it as an insult. I didn't even know I had this many cousins.</trouble>
     <rivals>the {0} family</rivals>
     <stages>

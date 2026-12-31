@@ -101,7 +101,7 @@
     <label>the boomrat king</label>
     <nights>
       <li>A plump boomrat wearing a crown strolled through the main gate and announced, in a crisp voice, that it was in charge now. Everyone looked at one another, and nobody could think of a single good reason to argue.</li>
-      <li>The boomrat issued three simple laws: no running indoors, no open candles near the beds, and a mandatory nap after lunch. Within a day, the colony had never been run so smoothly. Nobody liked to say so out loud in front of the usual leader.</li>
+      <li>The boomrat issued three simple laws: no running indoors, no open candles near the beds, and a mandatory nap after lunch. Within a day, the colony was running more smoothly than it ever had. Nobody liked to say so out loud in front of the usual leader.</li>
       <li>At sunset the boomrat retired, set the little crown on the table, and waddled out into the grass. They took turns trying it on. It was oddly warm, and ticked faintly against their temples. Whoever wore it understood every law at once, and walked back to their chair very, very carefully.</li>
     </nights>
     <finished>{PAWN_nameDef} walks to the edge of the colony very, very carefully, and reminds everyone on the way out not to run.</finished>
@@ -114,7 +114,7 @@
     <nights>
       <li>They woke up standing under bright lights on a wooden stage, facing a packed theater. Nobody had been given a script, nobody knew which play it was, and the curtain was already up. Out in the dark, hundreds of people leaned forward in their seats.</li>
       <li>For lack of a better idea, they just started doing their usual chores. The audience gasped softly when someone washed a pot. When somebody fetched a broom and swept the floorboards, a man in the front row had to be helped outside for air.</li>
-      <li>At last the heavy velvet curtain came down. Behind it sat their own colony, with warm dinner already laid out on the table. They pulled up chairs and tried to eat like nothing had happened, while somewhere beyond the dark walls, people were still clapping.</li>
+      <li>At last the heavy velvet curtain came down. Behind it sat their own colony, with a warm dinner already laid out on the table. They pulled up chairs and tried to eat like nothing had happened, while somewhere beyond the dark walls, people were still clapping.</li>
     </nights>
     <finished>At breakfast, somebody starts sweeping the floor. {PAWN_nameDef} begins to clap, catches {PAWN_objective}self, and looks deeply embarrassed.</finished>
     <unfinished>But the curtain hasn't come down yet! And it was so hard to fill all those seats.</unfinished>

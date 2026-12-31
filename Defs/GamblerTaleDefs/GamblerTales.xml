@@ -61,7 +61,7 @@
     <rumor>People say that {PAWN_nameDef} used to be a slave, and changed hands on the flip of a coin.</rumor>
     <opening>I was the stake in a game like this once. My owner put me up against a crate of herbal medicine because he didn't want to part with his silver.</opening>
     <middle>Nobody even told me there was a game going on. I was out by the troughs hauling water, and then a man walked over, wiped his hands, and told me to pack my bowl because I belonged to the caravan now.</middle>
-    <last>The caravan won me, and I guarded it until I'd earned my freedom. That day, they gave me the coin they'd flipped for me. It's this one.</last>
+    <last>The caravan won me, put me on guard duty, and gave me the coin they'd flipped for me. It's this one.</last>
     <cleanedOut>{PAWN_nameDef} helps to hand everything over, and checks that nothing was missed. "Well," {PAWN_pronoun} says evenly. "At least this time, I was the one who agreed to the bet."</cleanedOut>
     <won>{PAWN_nameDef} takes no visible pleasure in the win. "It's over so quickly, isn't it? One flip, and it all belongs to somebody else."</won>
     <stopped>"Good. The man who bet me never knew when to stop." {PAWN_nameDef} drops the coin back into {PAWN_possessive} pocket.</stopped>
