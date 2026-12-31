@@ -76,11 +76,11 @@
     <defName>FQ_SleepDreamSea</defName>
     <label>the sea under the floor</label>
     <nights>
-      <li>There was a cold sea moving right beneath the colony floorboards. If they stood still, they could hear slow waves slapping against the joists, and by morning everyone's socks were wet.</li>
+      <li>There was a cold sea moving right beneath the colony floorboards. If they stood still, they could hear slow waves slapping against the joists, and before long everyone's socks were wet.</li>
       <li>They pried up a floorboard with a crowbar and peered down. Far below, in black water, drifted a small wooden boat with a single oil lamp at the bow. The people in it were fishing quietly, with their lines rising straight up through the cracks in the floor and into the colony.</li>
       <li>One of the lines jerked tight, and the whole colony was hauled down through the floorboards, beds and blankets and all. The fishers held each of them up beside the lamp and measured them carefully with a notched stick. "Too small," one said mildly, and tossed them all back up.</li>
     </nights>
-    <finished>{PAWN_nameDef} has spent the morning crouched with one ear pressed to the floor. "Nothing," {PAWN_pronoun} says, sounding genuinely disappointed, and wrings out a sock.</finished>
+    <finished>{PAWN_nameDef} has spent the morning crouched with one ear pressed to the floor. "Nothing," {PAWN_pronoun} says, sounding genuinely disappointed.</finished>
     <unfinished>But they haven't been measured yet! Nobody ever believes how small they are.</unfinished>
   </FreshQuests.Sleep.SleepDreamDef>
 

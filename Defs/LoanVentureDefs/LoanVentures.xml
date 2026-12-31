@@ -63,7 +63,7 @@
         <ride>Whoever is asleep in those caskets took their valuables in with them. I only want to open one. I'll need a few more people with guns, in case whoever it is wants their things back.</ride>
       </li>
       <li>
-        <returned>I opened one casket, and all of them opened. Six people climbed out, were sick on the floor, and asked what year it was. They paid us in gold to walk them to the nearest town. On the way here, I started to think that you were in on it too, so I owe you an apology.</returned>
+        <returned>I opened one casket, and all of them opened. Six people climbed out, were sick on the floor, and asked what year it was. They paid us in gold to walk them to the nearest town. By the time I got here, I'd convinced myself that you'd sold my case, so I owe you an apology.</returned>
         <lost>{PAWN_nameDef} opened one casket, and all of them opened. The soldiers inside woke up angry, and much better armed than the people robbing them. {PAWN_nameDef} crawled out through the hole in the wall with a bullet in one leg and nothing else, and promised the sealed case to what was left of one crew, and then to what was left of the other.</lost>
         <afterLost>Feud</afterLost>
       </li>
@@ -175,7 +175,7 @@
         <afterRepaid>Raid</afterRepaid>
         <lost>The raiders were awake and waiting in the brush. {PAWN_nameDef} and {PAWN_possessive} brother barely escaped with their lives, and left everything else behind.</lost>
         <afterLost>Raid</afterLost>
-        <ride>We carried out silver, but had to leave the prisoners in their cages. My brother knows all their names. Their families would pay everything they own to see them again. Someone has to go back for them, even with the whole camp on edge.</ride>
+        <ride>We carried out silver, but had to leave the prisoners in their cages. My brother knows all their names. Their families would pay everything they own to see them again. Someone has to go back for them, but the whole camp's on edge now. The two of us can't do it alone, so we'd have to hire people who can fight.</ride>
       </li>
       <li>
         <returned>Eleven people are back with their families. The youngest is six years old. The raiders aren't far behind us, so bar your gates.</returned>

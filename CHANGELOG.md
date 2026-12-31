@@ -2,6 +2,10 @@
 
 Each release of Fresh Quests, newest first. The version matches `<modVersion>` in `About/About.xml`, which RimWorld shows in its mod list.
 
+## 1.3.1
+
+- Fixed small continuity and connection errors in some stories.
+
 ## 1.3.0
 
 - Rewrote parts of many stories. They should be clearer, and make sense however the quest goes.
