@@ -33,7 +33,7 @@
   <FreshQuests.Sculpture.SculptureStoryDef>
     <defName>FQ_SculptureStoryToppled</defName>
     <label>the toppled leader</label>
-    <reason>led a settlement until the people there pulled down {PAWN_possessive} sculpture, and wants a new one</reason>
+    <reason>led a settlement until the people there replaced {PAWN_objective} and pulled down {PAWN_possessive} sculpture, and wants a new one</reason>
     <arrival>{PAWN_nameDef} gave a few brisk orders to your colonists on the way in, and seemed genuinely surprised when nobody followed them.</arrival>
     <confessions>
       <li>I kept that settlement alive through five hard winters. When the stores ran low in the fourth year, I sat at the table with the ledger and decided who got full rations and who didn't. Somebody had to make that call, and none of the ones complaining now were volunteering to do it.</li>
