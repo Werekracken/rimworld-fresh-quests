@@ -55,17 +55,12 @@ namespace FreshQuests.Loan
             fighters = new List<Pawn>();
             FactionDef kind = KindOfGroup(borrower.Faction?.def);
             if (!Find.Storyteller.difficulty.allowViolentQuests || kind == null
-                || !RCellFinder.TryFindRandomPawnEntryCell(out IntVec3 entry, map, CellFinder.EdgeRoadChance_Friendly))
+                || !TryFindEntries(map, CellFinder.EdgeRoadChance_Friendly, out IntVec3 entry, out IntVec3 farEntry))
             {
                 return false;
             }
-            // They come from different sides of the map if they can, or else the fight starts at once.
-            if (!RCellFinder.TryFindRandomPawnEntryCell(out IntVec3 farEntry, map, CellFinder.EdgeRoadChance_Friendly, extraValidator: c => !c.InHorDistOf(entry, map.Size.x / 2f)))
-            {
-                farEntry = entry;
-            }
-            first = MakeGroup(kind, nameFormat, enemy: null);
-            second = MakeGroup(kind, nameFormat, enemy: first);
+            first = MakeGroup(kind, nameFormat);
+            second = MakeGroup(kind, nameFormat, first);
             float points = LoanRules.FeudPoints(StorytellerUtility.DefaultThreatPointsNow(map));
             List<Pawn> firstSide = Generate(first, map, points);
             List<Pawn> secondSide = Generate(second, map, points);
@@ -77,6 +72,68 @@ namespace FreshQuests.Loan
             Send(secondSide, second, first, map, farEntry, meetingSpot);
             fighters.AddRange(firstSide);
             fighters.AddRange(secondSide);
+            return true;
+        }
+
+        /// <summary>
+        /// Starts two raids at once, by made-up groups who are hostile to the player and to each other. Returns false if
+        /// the player has turned off major threats or quest threats, or if there's no way in.
+        /// </summary>
+        /// <param name="map">Where they attack.</param>
+        /// <param name="borrower">Both groups are like the borrower's own people, so they suit the world.</param>
+        /// <param name="nameFormat">What to call each group. {0} is its leader's last name.</param>
+        /// <param name="first">One side.</param>
+        /// <param name="second">The other side.</param>
+        /// <param name="fighters">Everyone who came.</param>
+        public static bool TryStartRivalRaids(Map map, Pawn borrower, string nameFormat, out Faction first, out Faction second, out List<Pawn> fighters)
+        {
+            first = second = null;
+            fighters = new List<Pawn>();
+            FactionDef kind = KindOfGroup(borrower.Faction?.def);
+            if (Find.Storyteller.difficulty is not { allowBigThreats: true, allowViolentQuests: true } || kind == null
+                || !TryFindEntries(map, CellFinder.EdgeRoadChance_Hostile, out IntVec3 entry, out IntVec3 farEntry))
+            {
+                return false;
+            }
+            first = MakeGroup(kind, nameFormat, Faction.OfPlayer);
+            second = MakeGroup(kind, nameFormat, Faction.OfPlayer, first);
+            // Both are worked out before anyone arrives, so that they're equal.
+            float points = LoanRules.RivalRaidPoints(StorytellerUtility.DefaultThreatPointsNow(map));
+            StartRaid(first, map, entry, points);
+            StartRaid(second, map, farEntry, points);
+            fighters.AddRange(map.mapPawns.SpawnedPawnsInFaction(first));
+            fighters.AddRange(map.mapPawns.SpawnedPawnsInFaction(second));
+            return fighters.Count > 0;
+        }
+
+        /// <summary>Starts one of the game's own raids, without its letter.</summary>
+        private static void StartRaid(Faction faction, Map map, IntVec3 entry, float points)
+        {
+            IncidentParms parms = StorytellerUtility.DefaultParmsNow(IncidentCategoryDefOf.ThreatBig, map);
+            parms.faction = faction;
+            parms.forced = true;
+            parms.points = points;
+            parms.spawnCenter = entry;
+            parms.raidStrategy = RaidStrategyDefOf.ImmediateAttack;
+            parms.raidArrivalMode = PawnsArrivalModeDefOf.EdgeWalkIn;
+            parms.sendLetter = false;
+            IncidentDefOf.RaidEnemy.Worker.TryExecute(parms);
+        }
+
+        /// <summary>Finds a way in for each group, on different sides of the map if possible, or else they'd start fighting at once.</summary>
+        private static bool TryFindEntries(Map map, float roadChance, out IntVec3 entry, out IntVec3 farEntry)
+        {
+            farEntry = IntVec3.Invalid;
+            if (!RCellFinder.TryFindRandomPawnEntryCell(out IntVec3 near, map, roadChance))
+            {
+                entry = IntVec3.Invalid;
+                return false;
+            }
+            entry = near;
+            if (!RCellFinder.TryFindRandomPawnEntryCell(out farEntry, map, roadChance, extraValidator: c => !c.InHorDistOf(near, map.Size.x / 2f)))
+            {
+                farEntry = near;
+            }
             return true;
         }
 
@@ -96,11 +153,11 @@ namespace FreshQuests.Loan
         /// Makes a faction that only exists for the fight, the same way as the game's refugee quest. The player doesn't
         /// see it in the list of factions, and the game removes it when its people are gone.
         /// </summary>
-        private static Faction MakeGroup(FactionDef kind, string nameFormat, Faction enemy)
+        private static Faction MakeGroup(FactionDef kind, string nameFormat, params Faction[] enemies)
         {
             var relations = Find.FactionManager.AllFactionsListForReading
-                .Where(f => f == enemy || !f.def.PermanentlyHostileTo(kind))
-                .Select(f => new FactionRelation(f, f == enemy ? FactionRelationKind.Hostile : FactionRelationKind.Neutral))
+                .Where(f => enemies.Contains(f) || !f.def.PermanentlyHostileTo(kind))
+                .Select(f => new FactionRelation(f, enemies.Contains(f) ? FactionRelationKind.Hostile : FactionRelationKind.Neutral))
                 .ToList();
             Faction group = FactionGenerator.NewGeneratedFactionWithRelations(kind, relations, hidden: true);
             group.temporary = true;

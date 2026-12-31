@@ -2,6 +2,10 @@
 
 Each release of Fresh Quests, newest first. The version matches `<modVersion>` in `About/About.xml`, which RimWorld shows in its mod list.
 
+## 1.4.0
+
+- Changed how the loan quest's treasure map ends when it goes wrong. Both crews now raid your colony for the case at the same time, and fight each other as well as you. You keep the case if you can hold them off.
+
 ## 1.3.1
 
 - Fixed small continuity and connection errors in some stories.

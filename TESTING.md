@@ -74,7 +74,7 @@ Use a colony with at least 500 silver in storage. Skipping counts the skipped da
 - [ ] **Wait for repayment:** the story carries on through every visit, what's owed keeps growing, and the borrower pays what was promised.
 - [ ] **Open the case:** you're warned first, and then get what the letter says.
 - [ ] **Meet each visitor:** the buyer, both kinds of claimant, the second loan, and letting it ride. The text reads well, and they leave as soon as you've answered.
-- [ ] **Fail into a battle:** the ransom brings a raid. The wedding brings two families who fight outside the colony, and don't fight again after you rescue someone from each.
+- [ ] **Fail into a battle:** the ransom brings a raid. The wedding brings two families who fight outside the colony, and don't fight again after you rescue someone from each. The treasure map brings two crews who attack from different sides, and fight you and each other. The case is still there.
 
 ### The sleep study
 

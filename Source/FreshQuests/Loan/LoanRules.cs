@@ -73,6 +73,9 @@ namespace FreshQuests.Loan
 
             /// <summary>Two groups fight over the case, and the player loses it.</summary>
             Feud,
+
+            /// <summary>Two groups who both want the case raid the colony at once. The player keeps it if they can.</summary>
+            RivalRaids,
         }
 
         /// <summary>What the borrower owes. It grows by the same amount each day.</summary>
@@ -141,6 +144,12 @@ namespace FreshQuests.Loan
 
         /// <summary>How strong each side of a feud is. It's always enough for a few fighters, even at a poor colony.</summary>
         public static float FeudPoints(float threatPoints) => Math.Clamp(threatPoints * 0.75f, 400f, 2500f);
+
+        /// <summary>
+        /// How strong each of two rival raids is. Unlike a feud, there's no minimum here, because both of them attack the
+        /// player, and that would be too much for a poor colony.
+        /// </summary>
+        public static float RivalRaidPoints(float threatPoints) => threatPoints * 0.75f;
 
         private static int Round(float amount) => (int)amount / RoundTo * RoundTo;
     }

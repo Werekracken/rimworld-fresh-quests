@@ -112,5 +112,14 @@ namespace FreshQuests.Tests
         {
             Assert.Equal(expected, LoanRules.FeudPoints(threat));
         }
+
+        [Theory]
+        [InlineData(100, 75)]
+        [InlineData(1000, 750)]
+        [InlineData(10000, 7500)]
+        public void Each_rival_raid_is_three_quarters_of_a_usual_raid(float threat, float expected)
+        {
+            Assert.Equal(expected, LoanRules.RivalRaidPoints(threat));
+        }
     }
 }

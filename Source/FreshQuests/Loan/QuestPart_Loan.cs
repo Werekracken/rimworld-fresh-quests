@@ -378,7 +378,7 @@ namespace FreshQuests.Loan
         {
             if (fate != Fate.Fine || !CanBorrowerCome)
             {
-                if (fate == Fate.Ruined && Stage.afterLost == Aftermath.Feud && !CanSomeoneCome())
+                if (fate == Fate.Ruined && Stage.afterLost is Aftermath.Feud or Aftermath.RivalRaids && !CanSomeoneCome())
                 {
                     return;
                 }
@@ -388,7 +388,7 @@ namespace FreshQuests.Loan
             TryStartVisit(Visit.Repayment, "FQ_LoanReturnLabel".Translate(borrower.Named("PAWN")), "FQ_LoanReturnLetter".Translate(borrower.Named("PAWN")));
         }
 
-        /// <summary>The loan won't be repaid. The player keeps the case, unless two groups come to fight over it.</summary>
+        /// <summary>The loan won't be repaid. The player keeps the case, unless a feud breaks out over it.</summary>
         private void LoseBorrower()
         {
             NamedArgument person = borrower.Named("PAWN");
@@ -400,6 +400,7 @@ namespace FreshQuests.Loan
             };
             Aftermath aftermath = fate == Fate.Ruined ? Stage.afterLost : Aftermath.None;
             LookTargets targets = HasCase ? loanCase : LookTargets.Invalid;
+            LetterDef letterDef = LetterDefOf.NegativeEvent;
             if (aftermath == Aftermath.Feud && LoanBattles.TryStartFeud(Map, borrower, venture.rivals, out Faction first, out Faction second, out List<Pawn> fighters))
             {
                 letter += "\n\n" + FeudText(first, second);
@@ -409,9 +410,15 @@ namespace FreshQuests.Loan
                     loanCase.Destroy();
                 }
             }
+            else if (aftermath == Aftermath.RivalRaids && LoanBattles.TryStartRivalRaids(Map, borrower, venture.rivals, out first, out second, out fighters))
+            {
+                letter += "\n\n" + (HasCase ? "FQ_LoanRivalRaidsCase" : "FQ_LoanRivalRaidsNoCase").Translate(first.Named("FIRST"), second.Named("SECOND"));
+                targets = fighters;
+                letterDef = LetterDefOf.ThreatBig;
+            }
             else if (HasCase)
             {
-                if (aftermath == Aftermath.Feud)
+                if (aftermath is Aftermath.Feud or Aftermath.RivalRaids)
                 {
                     letter += "\n\n" + "FQ_LoanFeudNobody".Translate();
                 }
@@ -421,7 +428,7 @@ namespace FreshQuests.Loan
             {
                 letter += "\n\n" + "FQ_LoanLostRaid".Translate();
             }
-            Find.LetterStack.ReceiveLetter("FQ_LoanLostLabel".Translate(), letter, LetterDefOf.NegativeEvent, targets, null, quest);
+            Find.LetterStack.ReceiveLetter("FQ_LoanLostLabel".Translate(), letter, letterDef, targets, null, quest);
             EndEarly(QuestEndOutcome.Fail);
         }
 
