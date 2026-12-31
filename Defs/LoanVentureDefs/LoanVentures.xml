@@ -175,7 +175,7 @@
         <afterRepaid>Raid</afterRepaid>
         <lost>The raiders were awake and waiting in the brush. {PAWN_nameDef} and {PAWN_possessive} brother barely escaped with their lives, and left everything else behind.</lost>
         <afterLost>Raid</afterLost>
-        <ride>We carried out silver, but had to leave the prisoners in their cages. My brother knows all their names. Their families would pay everything they own to see them again. Someone has to go back for them, even with the whole camp on edge.</ride>
+        <ride>We carried out silver, but had to leave the prisoners in their cages. My brother knows all their names. Their families would pay everything they own to see them again. Someone has to go back for them, but the whole camp's on edge now. The two of us can't do it alone, so we'd have to hire people who can fight.</ride>
       </li>
       <li>
         <returned>Eleven people are back with their families. The youngest is six years old. The raiders aren't far behind us, so bar your gates.</returned>
