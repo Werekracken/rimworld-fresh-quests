@@ -18,7 +18,7 @@
   <!-- {INSIDE}: one of the two below. -->
   <FQ_LoanOpened>{PAWN_nameDef} breaks the seal and forces the lock. {INSIDE}</FQ_LoanOpened>
   <FQ_LoanOpenedSettled>The loan is settled. {PAWN_nameDef} won't be back.</FQ_LoanOpenedSettled>
-  <FQ_LoanInsideValuables>Inside, packed with care, is something worth protecting.</FQ_LoanInsideValuables>
+  <FQ_LoanInsideValuables>Inside, packed with care, is something valuable.</FQ_LoanInsideValuables>
   <FQ_LoanInsideJunk>What's inside is close to worthless. It was only there to make the case feel full.</FQ_LoanInsideJunk>
 
   <!-- The right-click menu -->
@@ -61,7 +61,7 @@
   <FQ_LoanClaimMark>You ask how anyone could tell. "It has {0}," says {PAWN_nameDef}. "I'd know it anywhere. Go and look."</FQ_LoanClaimMark>
   <FQ_LoanClaimVague>You ask how anyone could tell. "It's a case," says {PAWN_nameDef}. "Metal. Locked. I'd know it if I saw it. Why, don't you believe me?"</FQ_LoanClaimVague>
   <!-- {0}: what was lent. {1} and {2}: changes in goodwill. -->
-  <FQ_LoanClaimStakes>If it's true and you return the case, {FACTION_name} will repay the {0} silver you lent, and be grateful ({1} goodwill). If it's true and you refuse, they'll remember it ({2} goodwill), and {BORROWER_nameDef} may not get away for long enough to pay you.\n\nIf it's a lie and you hand over the case, you'll have nothing.</FQ_LoanClaimStakes>
+  <FQ_LoanClaimStakes>If it's true and you return the case, {FACTION_name} will repay the {0} silver you lent, and be grateful ({1} goodwill). If it's true and you refuse, they'll remember it ({2} goodwill), and they may catch {BORROWER_nameDef} before you're paid.\n\nIf it's a lie and you hand over the case, you'll have nothing.</FQ_LoanClaimStakes>
   <FQ_LoanGiveUp>Hand over the case</FQ_LoanGiveUp>
   <!-- {0}: what was lent. -->
   <FQ_LoanGaveToOwner>{PAWN_nameDef} runs a hand over the lid, and says nothing for a while. "Thank you. You didn't have to believe me." {PAWN_nameDef} counts out {0} silver. "{FACTION_name} won't let you lose out for doing the right thing."</FQ_LoanGaveToOwner>

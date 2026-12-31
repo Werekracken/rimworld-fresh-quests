@@ -160,7 +160,7 @@ The venture is what the borrower wants the silver for, and its story runs throug
 **Why it's like this:**
 
 - **The case hints at value without promising any.** The borrower only says that it means a great deal to them. Half of the time it's something valuable, though never worth more than the loan, and otherwise it's close to worthless.
-- **Patient players never find out what was inside.** The only way to know is to open the case, and give up the possible return on investment.
+- **Players who get paid back never find out what was inside.** The only way to know while they wait is to open the case, and give up the possible return on investment.
 - **A lying claimant can be caught.** The case has a mark that the player can check against their story.
 - **Letting it ride has a risk**, or it would always be the right answer. It's worth it on average.
 - **The venture decides whether failing leads to a battle**, but never how likely it is to fail. The borrower admits both risks before every choice.

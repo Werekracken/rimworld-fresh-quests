@@ -56,7 +56,7 @@
       <li>They carved a front door into the skin, hollowed out the middle, and moved their beds inside. Before long there were round windows, a tidy staircase, and a spare room for guests. Everyone agreed it was the finest house they'd ever lived in, and by unspoken agreement nobody mentioned the earthy smell.</li>
       <li>Winter came hard, and the pantry ran dry. For three days nobody said a word about the walls, until somebody was caught in the hallway licking the banister. They ate the guest room first, then the stairs, and by spring they were sitting in an empty field, very full, with nowhere to live. They'd saved one small piece with an eye on it, and they planted it.</li>
     </nights>
-    <finished>{PAWN_nameDef} calls the study the finest work of {PAWN_possessive} career. On the way out, {PAWN_pronoun} pats the door frame fondly, and then licks {PAWN_possessive} thumb.</finished>
+    <finished>{PAWN_nameDef} calls the study the finest work of {PAWN_possessive} career, and asks politely what's for breakfast.</finished>
     <unfinished>But it isn't winter yet! They still think it's only a... never mind. It was a very good potato.</unfinished>
   </FreshQuests.Sleep.SleepDreamDef>
 
@@ -80,7 +80,7 @@
       <li>They pried up a floorboard with a crowbar and peered down. Far below, in black water, drifted a small wooden boat with a single oil lamp at the bow. The people in it were fishing quietly, with their lines rising straight up through the cracks in the floor and into the colony.</li>
       <li>One of the lines jerked tight, and the whole colony was hauled down through the floorboards, beds and blankets and all. The fishers held each of them up beside the lamp and measured them carefully with a notched stick. "Too small," one said mildly, and tossed them all back up.</li>
     </nights>
-    <finished>{PAWN_nameDef} has spent the morning crouched with one ear pressed to the floorboards. "Nothing," {PAWN_pronoun} says, sounding genuinely disappointed, and wrings out a sock.</finished>
+    <finished>{PAWN_nameDef} has spent the morning crouched with one ear pressed to the floor. "Nothing," {PAWN_pronoun} says, sounding genuinely disappointed, and wrings out a sock.</finished>
     <unfinished>But they haven't been measured yet! Nobody ever believes how small they are.</unfinished>
   </FreshQuests.Sleep.SleepDreamDef>
 

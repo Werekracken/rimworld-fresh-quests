@@ -21,7 +21,7 @@
   <FQ_SleepAskTerms>If you end the study now, you keep the silver and {PAWN_nameDef} goes home, but your relations won't improve.</FQ_SleepAskTerms>
   <FQ_SleepCarryOn>Carry on with the study</FQ_SleepCarryOn>
   <FQ_SleepEndNow>End the study now</FQ_SleepEndNow>
-  <FQ_SleepGoodbye>"Ah. Well, that's a pity. I had such plans for tomorrow night." {PAWN_nameDef} packs up the notebooks, and looks back at the beds a little wistfully.</FQ_SleepGoodbye>
+  <FQ_SleepGoodbye>"Ah. Well, that's a pity. I had such plans for tonight." {PAWN_nameDef} packs up the notebooks, and looks back at the beds a little wistfully.</FQ_SleepGoodbye>
   <!-- {REMARK}: about the shared dream, which they won't hear the end of. -->
   <FQ_SleepGoodbyeMidDream>"{REMARK}" {PAWN_nameDef} packs up the notebooks, and looks back at the beds a little wistfully.</FQ_SleepGoodbyeMidDream>
 

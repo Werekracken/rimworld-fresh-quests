@@ -17,8 +17,8 @@
   <FreshQuests.Loan.LoanVentureDef>
     <defName>FQ_LoanVentureCurrency</defName>
     <label>certificates of ownership</label>
-    <purpose>sell certificates of ownership</purpose>
-    <pitch>I carve and sell small sculptures of monkeys. They all look bored, and no two are quite the same. It's a lot of work. I'm going to start selling certificates that say you own one. You wouldn't get the sculpture, only the certificate. But there's just one for each monkey, and people will pay a fortune for something that nobody else can have. Paper and a wax seal to create the certificates are cheap. What I need silver for is paying a few important people to show theirs off first.</pitch>
+    <purpose>sell certificates for sculptures of monkeys</purpose>
+    <pitch>I carve and sell small sculptures of monkeys. They all look bored, and no two are quite the same. Now I'm going to sell certificates that say you own one. You wouldn't get the sculpture, only the certificate. But there's just one for each monkey, and people will pay a fortune for something that nobody else can have. Paper and wax are cheap. What I need silver for is paying a few important people to show theirs off first.</pitch>
     <trouble>Somebody has been copying my certificates, and nobody can tell the copies from the real ones. I need a seal that can't be copied, and those aren't cheap.</trouble>
     <stages>
       <li>
@@ -33,7 +33,7 @@
       </li>
       <li>
         <returned>I sold paper and seals to half the people in four towns, and the other half bought what they made with them. I don't own a single certificate myself. I'm not a fool.</returned>
-        <lost>By the time {PAWN_nameDef} had bought up all the paper, everybody in four towns already had certificates to sell, and there was nobody left to buy them. All the silver went on the paper, and {PAWN_nameDef} is trying to sell it as kindling.</lost>
+        <lost>By the time {PAWN_nameDef} had bought up all the paper, everybody in four towns already had certificates to sell, and there was nobody left to buy them. All the silver went on the paper, and now {PAWN_pronoun} is trying to sell it as kindling.</lost>
       </li>
     </stages>
     <buyerRemark>And all for some pieces of paper.</buyerRemark>
@@ -58,12 +58,12 @@
       </li>
       <li>
         <returned>The grenades worked, though we still carried two people home. Behind the scythers was a row of cryptosleep caskets, all of them humming. We took the gold and left those shut.</returned>
-        <lost>The grenades stopped the scythers for a little while, but not for long enough. {PAWN_nameDef} got out with a handful of survivors and none of the gold, and is sure that somebody sold them bad grenades on purpose. Both crews want payment for their dead, and {PAWN_nameDef} has promised each of them the sealed case.</lost>
+        <lost>The grenades stopped the scythers for a little while, but not for long enough. {PAWN_nameDef} got out with a handful of survivors and none of the gold, and is sure that somebody sold them bad grenades on purpose. Both crews want payment for their dead, and {PAWN_pronoun} has promised each of them the sealed case.</lost>
         <afterLost>Feud</afterLost>
         <ride>Whoever is asleep in those caskets took their valuables in with them. I only want to open one. I'll need a few more people with guns, in case whoever it is wants their things back.</ride>
       </li>
       <li>
-        <returned>I opened one casket, and all of them opened. Six people climbed out, were sick on the floor, and asked what year it was. They paid us in gold to walk them to the nearest town. I was sure that you'd have run off with the case by now, so I owe you an apology.</returned>
+        <returned>I opened one casket, and all of them opened. Six people climbed out, were sick on the floor, and asked what year it was. They paid us in gold to walk them to the nearest town. On the way here, I started to think that you were in on it too, so I owe you an apology.</returned>
         <lost>{PAWN_nameDef} opened one casket, and all of them opened. The soldiers inside woke up angry, and much better armed than the people robbing them. {PAWN_nameDef} crawled out through the hole in the wall with a bullet in one leg and nothing else, and promised the sealed case to what was left of one crew, and then to what was left of the other.</lost>
         <afterLost>Feud</afterLost>
       </li>
@@ -114,7 +114,7 @@
       </li>
       <li>
         <returned>They drank all thirty barrels, and nobody came to any harm. There was an old woman there who used to buy from my grandmother, and she sang the song that Grandmother always sang at the still. I'd thought it was only a song. It's the rest of the recipe.</returned>
-        <lost>Some of the barrels were bad, and four people at the festival lost their sight. {PAWN_nameDef} had known that something was missing from the recipe, and hadn't warned them. The town took every piece of silver that {PAWN_nameDef} had.</lost>
+        <lost>Some of the barrels were bad, and four people at the festival lost their sight. {PAWN_nameDef} had known that something was missing from the recipe, and hadn't warned them. The town took every piece of silver that {PAWN_pronoun} had.</lost>
         <ride>Now three more towns are asking for it, so I'd need a second still. Grandmother always said that one was as many as a person could watch. But she never had orders like these.</ride>
       </li>
       <li>

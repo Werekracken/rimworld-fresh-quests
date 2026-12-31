@@ -19,14 +19,14 @@
     <reason>has a rival at home who got a sculpture for holding the gate against maddened wargs, and means to have a better one</reason>
     <arrival>{PAWN_nameDef} has asked twice how tall the finished sculpture will be, and whether your artists know how to carve a proper jawline.</arrival>
     <confessions>
-      <li>There were two of us at the gate the night the wargs went mad. We held it for three hours, until the last warg was down. I got a pat on the back, but the other one got a sculpture in the middle of the square.</li>
+      <li>There were two of us at the gate the night the wargs went mad. We held it for three hours, until the last warg was down. I got a pat on the back. My rival got a sculpture in the middle of the square.</li>
       <li>My rival got bitten twice, and people still bring it up in the mess hall like it won the fight. I wasn't touched once, because I stayed behind the traps like we'd planned. You'd think coming home in one piece would count for more than bleeding on the cobblestones.</li>
     </confessions>
     <topic>who really held the gate</topic>
     <refused>"If I set that down next to the other one, I'll have lost twice. Leave it here, or break it up, or whatever you do with mistakes."</refused>
     <disappointed>"I'll have it put up somewhere high, in bad light. That way people will know I have one, and won't be able to look at it too closely."</disappointed>
     <pleased>"Now that is better than the other one. Better posture, better finish, everything. You haven't seen the other one, of course, but you can take my word for it."</pleased>
-    <delighted>{PAWN_nameDef} walks right up to it, and slowly stands up a little straighter. "I was going to bolt it down right across from the other one, just to watch people compare them. Looking at this, that seems petty now. Maybe I'll put it in my own quarters instead."</delighted>
+    <delighted>{PAWN_nameDef} walks right up to it, and slowly stands up a little straighter. "I'm having it put right next to the other one. People can say what they like about which is better. There were two of us at that gate."</delighted>
     <emptyHanded>There will still be only one sculpture in the middle of the settlement, and {PAWN_nameDef} will have to walk past it every morning.</emptyHanded>
   </FreshQuests.Sculpture.SculptureStoryDef>
 
@@ -41,7 +41,7 @@
     </confessions>
     <topic>the winters that {PAWN_pronoun} got people through</topic>
     <refused>"They'd have pulled that one down sooner, and I wouldn't have blamed them."</refused>
-    <disappointed>"Well, at least nobody will waste two good muffalo on pulling it down."</disappointed>
+    <disappointed>"Well, at least nobody will go to the trouble of hitching muffalo to it."</disappointed>
     <pleased>"Yes, there it is. That's how I looked when people still listened to me."</pleased>
     <delighted>{PAWN_nameDef} looks at it for a long time without speaking. "I look so sure of myself," {PAWN_pronoun} says at last, almost to {PAWN_objective}self. It's a while before {PAWN_pronoun} adds, quieter, "I never was, you know. I used to count the food again every night, after everybody had gone to bed."</delighted>
     <emptyHanded>Back in the settlement square, there is still nothing left of the old sculpture but a cracked stone base.</emptyHanded>
@@ -62,23 +62,6 @@
     <pleased>"I'll be honest, I was worried your artists wouldn't be able to do me justice. You came remarkably close, and I don't hand out compliments lightly."</pleased>
     <delighted>{PAWN_nameDef} can't seem to look away from it, stepping from side to side to catch the light. "There. That's settled, then. Now it doesn't matter quite so much what happens to the real one."</delighted>
     <emptyHanded>{PAWN_nameDef} is taking the long, safe trade road home to avoid any unnecessary risks to {PAWN_possessive} face.</emptyHanded>
-  </FreshQuests.Sculpture.SculptureStoryDef>
-
-  <FreshQuests.Sculpture.SculptureStoryDef>
-    <defName>FQ_SculptureStoryGrave</defName>
-    <label>the empty grave</label>
-    <reason>was taken by raiders and given up for dead, and wants a sculpture to put beside the empty grave at home</reason>
-    <arrival>{PAWN_nameDef} asked no one in particular to make sure the records show {PAWN_pronoun} arrived on {PAWN_possessive} own two feet.</arrival>
-    <confessions>
-      <li>The raiders kept me in a cramped windowless cell for two months, while they argued over what I was worth. Nobody came looking. I finally broke out during a thunderstorm and walked three weeks home across the tundra. The first thing I saw outside the fence was a fresh mound of dirt with nobody buried there and my name carved on a plank.</li>
-      <li>Everyone at home had already divided up my tools and my clothes. I can't even fault them for it, I'd have done the same. Still, my neighbor walked right up to me wearing my best wool coat and told me I looked well. I want a likeness of myself bolted right beside that grave, so they have to walk past me every day.</li>
-    </confessions>
-    <topic>the long walk home from a raider camp</topic>
-    <refused>"At home they've got a heap of dirt with my name on it, and that's a better likeness."</refused>
-    <disappointed>"It doesn't have to be flattering. It just has to be heavy enough that nobody can move it, and right in everybody's way."</disappointed>
-    <pleased>"Good. That's going straight beside the grave, right along the path to the well where nobody can pretend they haven't seen it."</pleased>
-    <delighted>{PAWN_nameDef} rests a hand on it, and leaves it there. "I was going to set this right beside the grave to spite them. Looking at it now, I think I'll have the grave leveled instead, and put this by my own front door."</delighted>
-    <emptyHanded>The empty grave will still be the only thing at home with {PAWN_possessive} name on it.</emptyHanded>
   </FreshQuests.Sculpture.SculptureStoryDef>
 
   <FreshQuests.Sculpture.SculptureStoryDef>
@@ -121,14 +104,14 @@
     <defName>FQ_SculptureStoryCrows</defName>
     <label>the crows</label>
     <reason>has made enemies of some crows at home, and wants a decoy to put in the field</reason>
-    <arrival>{PAWN_nameDef} kept glancing up at the eaves and fence posts on the way in, as if checking who was watching.</arrival>
+    <arrival>{PAWN_nameDef} kept glancing up at the sky on the way in, as if checking who was watching.</arrival>
     <confessions>
       <li>I threw one rock at a crow last spring to chase it off the rice seedlings. Just one, and I didn't even hit it. Turns out crows remember faces, and they tell their friends. They leave everybody else in the settlement completely alone, and they wait on the roof for me to step outside.</li>
       <li>All the neighbors think it's hilarious. Easy for them to laugh when they can walk to the fields in daylight. I've been doing all my planting at midnight for a solid year now, and last week I realized I'd planted half a row of healroot upside down because I couldn't see my own hands.</li>
     </confessions>
     <topic>some crows with long memories</topic>
     <refused>"They're crows, not moles. They're not going to fall for that."</refused>
-    <disappointed>"From twenty paces up on a fence post, maybe, if there's also a sandstorm. It'll have to do."</disappointed>
+    <disappointed>"From twenty paces away, maybe, if there's also a sandstorm. It'll have to do."</disappointed>
     <pleased>"That should do the trick. Honestly, from across a field, that would fool me."</pleased>
     <delighted>{PAWN_nameDef} backs away to see it from a distance, and then comes back for a closer look. "Seems a real shame to leave work this good out in the rain for birds to peck at. Maybe I'll just buy a wide-brimmed hat for the fields, and keep this indoors."</delighted>
     <emptyHanded>It looks like it will be another year of planting by moonlight.</emptyHanded>
