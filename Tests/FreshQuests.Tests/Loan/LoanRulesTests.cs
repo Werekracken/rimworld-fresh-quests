@@ -69,7 +69,7 @@ namespace FreshQuests.Tests
         public void A_stolen_case_holds_valuables()
         {
             Assert.All(Rolls, roll => Assert.Equal(Contents.Valuables, LoanRules.ContentsFor(stolen: true, roll)));
-            Assert.Equal(3, Rolls.Select(roll => LoanRules.ContentsFor(stolen: false, roll)).Distinct().Count());
+            Assert.Equal(2, Rolls.Select(roll => LoanRules.ContentsFor(stolen: false, roll)).Distinct().Count());
         }
 
         [Fact]

@@ -95,12 +95,12 @@
         <li>likeness(quality&lt;=1)->It looks as if [SITTER_nameDef] was described to the sculptor through a closed door.</li>
         <li>likeness(quality&lt;=1)->The sculptor had [SITTER_nameDef] sitting right there, which makes it harder to explain.</li>
         <li>likeness(quality&lt;=1)->It has the right number of eyes, and that's the best that can be said for it.</li>
-        <li>mistaken_for->a potato with opinions</li>
+        <li>mistaken_for->a potato</li>
         <li>mistaken_for->a melted candle</li>
-        <li>mistaken_for->a boulder that has heard bad news</li>
+        <li>mistaken_for->a boulder</li>
         <li>mistaken_for->a muffalo in a collar</li>
         <li>mistaken_for->a warning to others</li>
-        <li>mistaken_for->a loaf of bread with regrets</li>
+        <li>mistaken_for->a loaf of bread</li>
         <li>mistaken_for->the sculptor's thumb</li>
         <!-- Normal and good -->
         <li>likeness(quality>=2,quality&lt;=3)->It's clearly [SITTER_nameDef], on [ordinary_day].</li>
@@ -152,7 +152,7 @@
         <li>detail(p=2)->The expression is meant to show [feeling], according to [SITTER_nameDef].</li>
         <li>detail(p=2)->[SITTER_nameDef] asked for [feeling], and the sculptor saw [other_feeling].</li>
         <li>detail(p=2)->Under the collar, someone has carved [carving].</li>
-        <li>detail(p=2)->On the back, in small letters, is [carving].</li>
+        <li>detail(p=2)->On the back, where few people will look, someone has carved [carving].</li>
         <li>detail(p=2)->[SITTER_nameDef] spent most of the sitting talking about [topic].</li>
         <li>detail(p=2)->The sculptor worked while [SITTER_nameDef] talked about [topic], and some of that is in the face.</li>
         <li>detail(p=2)->The base is carved with [base].</li>
@@ -161,7 +161,7 @@
         <li>detail->The [feature] was done last, and in a hurry.</li>
         <li>detail->The marks of a life in [HOME_name] haven't been smoothed away.</li>
         <li>detail->It has the look of someone who has been [SITTER_titleIndef] and would rather not discuss it.</li>
-        <li>detail->One side is more finished than the other, because [SITTER_nameDef] wouldn't stop turning toward the window.</li>
+        <li>detail->One side is more finished than the other, because [SITTER_nameDef] wouldn't stop turning toward the light.</li>
         <li>detail->A thumbprint by the ear was left there on purpose.</li>
         <li>carving->the words "[SITTER_nameDef] was here"</li>
         <li>carving->the words "[SITTER_nameDef] sat very still"</li>

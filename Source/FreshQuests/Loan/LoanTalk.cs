@@ -153,9 +153,8 @@ namespace FreshQuests.Loan
             var node = new DiaNode(text);
             Add(node, "FQ_LoanTake".Translate(payment), () =>
             {
-                string inside = part.Contents.Description;
                 part.Repay(colonist.Position);
-                return EndNode("FQ_LoanRepaid".Translate(Person, inside.Named("INSIDE")));
+                return EndNode("FQ_LoanRepaid".Translate(Person));
             });
             if (part.CanRide)
             {

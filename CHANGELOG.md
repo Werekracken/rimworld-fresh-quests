@@ -2,6 +2,11 @@
 
 Each release of Fresh Quests, newest first. The version matches `<modVersion>` in `About/About.xml`, which RimWorld shows in its mod list.
 
+## 1.3.0
+
+- Rewrote parts of many stories. They should be clearer, and make sense however the quest goes.
+- For translators: the text of many stories has changed, so any translation of them needs updating.
+
 ## 1.2.0
 
 - Added a slider to the mod settings for how likely these quests are, from 0.5x to 10x. A higher number makes the storyteller more likely to pick them over other quests, but it's still random. It also changes the chance that a trader caravan brings a gambler.

@@ -15,15 +15,11 @@
   <!-- Opening the case. {0}: what was lent. -->
   <FQ_LoanOpenConfirm>Open the case? That settles the loan: {PAWN_nameDef} keeps your {0} silver, and won't come back to pay. You keep what's inside, whatever it turns out to be worth.</FQ_LoanOpenConfirm>
   <FQ_LoanOpenedLabel>Case opened</FQ_LoanOpenedLabel>
-  <!-- {INSIDE}: one of the three below. -->
+  <!-- {INSIDE}: one of the two below. -->
   <FQ_LoanOpened>{PAWN_nameDef} breaks the seal and forces the lock. {INSIDE}</FQ_LoanOpened>
   <FQ_LoanOpenedSettled>The loan is settled. {PAWN_nameDef} won't be back.</FQ_LoanOpenedSettled>
-  <!-- {0}: the goods. -->
-  <FQ_LoanInsideValuables>Inside, packed with care, is something worth protecting: {0}.</FQ_LoanInsideValuables>
-  <FQ_LoanInsideNote>A note tucked beside it says, "{0}"</FQ_LoanInsideNote>
-  <!-- {0}: something odd or personal. {1}: the goods. -->
-  <FQ_LoanInsideJunk>Inside is {0}. The rest is only there to make the case feel full: {1}.</FQ_LoanInsideJunk>
-  <FQ_LoanInsideKeepsake>Inside is {0}. It isn't worth anything to anyone else. Tucked underneath is a little money: {1}.</FQ_LoanInsideKeepsake>
+  <FQ_LoanInsideValuables>Inside, packed with care, is something valuable.</FQ_LoanInsideValuables>
+  <FQ_LoanInsideJunk>What's inside is close to worthless. It was only there to make the case feel full.</FQ_LoanInsideJunk>
 
   <!-- The right-click menu -->
   <FQ_LoanTalk>Talk to {PAWN_nameDef} about the loan</FQ_LoanTalk>
@@ -65,7 +61,7 @@
   <FQ_LoanClaimMark>You ask how anyone could tell. "It has {0}," says {PAWN_nameDef}. "I'd know it anywhere. Go and look."</FQ_LoanClaimMark>
   <FQ_LoanClaimVague>You ask how anyone could tell. "It's a case," says {PAWN_nameDef}. "Metal. Locked. I'd know it if I saw it. Why, don't you believe me?"</FQ_LoanClaimVague>
   <!-- {0}: what was lent. {1} and {2}: changes in goodwill. -->
-  <FQ_LoanClaimStakes>If it's true and you return the case, {FACTION_name} will repay the {0} silver you lent, and be grateful ({1} goodwill). If it's true and you refuse, they'll remember it ({2} goodwill), and {BORROWER_nameDef} may not get away for long enough to pay you.\n\nIf it's a lie and you hand over the case, you'll have nothing.</FQ_LoanClaimStakes>
+  <FQ_LoanClaimStakes>If it's true and you return the case, {FACTION_name} will repay the {0} silver you lent, and be grateful ({1} goodwill). If it's true and you refuse, they'll remember it ({2} goodwill), and they may catch {BORROWER_nameDef} before you're paid.\n\nIf it's a lie and you hand over the case, you'll have nothing.</FQ_LoanClaimStakes>
   <FQ_LoanGiveUp>Hand over the case</FQ_LoanGiveUp>
   <!-- {0}: what was lent. -->
   <FQ_LoanGaveToOwner>{PAWN_nameDef} runs a hand over the lid, and says nothing for a while. "Thank you. You didn't have to believe me." {PAWN_nameDef} counts out {0} silver. "{FACTION_name} won't let you lose out for doing the right thing."</FQ_LoanGaveToOwner>
@@ -96,11 +92,10 @@
   <FQ_LoanTake>Take the {0} silver</FQ_LoanTake>
   <FQ_LoanRide>Let it ride (lend all {0} silver again)</FQ_LoanRide>
   <FQ_LoanRiding>{PAWN_nameDef} puts the silver away again. "You've got nerve. Look after that case for me."</FQ_LoanRiding>
-  <!-- {INSIDE}: what was in the case. -->
-  <FQ_LoanRepaid>{PAWN_nameDef} hands over the silver, and takes the case back. "I suppose you've earned a look." {PAWN_nameDef} breaks the seal and lifts the lid. {INSIDE}\n\nThen {PAWN_nameDef} shuts it again, and shakes your hand.</FQ_LoanRepaid>
+  <FQ_LoanRepaid>{PAWN_nameDef} hands over the silver, takes the case back, and shakes your hand.</FQ_LoanRepaid>
   <!-- If the case is gone. {0}: the payment. -->
   <FQ_LoanReturnNoCase>{PAWN_nameDef} looks around for the case, and stops smiling. "It's not here, is it? Then you'll get back what you lent me, {0} silver, and not one piece more."</FQ_LoanReturnNoCase>
-  <FQ_LoanRepaidNoCase>{PAWN_nameDef} drops the silver at your feet. "I'd have told you what was in it, you know."</FQ_LoanRepaidNoCase>
+  <FQ_LoanRepaidNoCase>{PAWN_nameDef} drops the silver at your feet. "I trusted you with that case."</FQ_LoanRepaidNoCase>
 
   <!-- If nobody talked to them. {0}: the payment. -->
   <FQ_LoanLeftLabel>Loan repaid</FQ_LoanLeftLabel>

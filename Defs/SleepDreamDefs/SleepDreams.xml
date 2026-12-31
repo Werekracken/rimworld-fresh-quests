@@ -42,7 +42,7 @@
     <nights>
       <li>A white ship came down from the sky just outside the perimeter without a sound, not even bending the grass. Its door stood open, spilling warm yellow light across the dirt. Inside were rows of cushioned seats, each with a brass nameplate, and nobody in the colony was missing one.</li>
       <li>They went up the ramp together to have a look. Every seat was already taken by people they'd lost or left behind over the years, sitting quietly to keep the cushions warm. Nobody looked angry or surprised to see them. Someone's grandmother tucked her knitting away and asked what had taken them so long.</li>
-      <li>The floor began to hum, low enough to feel in their teeth. They looked at each other, then back out the window at the colony, where somebody had left a single lamp burning by the door. One by one, they turned around and walked back down the ramp. Nobody aboard seemed surprised, and the grandmother had already packed them a lunch for the walk.</li>
+      <li>The floor began to hum, low enough to feel in their teeth. They looked at each other, then back out the window at the colony, where somebody had left a single lamp burning by the door. One by one, they turned around and walked back down the ramp. The grandmother had already packed them a lunch for the walk.</li>
     </nights>
     <finished>{PAWN_nameDef} is unusually quiet this morning. Most colonies stay on the ship, apparently.</finished>
     <unfinished>But they haven't made up their minds yet! And there's a lunch packed, and everything.</unfinished>
@@ -68,7 +68,7 @@
       <li>They stood in a line by the wall to be counted, and when the tally came back, there was still one too many. So they went down the line asking questions that only a real colonist could answer, about how they came to the colony and things only they would know about the others. Every single person got every answer right.</li>
       <li>They held a quiet vote and sent somebody out into the dark. When they counted again, there was still one too many, so they held another vote. By the end of the night, only one person was left sitting at the long table. They counted themselves, just to be sure, and got two.</li>
     </nights>
-    <finished>{PAWN_nameDef} counts everyone at breakfast, frowns, and counts again. The second time, {PAWN_pronoun} remembers to leave out the researcher.</finished>
+    <finished>{PAWN_nameDef} counts everyone at breakfast, frowns, and counts again. The second time, {PAWN_pronoun} remembers to leave {PAWN_objective}self out.</finished>
     <unfinished>But they haven't voted yet! It's so much better once they've started voting.</unfinished>
   </FreshQuests.Sleep.SleepDreamDef>
 
@@ -80,7 +80,7 @@
       <li>They pried up a floorboard with a crowbar and peered down. Far below, in black water, drifted a small wooden boat with a single oil lamp at the bow. The people in it were fishing quietly, with their lines rising straight up through the cracks in the floor and into the colony.</li>
       <li>One of the lines jerked tight, and the whole colony was hauled down through the floorboards, beds and blankets and all. The fishers held each of them up beside the lamp and measured them carefully with a notched stick. "Too small," one said mildly, and tossed them all back up.</li>
     </nights>
-    <finished>{PAWN_nameDef} has spent the morning crouched with one ear pressed to the floorboards. "Nothing," {PAWN_pronoun} says, sounding genuinely disappointed, and wrings out a sock.</finished>
+    <finished>{PAWN_nameDef} has spent the morning crouched with one ear pressed to the floor. "Nothing," {PAWN_pronoun} says, sounding genuinely disappointed, and wrings out a sock.</finished>
     <unfinished>But they haven't been measured yet! Nobody ever believes how small they are.</unfinished>
   </FreshQuests.Sleep.SleepDreamDef>
 
@@ -101,7 +101,7 @@
     <label>the boomrat king</label>
     <nights>
       <li>A plump boomrat wearing a crown strolled through the main gate and announced, in a crisp voice, that it was in charge now. Everyone looked at one another, and nobody could think of a single good reason to argue.</li>
-      <li>The boomrat issued three simple laws: no running indoors, no open candles near the beds, and a mandatory nap after lunch. Within a day, the colony had never been run so smoothly. Nobody liked to say so out loud in front of the usual leader.</li>
+      <li>The boomrat issued three simple laws: no running indoors, no open candles near the beds, and a mandatory nap after lunch. Within a day, the colony was running more smoothly than it ever had. Nobody liked to say so out loud in front of the usual leader.</li>
       <li>At sunset the boomrat retired, set the little crown on the table, and waddled out into the grass. They took turns trying it on. It was oddly warm, and ticked faintly against their temples. Whoever wore it understood every law at once, and walked back to their chair very, very carefully.</li>
     </nights>
     <finished>{PAWN_nameDef} walks to the edge of the colony very, very carefully, and reminds everyone on the way out not to run.</finished>
@@ -114,7 +114,7 @@
     <nights>
       <li>They woke up standing under bright lights on a wooden stage, facing a packed theater. Nobody had been given a script, nobody knew which play it was, and the curtain was already up. Out in the dark, hundreds of people leaned forward in their seats.</li>
       <li>For lack of a better idea, they just started doing their usual chores. The audience gasped softly when someone washed a pot. When somebody fetched a broom and swept the floorboards, a man in the front row had to be helped outside for air.</li>
-      <li>At last the heavy velvet curtain came down. Behind it sat their own colony, with warm dinner already laid out on the table. They pulled up chairs and tried to eat like nothing had happened, while somewhere beyond the dark walls, people were still clapping.</li>
+      <li>At last the heavy velvet curtain came down. Behind it sat their own colony, with a warm dinner already laid out on the table. They pulled up chairs and tried to eat like nothing had happened, while somewhere beyond the dark walls, people were still clapping.</li>
     </nights>
     <finished>At breakfast, somebody starts sweeping the floor. {PAWN_nameDef} begins to clap, catches {PAWN_objective}self, and looks deeply embarrassed.</finished>
     <unfinished>But the curtain hasn't come down yet! And it was so hard to fill all those seats.</unfinished>

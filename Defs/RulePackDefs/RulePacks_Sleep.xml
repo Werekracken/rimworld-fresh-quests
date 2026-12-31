@@ -29,7 +29,7 @@
         <li>dream(trait==Jealous,priority=1)->[DREAMER_nameDef] spent the whole dream measuring everyone else's bedroom.</li>
         <li>dream(trait==Ascetic,priority=1)->[DREAMER_nameDef] dreamed of a palace, and slept on its floor.</li>
         <li>dream(trait==Gay,priority=1)->[DREAMER_nameDef] dreamed of a wedding, and it answered a few questions.</li>
-        <li>dream(trait==Bisexual,priority=1)->[DREAMER_nameDef] dreamed of a dance, and couldn't choose between partners.</li>
+        <li>dream(trait==Bisexual,priority=1)->[DREAMER_nameDef] dreamed of a wedding, and fell for both the bride and the groom.</li>
         <li>dream(trait==Asexual,priority=1)->[DREAMER_nameDef] dreamed of a romantic dinner, and was only there for the food.</li>
         <li>dream(trait==AnnoyingVoice,priority=1)->[DREAMER_nameDef] sang in [DREAMER_possessive] sleep. Two pages of the notes are just the word "why".</li>
         <li>dream(trait==CreepyBreathing,priority=1)->[DREAMER_nameDef] didn't say a word all night. The breathing takes up nine pages.</li>

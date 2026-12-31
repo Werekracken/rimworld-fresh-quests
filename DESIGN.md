@@ -148,7 +148,7 @@ A stranger borrows silver and leaves a sealed case as collateral. What they owe 
 | A lying claimant | Refuse, or ignore them | The wait goes on | Still lent | Held |
 | The second loan | Help | 75% chance that the borrower succeeds | More lent | Held |
 | The second loan | Refuse, or ignore them | 50% chance that the borrower succeeds | Still lent | Held |
-| The return | Take the silver, or ignore the borrower | The borrower pays, and shows what was inside if someone talks to them | 130% to 190% back | Returned |
+| The return | Take the silver, or ignore the borrower | The borrower pays | 130% to 190% back | Returned |
 | The return | Let it ride (up to twice) | 10% risk the first time, and 25% the second | All lent again, at a better rate | Held |
 | The borrower fails | None | News arrives, and sometimes a raid | Lost | Kept |
 | The borrower fails, with a feud | Watch, rescue, or loot | Two groups fight outside the colony | Lost | Lost |
@@ -159,13 +159,13 @@ The venture is what the borrower wants the silver for, and its story runs throug
 
 **Why it's like this:**
 
-- **The case hints at value without promising any.** The borrower only says that it means a great deal to them. It's never worth more than the loan, and opening a keepsake should sting.
-- **Patient players still find out what was inside**, because the borrower opens it for them.
+- **The case hints at value without promising any.** The borrower only says that it means a great deal to them. Half of the time it's something valuable, though never worth more than the loan, and otherwise it's close to worthless.
+- **Players who get paid back never find out what was inside.** The only way to know while they wait is to open the case, and give up the possible return on investment.
 - **A lying claimant can be caught.** The case has a mark that the player can check against their story.
 - **Letting it ride has a risk**, or it would always be the right answer. It's worth it on average.
 - **The venture decides whether failing leads to a battle**, but never how likely it is to fail. The borrower admits both risks before every choice.
-- **Most ventures are funny and one is serious**, so the player can't assume that every borrower is a fool.
-- **A failure has to explain losing everything**, and the case never holds something the venture needs.
+- **Some ventures are funny and others are serious**, so the player can't assume that every borrower is a fool.
+- **A failure has to explain losing everything**.
 - **The feuding groups are made up for the fight**, like the refugees in the game's own quest. Real factions might not be enemies, and shouldn't become enemies over a loan.
 
 **Ideas for later:** the borrower pays in goods worth more than the silver, or dies and an heir comes with part of the money.
