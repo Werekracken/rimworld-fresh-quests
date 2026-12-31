@@ -22,7 +22,7 @@ namespace FreshQuests.Loan
         [MustTranslate]
         public string trouble;
 
-        /// <summary>What to call the two groups who fight over the case, if it can end in a feud. {0} is a last name.</summary>
+        /// <summary>What to call the two groups who fight over the case, if it can end in a feud or in rival raids. {0} is a last name.</summary>
         [MustTranslate]
         public string rivals;
 
@@ -68,13 +68,13 @@ namespace FreshQuests.Loan
             {
                 yield return $"needs {LoanRules.RideRisks.Length + 1} stages, but has {stages.Count}";
             }
-            if (rivals.NullOrEmpty() && stages.Any(s => s.afterLost == LoanRules.Aftermath.Feud))
+            if (rivals.NullOrEmpty() && stages.Any(s => s.afterLost is LoanRules.Aftermath.Feud or LoanRules.Aftermath.RivalRaids))
             {
-                yield return "can end in a feud, but has no name for the rivals";
+                yield return "can end in a fight between rivals, but has no name for the rivals";
             }
-            if (stages.Any(s => s.afterRepaid == LoanRules.Aftermath.Feud))
+            if (stages.Any(s => s.afterRepaid is LoanRules.Aftermath.Feud or LoanRules.Aftermath.RivalRaids))
             {
-                yield return "has a feud after the loan is repaid, but that would take the case, which the borrower has back";
+                yield return "has a fight between rivals after the loan is repaid, but they'd come for the case, which the borrower has back";
             }
         }
     }

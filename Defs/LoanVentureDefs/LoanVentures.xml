@@ -7,7 +7,7 @@
 
     The stages are in order: the first return, and then the return after each time the player lets it ride. "ride" is
     the borrower's reason for the next one, and "lost" is the news if they fail before that return.
-    "afterLost" and "afterRepaid" say if that ends in a raid, or in a feud that takes the case.
+    "afterLost" and "afterRepaid" say if that ends in a raid, in a feud that takes the case, or in raids by two rivals at once.
   -->
 
   <!--
@@ -53,19 +53,19 @@
       <li>
         <returned>The map led to an old ruin with no door, so we made one. There was gold inside, and there were scythers standing all around it. None of them moved. We took what was nearest the door, and nobody breathed until we were over the hill. I took the long way back, in case anybody was following me.</returned>
         <lost>The map led to an old ruin with no door, and the wall came down easily. Then the scythers inside woke up. Five people never made it out. {PAWN_nameDef} did, badly cut and without any of the gold, and had to promise the sealed case to the survivors of both hired crews, who each want it as payment for their own dead.</lost>
-        <afterLost>Feud</afterLost>
+        <afterLost>RivalRaids</afterLost>
         <ride>There's far more at the back, and this time I'm bringing EMP grenades, which stop a scyther cold for a little while. I need new crews, too. The old ones won't go back with me. They say it's the scythers, but I think somebody is paying them to get to the rest of it before I do.</ride>
       </li>
       <li>
         <returned>The grenades worked, though we still carried two people home. Behind the scythers was a row of cryptosleep caskets, all of them humming. We took the gold and left those shut.</returned>
         <lost>The grenades stopped the scythers for a little while, but not for long enough. {PAWN_nameDef} got out with a handful of survivors and none of the gold, and is sure that somebody sold them bad grenades on purpose. Both crews want payment for their dead, and {PAWN_pronoun} has promised each of them the sealed case.</lost>
-        <afterLost>Feud</afterLost>
+        <afterLost>RivalRaids</afterLost>
         <ride>Whoever is asleep in those caskets took their valuables in with them. I only want to open one. I'll need a few more people with guns, in case whoever it is wants their things back.</ride>
       </li>
       <li>
         <returned>I opened one casket, and all of them opened. Six people climbed out, were sick on the floor, and asked what year it was. They paid us in gold to walk them to the nearest town. By the time I got here, I'd convinced myself that you'd sold my case, so I owe you an apology.</returned>
         <lost>{PAWN_nameDef} opened one casket, and all of them opened. The soldiers inside woke up angry, and much better armed than the people robbing them. {PAWN_nameDef} crawled out through the hole in the wall with a bullet in one leg and nothing else, and promised the sealed case to what was left of one crew, and then to what was left of the other.</lost>
-        <afterLost>Feud</afterLost>
+        <afterLost>RivalRaids</afterLost>
       </li>
     </stages>
     <buyerRemark>And all on the strength of an old map.</buyerRemark>

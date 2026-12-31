@@ -49,13 +49,14 @@ namespace FreshQuests.Tests
         }
 
         [Fact]
-        public void Some_failures_end_in_a_raid_and_some_in_a_feud()
+        public void Failures_can_end_in_each_kind_of_battle()
         {
             var after = Ventures.Descendants("afterLost").Select(e => Enum.Parse<LoanRules.Aftermath>(e.Value)).ToList();
 
             Assert.Contains(LoanRules.Aftermath.Raid, after);
             Assert.Contains(LoanRules.Aftermath.Feud, after);
-            Assert.All(Ventures.Where(v => v.Descendants("afterLost").Any(e => e.Value == "Feud")), v => Assert.Contains("{0}", v.Element("rivals")?.Value));
+            Assert.Contains(LoanRules.Aftermath.RivalRaids, after);
+            Assert.All(Ventures.Where(v => v.Descendants("afterLost").Any(e => e.Value is "Feud" or "RivalRaids")), v => Assert.Contains("{0}", v.Element("rivals")?.Value));
             // The borrower takes the case back after paying, so there's nothing left to fight over.
             Assert.All(Ventures.Descendants("afterRepaid"), e => Assert.Equal(LoanRules.Aftermath.Raid, Enum.Parse<LoanRules.Aftermath>(e.Value)));
         }

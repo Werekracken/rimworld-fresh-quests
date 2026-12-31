@@ -152,6 +152,7 @@ A stranger borrows silver and leaves a sealed case as collateral. What they owe 
 | The return | Let it ride (up to twice) | 10% risk the first time, and 25% the second | All lent again, at a better rate | Held |
 | The borrower fails | None | News arrives, and sometimes a raid | Lost | Kept |
 | The borrower fails, with a feud | Watch, rescue, or loot | Two groups fight outside the colony | Lost | Lost |
+| The borrower fails, with rival raids | Fight both, or let them wear each other down | Two groups attack the colony from different sides, and fight each other too | Lost | Kept, if the colony can hold it |
 
 Each loan has at most one complication: the buyer, a claimant, the second loan, or letting it ride. Having none is just as likely as each of those, which keeps a quiet wait suspenseful.
 
@@ -166,7 +167,9 @@ The venture is what the borrower wants the silver for, and its story runs throug
 - **The venture decides whether failing leads to a battle**, but never how likely it is to fail. The borrower admits both risks before every choice.
 - **Some ventures are funny and others are serious**, so the player can't assume that every borrower is a fool.
 - **A failure has to explain losing everything**.
-- **The feuding groups are made up for the fight**, like the refugees in the game's own quest. Real factions might not be enemies, and shouldn't become enemies over a loan.
+- **Only the treasure map ends in rival raids.** Its borrower promises the case to two armed crews while the player still has it, so they come for the player as well. The wedding's families only hate each other, so their feud leaves the colony alone.
+- **Each rival raid is three-quarters as strong as a usual raid.** Together they're stronger than one, but they also fight each other.
+- **The rival groups are made up for the fight**, like the refugees in the game's own quest. Real factions might not be enemies, and shouldn't become enemies over a loan.
 
 **Ideas for later:** the borrower pays in goods worth more than the silver, or dies and an heir comes with part of the money.
 

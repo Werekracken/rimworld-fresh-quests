@@ -81,6 +81,7 @@
   <!-- {STAKE}: what else could happen if the borrower fails -->
   <FQ_LoanStakeCase>You'd have the case, and that's all.</FQ_LoanStakeCase>
   <FQ_LoanStakeRaid>You'd have the case, but you could have raiders at your door too.</FQ_LoanStakeRaid>
+  <FQ_LoanStakeRivalRaids>You'd have the case, but I'd owe people who'd come to your door and fight for it.</FQ_LoanStakeRivalRaids>
   <FQ_LoanStakeFeud>You could lose the case too, because I'd owe people who'd fight over anything of mine.</FQ_LoanStakeFeud>
 
   <!-- Paying it back. {0}: the payment. {1}: what was lent. -->
@@ -116,6 +117,11 @@
   <FQ_LoanFeudCase>Someone from {FIRST_name} slipped into your colony to take the case, and someone from {SECOND_name} tried to stop them. The case was smashed open in the struggle, and what was inside is lost. Now both sides have sent fighters to settle it, and they're about to meet right outside your colony.</FQ_LoanFeudCase>
   <FQ_LoanFeudNoCase>Fighters from {FIRST_name} and {SECOND_name} are both on their way to your colony for the case. It isn't here, but they're about to find each other.</FQ_LoanFeudNoCase>
   <FQ_LoanFeudLoot>Neither side is your enemy, unless you harm them. You can stay out of it, and whoever falls won't need their belongings anymore.</FQ_LoanFeudLoot>
+
+  <!-- If two groups raid the colony at once -->
+  <FQ_LoanRivalRaidsCase>Both {FIRST_name} and {SECOND_name} have come to take the case. They're attacking from different sides, and they'll fight each other for it as well as you. If you can hold them off, it's yours. Have a colonist open it to see what it was worth.</FQ_LoanRivalRaidsCase>
+  <FQ_LoanRivalRaidsNoCase>Both {FIRST_name} and {SECOND_name} have come to take the case. It isn't here, but they won't believe that. They're attacking from different sides, and they'll fight each other as well as you.</FQ_LoanRivalRaidsNoCase>
+
   <!-- If they can't come -->
   <FQ_LoanFeudNobody>Nobody has come to collect the case, though. Perhaps they're too busy blaming each other.</FQ_LoanFeudNobody>
 

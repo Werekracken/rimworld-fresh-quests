@@ -36,6 +36,7 @@ namespace FreshQuests.Loan
         {
             LoanRules.Aftermath.Raid => "FQ_LoanStakeRaid",
             LoanRules.Aftermath.Feud => "FQ_LoanStakeFeud",
+            LoanRules.Aftermath.RivalRaids => "FQ_LoanStakeRivalRaids",
             _ => "FQ_LoanStakeCase",
         }).Translate().Named("STAKE");
 
